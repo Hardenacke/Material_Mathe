@@ -14,6 +14,15 @@
       "bereich": "klasse-9",
       "inhaltsfeld": "02-funktionen",
       "thema": "01-quadratische-funktionen",
+      "url": "klasse-9/02-funktionen/01-quadratische-funktionen/wiederholung-normalparabel.html",
+      "titel": "Wiederholung: Die Spur der Normalparabel",
+      "typ": "HTML",
+      "beschreibung": "Interaktive Präsentation mit zehn Folien zu Funktionsterm, Wertetabelle und Graph. Mit aufdeckbaren Lösungen, Zeichenwerkzeugen und einem Applet zum Vorfaktor."
+    },
+    {
+      "bereich": "klasse-9",
+      "inhaltsfeld": "02-funktionen",
+      "thema": "01-quadratische-funktionen",
       "url": "klasse-9/02-funktionen/01-quadratische-funktionen/scheitelpunkt-trainer.html",
       "titel": "Scheitelpunkt-Trainer",
       "typ": "Lernpfad",
