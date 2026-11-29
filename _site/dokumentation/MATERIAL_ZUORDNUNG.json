@@ -3,6 +3,14 @@
   "materialien": [
     {
       "bereich": "klasse-7",
+      "inhaltsfeld": "03-geometrie",
+      "url": "klasse-7/03-geometrie/Reihenplanung Geometrie.pdf",
+      "titel": "Themenübersicht Geometrie",
+      "typ": "PDF",
+      "beschreibung": "Übersicht zu Winkelbeziehungen, Winkelsummen, Dreieckskonstruktionen und Kongruenzsätzen."
+    },
+    {
+      "bereich": "klasse-7",
       "inhaltsfeld": "02-funktionen",
       "thema": "01-proportionale-und-antiproportionale-zuordnungen",
       "url": "gemeinsam/adaptive-lernpfade/index.html",

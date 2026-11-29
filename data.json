@@ -5,9 +5,9 @@
     "bereiche": 9,
     "inhaltsfelder": 33,
     "themen": 105,
-    "materialien": 421,
+    "materialien": 418,
     "lernspiele": 74,
-    "unterstuetzung": 13,
+    "unterstuetzung": 12,
     "zusatzaufgaben": 187,
     "fermi_aufgaben": 160,
     "methodenmaterialien": 1,
@@ -373,13 +373,6 @@
                     "Zeit berechnen",
                     "Flächeneinheiten"
                   ]
-                },
-                {
-                  "titel": "Volumeneinheiten umrechnen",
-                  "datei": "Volumeneinheiten umrechnen.pdf",
-                  "typ": "PDF",
-                  "kategorie": "PDF",
-                  "url": "klasse-5/01-arithmetik-algebra/03-groessen-und-einheiten/Volumeneinheiten umrechnen.pdf"
                 }
               ]
             },
@@ -492,13 +485,6 @@
               "typ": "PDF",
               "kategorie": "PDF",
               "url": "klasse-5/03-geometrie/Oberflächeninhalt von Würfeln und Quadern.pdf"
-            },
-            {
-              "titel": "Volumen von Würfeln und Quadern",
-              "datei": "Volumen von Würfeln und Quadern.pdf",
-              "typ": "PDF",
-              "kategorie": "PDF",
-              "url": "klasse-5/03-geometrie/Volumen von Würfeln und Quadern.pdf"
             }
           ],
           "themen": [
@@ -1755,11 +1741,12 @@
               "beschreibung": "Winkelbeziehungen und Dreiecke untersuchen und Punkte an der x-Achse spiegeln. Training auf drei Stufen und Online-Wettbewerb mit eigener Rangliste."
             },
             {
-              "titel": "Reihenplanung Geometrie",
+              "titel": "Themenübersicht Geometrie",
               "datei": "Reihenplanung Geometrie.pdf",
               "typ": "PDF",
               "kategorie": "PDF",
-              "url": "klasse-7/03-geometrie/Reihenplanung Geometrie.pdf"
+              "url": "klasse-7/03-geometrie/Reihenplanung Geometrie.pdf",
+              "beschreibung": "Übersicht zu Winkelbeziehungen, Winkelsummen, Dreieckskonstruktionen und Kongruenzsätzen."
             }
           ],
           "themen": [
@@ -2438,13 +2425,6 @@
           "kategorie": "Unterstützung",
           "url": "klasse-9/unterstuetzung/question_shells_klasse-9.html",
           "beschreibung": "Jahrgangsbezogene Question Shells zum Erstellen passender Aufgabenformate."
-        },
-        {
-          "titel": "Reihenplanung Mathematik Klasse 9 – Schuljahr 2026–27",
-          "datei": "Reihenplanung Mathematik Klasse 9 – Schuljahr 2026–27.pdf",
-          "typ": "Unterstützung",
-          "kategorie": "Unterstützung",
-          "url": "klasse-9/unterstuetzung/Reihenplanung Mathematik Klasse 9 – Schuljahr 2026–27.pdf"
         },
         {
           "titel": "Wurzeln verstehen – drei Erklärvideos",
