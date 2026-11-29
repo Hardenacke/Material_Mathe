@@ -29,28 +29,27 @@ class Downloads(HTMLParser):
 
 
 class QuadraticMaterialTests(unittest.TestCase):
-    def test_each_registered_material_is_catalogued_once_in_correct_topic(self):
+    def test_each_registered_material_is_catalogued_once_per_destination(self):
         data = katalog.build_catalog()
         assignments = json.loads(katalog.MATERIAL_ASSIGNMENTS_FILE.read_text(encoding="utf-8"))["materialien"]
         quadratic = [entry for entry in assignments if entry["url"].startswith(
             COURSE.parent.relative_to(ROOT).as_posix() + "/")]
-        self.assertEqual(sum(entry["typ"] != "Quiz" for entry in quadratic), 15)
+        self.assertEqual(sum(entry["typ"] != "Quiz" for entry in quadratic), 16)
         found = {}
         counts = Counter()
         for area in data["bereiche"]:
             for field in area["inhaltsfelder"]:
-                for material in field["materialien"]:
-                    counts[material["url"]] += 1
-                    found[material["url"]] = ((area["id"], field["id"], ""), material)
-                for topic in field["themen"]:
-                    for material in topic["materialien"]:
-                        counts[material["url"]] += 1
-                        found[material["url"]] = ((area["id"], field["id"], topic["id"]), material)
+                groups = [("", field["materialien"])]
+                groups.extend((topic["id"], topic["materialien"]) for topic in field["themen"])
+                for topic_id, materials in groups:
+                    for material in materials:
+                        key = (area["id"], field["id"], topic_id, material["url"])
+                        counts[key] += 1
+                        found[key] = material
         for entry in assignments:
-            self.assertEqual(counts[entry["url"]], 1, entry["url"])
-            scope, material = found[entry["url"]]
-            self.assertEqual(scope, (entry["bereich"], entry["inhaltsfeld"], entry.get("thema", "")))
-            self.assertEqual(material["typ"], entry["typ"])
+            key = (entry["bereich"], entry["inhaltsfeld"], entry.get("thema", ""), entry["url"])
+            self.assertEqual(counts[key], 1, key)
+            self.assertEqual(found[key]["typ"], entry["typ"])
         self.assertEqual((data["statistik"]["bereiche"], data["statistik"]["inhaltsfelder"], data["statistik"]["themen"]), (9, 33, 105))
 
     def test_invalid_or_duplicate_assignment_is_rejected(self):

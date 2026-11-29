@@ -5,9 +5,9 @@
     "bereiche": 9,
     "inhaltsfelder": 33,
     "themen": 105,
-    "materialien": 365,
+    "materialien": 421,
     "lernspiele": 74,
-    "unterstuetzung": 12,
+    "unterstuetzung": 13,
     "zusatzaufgaben": 187,
     "fermi_aufgaben": 160,
     "methodenmaterialien": 1,
@@ -17,7 +17,9 @@
     "Lernspiel",
     "HTML",
     "Lernpfad",
+    "PDF",
     "PPTX",
+    "Prüfungsvorbereitung",
     "Quiz",
     "Unterstützung",
     "Video",
@@ -371,6 +373,13 @@
                     "Zeit berechnen",
                     "Flächeneinheiten"
                   ]
+                },
+                {
+                  "titel": "Volumeneinheiten umrechnen",
+                  "datei": "Volumeneinheiten umrechnen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-5/01-arithmetik-algebra/03-groessen-und-einheiten/Volumeneinheiten umrechnen.pdf"
                 }
               ]
             },
@@ -391,6 +400,20 @@
                     "Gleichwertige Brüche",
                     "Bruchteile bestimmen"
                   ]
+                },
+                {
+                  "titel": "Brüche als Anteile im Gruppenpuzzle",
+                  "datei": "Brüche als Anteile im Gruppenpuzzle.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-5/01-arithmetik-algebra/04-brueche-als-anteile/Brüche als Anteile im Gruppenpuzzle.pdf"
+                },
+                {
+                  "titel": "Brüche kürzen und erweitern",
+                  "datei": "Brüche kürzen und erweitern.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-5/01-arithmetik-algebra/04-brueche-als-anteile/Brüche kürzen und erweitern.pdf"
                 }
               ]
             }
@@ -462,6 +485,20 @@
               "kategorie": "Quiz",
               "url": "klasse-5/03-geometrie/quiz/mathe-quest/index.html",
               "beschreibung": "Grundformen erkennen, Strecken und Rechtecke beschreiben sowie erste Figuren im Raster konstruieren. Training auf drei Stufen und Online-Wettbewerb mit eigener Rangliste."
+            },
+            {
+              "titel": "Oberflächeninhalt von Würfeln und Quadern",
+              "datei": "Oberflächeninhalt von Würfeln und Quadern.pdf",
+              "typ": "PDF",
+              "kategorie": "PDF",
+              "url": "klasse-5/03-geometrie/Oberflächeninhalt von Würfeln und Quadern.pdf"
+            },
+            {
+              "titel": "Volumen von Würfeln und Quadern",
+              "datei": "Volumen von Würfeln und Quadern.pdf",
+              "typ": "PDF",
+              "kategorie": "PDF",
+              "url": "klasse-5/03-geometrie/Volumen von Würfeln und Quadern.pdf"
             }
           ],
           "themen": [
@@ -521,6 +558,13 @@
                     "Oberfläche bestimmen",
                     "Volumen vergleichen"
                   ]
+                },
+                {
+                  "titel": "Flächeninhalt eines rechtwinkligen Dreiecks",
+                  "datei": "Flächeninhalt eines rechtwinkligen Dreiecks.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-5/03-geometrie/03-umfang-und-flaecheninhalt/Flächeninhalt eines rechtwinkligen Dreiecks.pdf"
                 }
               ]
             }
@@ -937,6 +981,13 @@
                     "Dividieren",
                     "Fehler und Kontext"
                   ]
+                },
+                {
+                  "titel": "Dezimalzahlen addieren und subtrahieren",
+                  "datei": "Dezimalzahlen addieren und subtrahieren.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-6/01-arithmetik-algebra/03-rechnen-mit-bruechen-und-dezimalzahlen/Dezimalzahlen addieren und subtrahieren.pdf"
                 }
               ]
             },
@@ -1434,6 +1485,13 @@
                     "Multiplizieren",
                     "Vorzeichen begründen"
                   ]
+                },
+                {
+                  "titel": "Rechengesetze für rationale Zahlen",
+                  "datei": "Rechengesetze für rationale Zahlen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/01-arithmetik-algebra/01-rationale-zahlen-und-vorzeichenregeln/Rechengesetze für rationale Zahlen.pdf"
                 }
               ]
             },
@@ -1468,6 +1526,67 @@
                     "Ausmultiplizieren",
                     "Term modellieren"
                   ]
+                },
+                {
+                  "titel": "Checkliste für die Klassenarbeit zu Termen",
+                  "datei": "Checkliste für die Klassenarbeit zu Termen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Checkliste für die Klassenarbeit zu Termen.pdf",
+                  "beschreibung": "Kompetenzen für die Klassenarbeit zu Termen mit einer Variablen einschätzen."
+                },
+                {
+                  "titel": "Distributivgesetz – Suche nach den Ostereiern",
+                  "datei": "Distributivgesetz – Suche nach den Ostereiern.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Distributivgesetz – Suche nach den Ostereiern.pdf"
+                },
+                {
+                  "titel": "Klassenarbeit 2 Terme mit einer Variablen – Endfassung",
+                  "datei": "Klassenarbeit 2 Terme mit einer Variablen – Endfassung.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 2 Terme mit einer Variablen – Endfassung.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+                },
+                {
+                  "titel": "Klassenarbeit 2 Terme mit einer Variablen – Vorfassung",
+                  "datei": "Klassenarbeit 2 Terme mit einer Variablen – Vorfassung.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 2 Terme mit einer Variablen – Vorfassung.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+                },
+                {
+                  "titel": "Klassenarbeit 5 Terme mit einer Variablen",
+                  "datei": "Klassenarbeit 5 Terme mit einer Variablen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 5 Terme mit einer Variablen.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+                },
+                {
+                  "titel": "Klassenarbeit 5 Terme mit einer Variablen – Nachschreibtermin",
+                  "datei": "Klassenarbeit 5 Terme mit einer Variablen – Nachschreibtermin.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 5 Terme mit einer Variablen – Nachschreibtermin.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+                },
+                {
+                  "titel": "Term Mission Lernspiel zu Termen",
+                  "datei": "Term-Mission Lernspiel zu Termen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Term-Mission Lernspiel zu Termen.pdf"
+                },
+                {
+                  "titel": "Terme mit einer Variablen – Legematerial",
+                  "datei": "Terme mit einer Variablen – Legematerial.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Terme mit einer Variablen – Legematerial.pdf"
                 }
               ]
             },
@@ -1502,6 +1621,14 @@
                     "Fehler lokalisieren",
                     "Gleichung modellieren"
                   ]
+                },
+                {
+                  "titel": "Klassenarbeit Gleichungen und Geometrie",
+                  "datei": "Klassenarbeit Gleichungen und Geometrie.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-7/01-arithmetik-algebra/03-lineare-gleichungen/Klassenarbeit Gleichungen und Geometrie.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
                 }
               ]
             }
@@ -1573,6 +1700,28 @@
                     "Änderungsfaktoren",
                     "Rabatte beurteilen"
                   ]
+                },
+                {
+                  "titel": "Klassenarbeit 4 Prozent- und Zinsrechnung",
+                  "datei": "Klassenarbeit 4 Prozent- und Zinsrechnung.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-7/02-funktionen/02-prozent-und-zinsrechnung/Klassenarbeit 4 Prozent- und Zinsrechnung.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+                },
+                {
+                  "titel": "Tabellenkalkulation mit Excel und Zinseszins",
+                  "datei": "Tabellenkalkulation mit Excel und Zinseszins.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/02-funktionen/02-prozent-und-zinsrechnung/Tabellenkalkulation mit Excel und Zinseszins.pdf"
+                },
+                {
+                  "titel": "Zinseszins bei zwei Banken",
+                  "datei": "Zinseszins bei zwei Banken.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/02-funktionen/02-prozent-und-zinsrechnung/Zinseszins bei zwei Banken.pdf"
                 }
               ]
             }
@@ -1590,12 +1739,27 @@
               "url": "klasse-7/03-geometrie/wiederholung.pptx"
             },
             {
+              "titel": "Klassenarbeit Gleichungen und Geometrie",
+              "datei": "Klassenarbeit Gleichungen und Geometrie.pdf",
+              "typ": "PDF",
+              "kategorie": "Prüfungsvorbereitung",
+              "url": "klasse-7/01-arithmetik-algebra/03-lineare-gleichungen/Klassenarbeit Gleichungen und Geometrie.pdf",
+              "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+            },
+            {
               "titel": "Mathe-Expedition: Geometrie",
               "datei": "index.html",
               "typ": "Quiz",
               "kategorie": "Quiz",
               "url": "klasse-7/03-geometrie/quiz/mathe-quest/index.html",
               "beschreibung": "Winkelbeziehungen und Dreiecke untersuchen und Punkte an der x-Achse spiegeln. Training auf drei Stufen und Online-Wettbewerb mit eigener Rangliste."
+            },
+            {
+              "titel": "Reihenplanung Geometrie",
+              "datei": "Reihenplanung Geometrie.pdf",
+              "typ": "PDF",
+              "kategorie": "PDF",
+              "url": "klasse-7/03-geometrie/Reihenplanung Geometrie.pdf"
             }
           ],
           "themen": [
@@ -1622,12 +1786,35 @@
             {
               "id": "02-dreieckskonstruktionen-und-kongruenz",
               "titel": "Dreiecke konstruieren; Kongruenzsätze; eindeutige Konstruierbarkeit",
-              "materialien": []
+              "materialien": [
+                {
+                  "titel": "Dreiecke konstruieren mit Planfigur",
+                  "datei": "Dreiecke konstruieren mit Planfigur.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/03-geometrie/02-dreieckskonstruktionen-und-kongruenz/Dreiecke konstruieren mit Planfigur.pdf"
+                },
+                {
+                  "titel": "Dreiecke konstruieren und die Konstruktion beschreiben",
+                  "datei": "Dreiecke konstruieren und die Konstruktion beschreiben.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/03-geometrie/02-dreieckskonstruktionen-und-kongruenz/Dreiecke konstruieren und die Konstruktion beschreiben.pdf"
+                }
+              ]
             },
             {
               "id": "03-innenwinkelsummen",
               "titel": "Innenwinkelsumme im Dreieck und in Vielecken; Begründen und Anwenden",
-              "materialien": []
+              "materialien": [
+                {
+                  "titel": "Innenwinkelsumme im Dreieck",
+                  "datei": "Innenwinkelsumme im Dreieck.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-7/03-geometrie/03-innenwinkelsummen/Innenwinkelsumme im Dreieck.pdf"
+                }
+              ]
             }
           ]
         },
@@ -1669,6 +1856,14 @@
                     "Simulation deuten",
                     "Gegenereignis"
                   ]
+                },
+                {
+                  "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+                  "datei": "Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
                 }
               ]
             },
@@ -2017,6 +2212,13 @@
                     "Nullproduktregel anwenden",
                     "Lösungswege begründen"
                   ]
+                },
+                {
+                  "titel": "Binomische Formeln mit der Multiplikationstabelle",
+                  "datei": "Binomische Formeln mit der Multiplikationstabelle.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-8/01-arithmetik-algebra/01-termumformungen-und-binomische-formeln/Binomische Formeln mit der Multiplikationstabelle.pdf"
                 }
               ]
             },
@@ -2100,6 +2302,13 @@
                     "Zielgraph einstellen",
                     "Parameter im Kontext"
                   ]
+                },
+                {
+                  "titel": "Lineare Funktionen – Steigung, Achsenabschnitt und Anwendungen",
+                  "datei": "Lineare Funktionen – Steigung, Achsenabschnitt und Anwendungen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-8/02-funktionen/01-lineare-funktionen/Lineare Funktionen – Steigung, Achsenabschnitt und Anwendungen.pdf"
                 }
               ]
             },
@@ -2196,6 +2405,14 @@
                     "Ohne Zurücklegen",
                     "Fehlerdiagnose"
                   ]
+                },
+                {
+                  "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+                  "datei": "Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
                 }
               ]
             },
@@ -2221,6 +2438,13 @@
           "kategorie": "Unterstützung",
           "url": "klasse-9/unterstuetzung/question_shells_klasse-9.html",
           "beschreibung": "Jahrgangsbezogene Question Shells zum Erstellen passender Aufgabenformate."
+        },
+        {
+          "titel": "Reihenplanung Mathematik Klasse 9 – Schuljahr 2026–27",
+          "datei": "Reihenplanung Mathematik Klasse 9 – Schuljahr 2026–27.pdf",
+          "typ": "Unterstützung",
+          "kategorie": "Unterstützung",
+          "url": "klasse-9/unterstuetzung/Reihenplanung Mathematik Klasse 9 – Schuljahr 2026–27.pdf"
         },
         {
           "titel": "Wurzeln verstehen – drei Erklärvideos",
@@ -2525,6 +2749,28 @@
               "titel": "Reelle Zahlen, Quadratwurzeln und Irrationalität",
               "materialien": [
                 {
+                  "titel": "Arbeitsplan Quadratwurzeln",
+                  "datei": "Arbeitsplan Quadratwurzeln.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-9/01-arithmetik-algebra/01-reelle-zahlen-und-wurzeln/Arbeitsplan Quadratwurzeln.pdf"
+                },
+                {
+                  "titel": "Beweis durch Widerspruch – Wurzel aus 2 ist irrational",
+                  "datei": "Beweis durch Widerspruch – Wurzel aus 2 ist irrational.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-9/01-arithmetik-algebra/01-reelle-zahlen-und-wurzeln/Beweis durch Widerspruch – Wurzel aus 2 ist irrational.pdf"
+                },
+                {
+                  "titel": "Klassenarbeit 1 Quadratzahlen, Wurzeln und lineare Funktionen",
+                  "datei": "Klassenarbeit 1 Quadratzahlen, Wurzeln und lineare Funktionen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "klasse-9/01-arithmetik-algebra/01-reelle-zahlen-und-wurzeln/Klassenarbeit 1 Quadratzahlen, Wurzeln und lineare Funktionen.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+                },
+                {
                   "titel": "Wurzelwerk – Reelle Zahlen und Wurzeln",
                   "datei": "index.html",
                   "typ": "Quiz",
@@ -2694,6 +2940,13 @@
                   "kategorie": "HTML",
                   "url": "klasse-9/02-funktionen/01-quadratische-funktionen/wiederholung-normalparabel.html",
                   "beschreibung": "Interaktive Präsentation mit zehn Folien zu Funktionsterm, Wertetabelle und Graph. Mit aufdeckbaren Lösungen, Zeichenwerkzeugen und einem Applet zum Vorfaktor."
+                },
+                {
+                  "titel": "Arbeitsplan Quadratische Funktionen der Form a mal x²",
+                  "datei": "Arbeitsplan Quadratische Funktionen der Form a mal x².pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/Arbeitsplan Quadratische Funktionen der Form a mal x².pdf"
                 },
                 {
                   "titel": "Quadratische Ergänzung – drei Erklärvideos",
@@ -3527,6 +3780,14 @@
               "kategorie": "Quiz",
               "url": "ef/01-funktionen-und-analysis/quiz/mathe-quest/index.html",
               "beschreibung": "Funktionen, Transformationen, Ableitungen, Änderungsraten und Kurvendiskussion verbinden. Drei Trainingsstufen und Online-Wettbewerb mit eigener Rangliste."
+            },
+            {
+              "titel": "Mathematiktest Tangenten- und Normalengleichung mit Wiederholung",
+              "datei": "Mathematiktest Tangenten- und Normalengleichung mit Wiederholung.pdf",
+              "typ": "PDF",
+              "kategorie": "Prüfungsvorbereitung",
+              "url": "ef/01-funktionen-und-analysis/Mathematiktest Tangenten- und Normalengleichung mit Wiederholung.pdf",
+              "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
             }
           ],
           "themen": [
@@ -3573,6 +3834,20 @@
                   "typ": "HTML",
                   "kategorie": "HTML",
                   "url": "ef/01-funktionen-und-analysis/02-funktionseigenschaften-und-transformationen/sinusfunktion-fassade-ipad.html"
+                },
+                {
+                  "titel": "Die Sinusfunktion wiederholen",
+                  "datei": "Die Sinusfunktion wiederholen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/02-funktionseigenschaften-und-transformationen/Die Sinusfunktion wiederholen.pdf"
+                },
+                {
+                  "titel": "Transformationen von Funktionen mit GeoGebra",
+                  "datei": "Transformationen von Funktionen mit GeoGebra.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/02-funktionseigenschaften-und-transformationen/Transformationen von Funktionen mit GeoGebra.pdf"
                 }
               ]
             },
@@ -3593,13 +3868,35 @@
                     "Ableitungsgraph",
                     "Grenzprozess"
                   ]
+                },
+                {
+                  "titel": "Mittlere Änderungsrate – Aufgaben in sechs Kontexten",
+                  "datei": "Mittlere Änderungsrate – Aufgaben in sechs Kontexten.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/03-mittlere-und-lokale-aenderungsraten/Mittlere Änderungsrate – Aufgaben in sechs Kontexten.pdf"
+                },
+                {
+                  "titel": "Mittlere Änderungsrate – Energieverbrauch beim Training",
+                  "datei": "Mittlere Änderungsrate – Energieverbrauch beim Training.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/03-mittlere-und-lokale-aenderungsraten/Mittlere Änderungsrate – Energieverbrauch beim Training.pdf"
                 }
               ]
             },
             {
               "id": "04-ableitungsbegriff-und-graphisches-ableiten",
               "titel": "Grundverständnis des Ableitungsbegriffs und graphisches Ableiten",
-              "materialien": []
+              "materialien": [
+                {
+                  "titel": "Zeichnerisches Ableiten – Wiederholung",
+                  "datei": "Zeichnerisches Ableiten – Wiederholung.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/04-ableitungsbegriff-und-graphisches-ableiten/Zeichnerisches Ableiten – Wiederholung.pdf"
+                }
+              ]
             },
             {
               "id": "05-differentialrechnung-ganzrationaler-funktionen",
@@ -3618,6 +3915,49 @@
                     "Wendestellen",
                     "Randwerte"
                   ]
+                },
+                {
+                  "titel": "Ableitungsregeln und Tangente",
+                  "datei": "Ableitungsregeln und Tangente.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Ableitungsregeln und Tangente.pdf"
+                },
+                {
+                  "titel": "Arbeitsplan Extremstellen mit dem Vorzeichenwechselkriterium",
+                  "datei": "Arbeitsplan Extremstellen mit dem Vorzeichenwechselkriterium.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Arbeitsplan Extremstellen mit dem Vorzeichenwechselkriterium.pdf"
+                },
+                {
+                  "titel": "Extremstellen mit der zweiten Ableitung bestimmen",
+                  "datei": "Extremstellen mit der zweiten Ableitung bestimmen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Extremstellen mit der zweiten Ableitung bestimmen.pdf"
+                },
+                {
+                  "titel": "Klausur 3 Ableitung",
+                  "datei": "Klausur 3 Ableitung.pdf",
+                  "typ": "PDF",
+                  "kategorie": "Prüfungsvorbereitung",
+                  "url": "ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Klausur 3 Ableitung.pdf",
+                  "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich."
+                },
+                {
+                  "titel": "Krümmungsverhalten und Wendestellen",
+                  "datei": "Krümmungsverhalten und Wendestellen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Krümmungsverhalten und Wendestellen.pdf"
+                },
+                {
+                  "titel": "Monotonie am Beispiel eines Aktienkurses",
+                  "datei": "Monotonie am Beispiel eines Aktienkurses.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Monotonie am Beispiel eines Aktienkurses.pdf"
                 }
               ]
             }
@@ -3672,7 +4012,15 @@
             {
               "id": "03-geraden-und-strecken-in-parameterform",
               "titel": "Geraden und Strecken in Parameterform",
-              "materialien": []
+              "materialien": [
+                {
+                  "titel": "Geradengleichungen in Parameterform",
+                  "datei": "Geradengleichungen in Parameterform.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/02-analytische-geometrie-und-lineare-algebra/03-geraden-und-strecken-in-parameterform/Geradengleichungen in Parameterform.pdf"
+                }
+              ]
             },
             {
               "id": "04-lagebeziehungen-und-schnittpunkte-von-geraden",
@@ -3691,6 +4039,20 @@
                     "Schnittpunkt",
                     "LGS deuten"
                   ]
+                },
+                {
+                  "titel": "Arbeitsplan Lagebeziehungen und Modellierung mit Geraden",
+                  "datei": "Arbeitsplan Lagebeziehungen und Modellierung mit Geraden.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/02-analytische-geometrie-und-lineare-algebra/04-lagebeziehungen-und-schnittpunkte-von-geraden/Arbeitsplan Lagebeziehungen und Modellierung mit Geraden.pdf"
+                },
+                {
+                  "titel": "Lagebeziehungen und Schnittpunkte zweier Geraden",
+                  "datei": "Lagebeziehungen und Schnittpunkte zweier Geraden.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "ef/02-analytische-geometrie-und-lineare-algebra/04-lagebeziehungen-und-schnittpunkte-von-geraden/Lagebeziehungen und Schnittpunkte zweier Geraden.pdf"
                 }
               ]
             }
@@ -3733,7 +4095,16 @@
             {
               "id": "02-vierfeldertafeln-und-bedingte-wahrscheinlichkeit",
               "titel": "Vierfeldertafeln und bedingte Wahrscheinlichkeiten",
-              "materialien": []
+              "materialien": [
+                {
+                  "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+                  "datei": "Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
+                }
+              ]
             },
             {
               "id": "03-stochastische-unabhaengigkeit",
@@ -4166,6 +4537,34 @@
                     "Ableitung auswerten",
                     "Fehler korrigieren"
                   ]
+                },
+                {
+                  "titel": "Ableitung einer transformierten Sinusfunktion",
+                  "datei": "Ableitung einer transformierten Sinusfunktion.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Ableitung einer transformierten Sinusfunktion.pdf"
+                },
+                {
+                  "titel": "Ableitung von Sinus und Kosinus",
+                  "datei": "Ableitung von Sinus und Kosinus.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Ableitung von Sinus und Kosinus.pdf"
+                },
+                {
+                  "titel": "Produktregel – Wachstum vergleichen",
+                  "datei": "Produktregel – Wachstum vergleichen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Produktregel – Wachstum vergleichen.pdf"
+                },
+                {
+                  "titel": "Verkettung von Funktionen – Kettenregel",
+                  "datei": "Verkettung von Funktionen – Kettenregel.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Verkettung von Funktionen – Kettenregel.pdf"
                 }
               ]
             },
@@ -4412,6 +4811,14 @@
                     "Varianz",
                     "Gewinn interpretieren"
                   ]
+                },
+                {
+                  "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+                  "datei": "Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
                 }
               ]
             },
@@ -5126,6 +5533,14 @@
                     "Varianz",
                     "Gewinn interpretieren"
                   ]
+                },
+                {
+                  "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+                  "datei": "Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "typ": "PDF",
+                  "kategorie": "PDF",
+                  "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+                  "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
                 }
               ]
             },

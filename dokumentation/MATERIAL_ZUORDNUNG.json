@@ -474,6 +474,159 @@
       "titel": "Q2 · Abituratelier: Stochastik",
       "typ": "Quiz",
       "beschreibung": "Normalverteilung, Prognose- und Konfidenzintervalle sowie Stichprobenumfang. Drei Trainingsstufen und Online-Wettbewerb mit eigener Rangliste."
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "01-arithmetik-algebra",
+      "thema": "03-lineare-gleichungen",
+      "url": "klasse-7/01-arithmetik-algebra/03-lineare-gleichungen/Klassenarbeit Gleichungen und Geometrie.pdf",
+      "titel": "Klassenarbeit Gleichungen und Geometrie",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "03-geometrie",
+      "url": "klasse-7/01-arithmetik-algebra/03-lineare-gleichungen/Klassenarbeit Gleichungen und Geometrie.pdf",
+      "titel": "Klassenarbeit Gleichungen und Geometrie",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "01-arithmetik-algebra",
+      "thema": "02-terme-variablen-und-termumformungen",
+      "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Checkliste für die Klassenarbeit zu Termen.pdf",
+      "titel": "Checkliste für die Klassenarbeit zu Termen",
+      "typ": "PDF",
+      "beschreibung": "Kompetenzen für die Klassenarbeit zu Termen mit einer Variablen einschätzen.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "02-funktionen",
+      "thema": "02-prozent-und-zinsrechnung",
+      "url": "klasse-7/02-funktionen/02-prozent-und-zinsrechnung/Klassenarbeit 4 Prozent- und Zinsrechnung.pdf",
+      "titel": "Klassenarbeit 4 Prozent- und Zinsrechnung",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "01-arithmetik-algebra",
+      "thema": "02-terme-variablen-und-termumformungen",
+      "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 5 Terme mit einer Variablen – Nachschreibtermin.pdf",
+      "titel": "Klassenarbeit 5 Terme mit einer Variablen – Nachschreibtermin",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "01-arithmetik-algebra",
+      "thema": "02-terme-variablen-und-termumformungen",
+      "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 5 Terme mit einer Variablen.pdf",
+      "titel": "Klassenarbeit 5 Terme mit einer Variablen",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "01-arithmetik-algebra",
+      "thema": "02-terme-variablen-und-termumformungen",
+      "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 2 Terme mit einer Variablen – Endfassung.pdf",
+      "titel": "Klassenarbeit 2 Terme mit einer Variablen – Endfassung",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "01-arithmetik-algebra",
+      "thema": "02-terme-variablen-und-termumformungen",
+      "url": "klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Klassenarbeit 2 Terme mit einer Variablen – Vorfassung.pdf",
+      "titel": "Klassenarbeit 2 Terme mit einer Variablen – Vorfassung",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-9",
+      "inhaltsfeld": "01-arithmetik-algebra",
+      "thema": "01-reelle-zahlen-und-wurzeln",
+      "url": "klasse-9/01-arithmetik-algebra/01-reelle-zahlen-und-wurzeln/Klassenarbeit 1 Quadratzahlen, Wurzeln und lineare Funktionen.pdf",
+      "titel": "Klassenarbeit 1 Quadratzahlen, Wurzeln und lineare Funktionen",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "ef",
+      "inhaltsfeld": "01-funktionen-und-analysis",
+      "thema": "05-differentialrechnung-ganzrationaler-funktionen",
+      "url": "ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Klausur 3 Ableitung.pdf",
+      "titel": "Klausur 3 Ableitung",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "ef",
+      "inhaltsfeld": "01-funktionen-und-analysis",
+      "url": "ef/01-funktionen-und-analysis/Mathematiktest Tangenten- und Normalengleichung mit Wiederholung.pdf",
+      "titel": "Mathematiktest Tangenten- und Normalengleichung mit Wiederholung",
+      "typ": "PDF",
+      "beschreibung": "Passwortgeschützt. Zum Öffnen ist das Dateipasswort erforderlich.",
+      "kategorie": "Prüfungsvorbereitung"
+    },
+    {
+      "bereich": "klasse-7",
+      "inhaltsfeld": "04-stochastik",
+      "thema": "01-laplace-wahrscheinlichkeit",
+      "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+      "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+      "typ": "PDF",
+      "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
+    },
+    {
+      "bereich": "klasse-8",
+      "inhaltsfeld": "04-stochastik",
+      "thema": "01-mehrstufige-zufallsexperimente-und-pfadregeln",
+      "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+      "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+      "typ": "PDF",
+      "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
+    },
+    {
+      "bereich": "ef",
+      "inhaltsfeld": "03-stochastik",
+      "thema": "02-vierfeldertafeln-und-bedingte-wahrscheinlichkeit",
+      "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+      "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+      "typ": "PDF",
+      "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
+    },
+    {
+      "bereich": "q1-q2-grundkurs",
+      "inhaltsfeld": "03-stochastik",
+      "thema": "02-zufallsgroessen-und-kenngroessen",
+      "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+      "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+      "typ": "PDF",
+      "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
+    },
+    {
+      "bereich": "q1-q2-leistungskurs",
+      "inhaltsfeld": "03-stochastik",
+      "thema": "02-zufallsgroessen-und-kenngroessen",
+      "url": "gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf",
+      "titel": "Zufall und Wahrscheinlichkeit in Spielen",
+      "typ": "PDF",
+      "beschreibung": "Jahrgangsübergreifende Beispiele mit Würfeln, Karten, Zufallsexperimenten und Erwartungswerten."
     }
   ]
 }

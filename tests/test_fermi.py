@@ -74,8 +74,16 @@ class FermiIntegrationTests(unittest.TestCase):
                     urls.extend(material["url"] for material in topic["materialien"])
         self.assertEqual(len(urls), statistics["materialien"])
         shared = {url: count for url, count in Counter(urls).items() if count > 1}
-        self.assertEqual(len(shared), 27)
-        self.assertTrue(all(url.startswith("gemeinsam/zusatzaufgaben/fermi-aufgaben/q1-q2/") and count == 2 for url, count in shared.items()))
+        shared_fermi = {url: count for url, count in shared.items()
+                        if url.startswith("gemeinsam/zusatzaufgaben/fermi-aufgaben/q1-q2/")}
+        self.assertEqual(len(shared_fermi), 27)
+        self.assertTrue(all(count == 2 for count in shared_fermi.values()))
+        assignments = json.loads((ROOT / "dokumentation/MATERIAL_ZUORDNUNG.json").read_text(encoding="utf-8"))
+        assigned_counts = Counter(entry["url"] for entry in assignments["materialien"])
+        self.assertEqual(
+            {url: count for url, count in shared.items() if url not in shared_fermi},
+            {url: count for url, count in assigned_counts.items() if count > 1},
+        )
         generated = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
         self.assertEqual(generated, self.catalog)
 

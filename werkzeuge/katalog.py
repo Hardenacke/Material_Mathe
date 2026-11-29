@@ -181,7 +181,7 @@ def materials_in(folder: Path, recursive: bool = False, exclude_urls: set[str] |
 
 
 def assigned_materials_by_destination() -> tuple[dict[tuple[str, str, str], list[dict]], set[str]]:
-    """Ordnet zusammengehörige Materialien ohne Kopien dem passenden Thema zu."""
+    """Ordnet eine Datei einem oder mehreren fachlichen Zielen zu."""
     if not MATERIAL_ASSIGNMENTS_FILE.exists():
         return {}, set()
     data = json.loads(MATERIAL_ASSIGNMENTS_FILE.read_text(encoding="utf-8"))
@@ -192,7 +192,7 @@ def assigned_materials_by_destination() -> tuple[dict[tuple[str, str, str], list
         for field in area["inhaltsfelder"]:
             scopes.add((area["id"], field["id"], ""))
             scopes.update((area["id"], field["id"], topic["id"]) for topic in field["themen"])
-    assigned, urls = {}, set()
+    assigned, urls, placements = {}, set(), set()
     for entry in data["materialien"]:
         scope = (entry.get("bereich"), entry.get("inhaltsfeld"), entry.get("thema", ""))
         url = entry.get("url", "")
@@ -201,13 +201,15 @@ def assigned_materials_by_destination() -> tuple[dict[tuple[str, str, str], list
         file = ROOT / url
         if scope not in scopes or not file.resolve().is_relative_to(ROOT) or not is_display_material(file):
             raise ValueError(f"Material oder fachliche Zuordnung ungültig: {url}")
-        if url in urls or not entry.get("titel") or entry.get("typ") not in {"Lernpfad", "Quiz", "Video", "HTML", "PDF"}:
+        if (scope, url) in placements or not entry.get("titel") or entry.get("typ") not in {"Lernpfad", "Quiz", "Video", "HTML", "PDF"}:
             raise ValueError(f"Doppelte oder unvollständige Materialzuordnung: {url}")
         if any(part in {"privat", "entwuerfe", ".local", "werkzeuge"} for part in file.relative_to(ROOT).parts):
             raise ValueError(f"Nicht öffentliche Materialzuordnung: {url}")
+        placements.add((scope, url))
         urls.add(url)
         assigned.setdefault(scope, []).append({
-            "titel": entry["titel"], "datei": file.name, "typ": entry["typ"], "kategorie": entry["typ"],
+            "titel": entry["titel"], "datei": file.name, "typ": entry["typ"],
+            "kategorie": entry.get("kategorie", entry["typ"]),
             "url": url, "beschreibung": entry.get("beschreibung", ""),
         })
     return assigned, urls

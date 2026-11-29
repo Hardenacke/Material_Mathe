@@ -1,4 +1,5 @@
 .local/
+/gemeinsam/privat/
 .venv/
 __pycache__/
 *.pyc
