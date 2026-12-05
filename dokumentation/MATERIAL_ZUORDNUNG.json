@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "materialien": [
     {
+      "bereich": "klasse-9",
+      "inhaltsfeld": "02-funktionen",
+      "thema": "01-quadratische-funktionen",
+      "url": "klasse-9/02-funktionen/01-quadratische-funktionen/quiz/parabelwerkstatt-klasse-9.html",
+      "titel": "Parabelwerkstatt – Klasse 9",
+      "typ": "Quiz",
+      "beschreibung": "Sechs Stationen zu Parabeln, Termumformungen und Darstellungswechseln mit freiem Training, Kurzcheck und lokal gespeichertem Fortschritt."
+    },
+    {
       "bereich": "klasse-7",
       "inhaltsfeld": "03-geometrie",
       "url": "klasse-7/03-geometrie/Reihenplanung Geometrie.pdf",

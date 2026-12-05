@@ -2914,13 +2914,6 @@
                   "beschreibung": "Parabel-Labor, zehn adaptive Trainingsaufgaben und ein Abschlusscheck in beiden Umformungsrichtungen. Mit KI-gestützter Aufgabenauswahl, schrittweisen Hilfen und lokal gespeichertem Fortschritt."
                 },
                 {
-                  "titel": "Parabelwerkstatt – Klasse 9",
-                  "datei": "parabelwerkstatt-klasse-9.html",
-                  "typ": "HTML",
-                  "kategorie": "HTML",
-                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/parabelwerkstatt-klasse-9.html"
-                },
-                {
                   "titel": "Wiederholung: Die Spur der Normalparabel",
                   "datei": "wiederholung-normalparabel.html",
                   "typ": "HTML",
@@ -2934,6 +2927,14 @@
                   "typ": "PDF",
                   "kategorie": "PDF",
                   "url": "klasse-9/02-funktionen/01-quadratische-funktionen/Arbeitsplan Quadratische Funktionen der Form a mal x².pdf"
+                },
+                {
+                  "titel": "Parabelwerkstatt – Klasse 9",
+                  "datei": "parabelwerkstatt-klasse-9.html",
+                  "typ": "Quiz",
+                  "kategorie": "Quiz",
+                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/quiz/parabelwerkstatt-klasse-9.html",
+                  "beschreibung": "Sechs Stationen zu Parabeln, Termumformungen und Darstellungswechseln mit freiem Training, Kurzcheck und lokal gespeichertem Fortschritt."
                 },
                 {
                   "titel": "Quadratische Ergänzung – drei Erklärvideos",
