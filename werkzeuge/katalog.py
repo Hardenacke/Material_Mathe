@@ -19,6 +19,7 @@ DISPLAY_EXT = {
 TECHNICAL_DIRS = {"assets", "css", "js", "images", "img", "fonts", "vendor", "lib"}
 HIDDEN_NAMES = {".gitkeep", "desktop.ini", "thumbs.db"}
 SPECIAL_TITLES = {
+    "parabelwerkstatt-klasse-9.html": "Parabelwerkstatt – Klasse 9",
     "ruhe-safari.html": "Ruhe-Safari",
     "badesee-sinus-modellierung-ipad.html": "Badesee: Sinusfunktion modellieren (iPad)",
     "einfuehrung-transformationen-funktionen-ipad.html": "Einführung: Transformationen von Funktionen (iPad)",

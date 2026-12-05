@@ -5,13 +5,13 @@
     "bereiche": 9,
     "inhaltsfelder": 33,
     "themen": 105,
-    "materialien": 418,
+    "materialien": 419,
     "lernspiele": 74,
     "unterstuetzung": 12,
     "zusatzaufgaben": 187,
     "fermi_aufgaben": 160,
     "methodenmaterialien": 1,
-    "werkzeuge": 1
+    "werkzeuge": 2
   },
   "kategorien": [
     "Lernspiel",
@@ -2914,6 +2914,13 @@
                   "beschreibung": "Parabel-Labor, zehn adaptive Trainingsaufgaben und ein Abschlusscheck in beiden Umformungsrichtungen. Mit KI-gestützter Aufgabenauswahl, schrittweisen Hilfen und lokal gespeichertem Fortschritt."
                 },
                 {
+                  "titel": "Parabelwerkstatt – Klasse 9",
+                  "datei": "parabelwerkstatt-klasse-9.html",
+                  "typ": "HTML",
+                  "kategorie": "HTML",
+                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/parabelwerkstatt-klasse-9.html"
+                },
+                {
                   "titel": "Wiederholung: Die Spur der Normalparabel",
                   "datei": "wiederholung-normalparabel.html",
                   "typ": "HTML",
@@ -5626,6 +5633,13 @@
     "titel": "Werkzeuge",
     "beschreibung": "Fachübergreifende Tools für den Unterricht und das gemeinsame Arbeiten.",
     "materialien": [
+      {
+        "titel": "ruhe safari JHardenacke",
+        "datei": "ruhe-safari-JHardenacke.html",
+        "typ": "HTML",
+        "kategorie": "Werkzeug",
+        "url": "tools/ruhe-safari-JHardenacke.html"
+      },
       {
         "titel": "Ruhe-Safari",
         "datei": "ruhe-safari.html",
