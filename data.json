@@ -5,7 +5,7 @@
     "bereiche": 9,
     "inhaltsfelder": 33,
     "themen": 105,
-    "materialien": 420,
+    "materialien": 421,
     "lernspiele": 74,
     "unterstuetzung": 12,
     "zusatzaufgaben": 187,
@@ -2919,6 +2919,13 @@
                   "typ": "HTML",
                   "kategorie": "HTML",
                   "url": "klasse-9/02-funktionen/01-quadratische-funktionen/Quadratische_Funktionen_Verschiebung_Praesentation.html"
+                },
+                {
+                  "titel": "Wiederholung Parabeln Öffnung Streckung Stauchung",
+                  "datei": "Wiederholung_Parabeln_Öffnung_Streckung_Stauchung.html",
+                  "typ": "HTML",
+                  "kategorie": "HTML",
+                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/Wiederholung_Parabeln_Öffnung_Streckung_Stauchung.html"
                 },
                 {
                   "titel": "Wiederholung: Die Spur der Normalparabel",
