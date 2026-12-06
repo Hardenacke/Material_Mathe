@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5efe4">
+<title>Ruhe-Safari · Ruhige Welten</title>
+<style>:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#233e34;background:#f5f4ed;color-scheme:light}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,select,input{font:inherit}button,select{min-height:48px;border-radius:12px;border:1px solid #bdcaba;background:#fff;color:inherit;padding:10px 15px}button{cursor:pointer}button:hover{background:#e9f0e3}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.scale-sidebar:focus-visible{outline:3px solid #b78339;outline-offset:3px}.primary{background:#315d47;border-color:#315d47;color:#fff;font-weight:700}.primary:hover{background:#244b39}.setup{width:min(1000px,100%);margin:auto;padding:clamp(20px,4vw,48px) clamp(16px,3vw,36px)}.eyebrow{font-size:12px;letter-spacing:.15em;color:#70806a;font-weight:700;margin:0 0 9px}h1{font-size:clamp(30px,5vw,45px);line-height:1.12;letter-spacing:-.035em;margin:0 0 12px}p{line-height:1.55}.intro{color:#62705c;margin:0 0 26px;max-width:65ch}.field{display:grid;gap:9px;font-size:14px;font-weight:650;min-width:0}.field select{width:100%;min-width:0}.world-header{display:grid;grid-template-columns:1fr 220px;gap:22px;align-items:center;margin-bottom:26px}.world-header img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}.section-line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:13px}h2{font-size:17px;margin:0}.section-line span{font-size:13px;color:#637258;margin-right:auto}.section-line button{font-size:12px;min-height:40px;padding:7px 11px}.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.card{position:relative;min-width:0;padding:7px 5px 12px;border:2px solid #e0e4d9;background:#fff;line-height:1.25}.card[aria-pressed=true]{background:#eaf0e3;border-color:#54805d}.card-name{display:block;font-size:12px;min-height:2.6em;font-weight:600}.check{position:absolute;right:6px;top:6px;z-index:2;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;background:#e3e9dd;color:transparent;font-size:14px}.card[aria-pressed=true] .check{background:#4c7553;color:white}.sprite{display:block;position:relative;width:100%;height:100%;aspect-ratio:1;pointer-events:none}.sprite img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}.card .sprite{height:auto;margin-bottom:6px}.status{font-size:13px;color:#4f684a;min-height:1.5em}.status.error{color:#9c3b26}.audio-panel{background:#e9ede2;border-radius:18px;padding:22px;margin:26px 0}.audio-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:15px}.hint{font-size:13px;color:#607157}.audio-panel .hint{margin:12px 0 18px}.mic-preview{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:12px}.mic-preview meter{flex:1;min-width:50px;accent-color:#537750}.mic-preview span{width:30px;text-align:right;font-variant-numeric:tabular-nums}.technical{font-size:11px;color:#6c7965}.settings{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:22px}input[type=range]{width:100%;accent-color:#426b4b;min-height:36px}output{font-size:12px;color:#5b7053}details{border-top:1px solid #d7dfd1;padding-top:14px}summary{cursor:pointer;font-size:13px;min-height:40px;padding:8px 0}.options{display:grid;gap:12px;padding:12px 0 18px}.options label{display:flex;gap:9px;align-items:center;font-size:13px;min-height:30px}.options input{width:20px;height:20px;accent-color:#416b4c}.start-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.start-row .primary{flex:1;min-height:55px;font-size:17px}
+/* The live view deliberately contains only the picture and the scale. */
+.stage{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(48px,5.5vw,76px);background:#d6dac4;overflow:hidden}.scene{position:relative;isolation:isolate;min-width:0;height:100%;overflow:hidden;background:#b6cec0 center/cover no-repeat;container-type:size}.scale-sidebar{display:flex;align-items:center;justify-content:center;background:#f3f1e2;border-left:1px solid #d6dfc7;padding:calc(30px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.noise-meter{position:relative;width:19px;height:100%;max-height:80vh;border:2px solid #788a67;border-radius:99px;background:linear-gradient(to top,#78a56d 0%,#b4cb78 45%,#e3c071 70%,#c77965 100%)}.meter-dot{position:absolute;bottom:0;left:50%;width:25px;height:25px;background:#3e6042;border:3px solid #fff6df;border-radius:50%;transform:translate(-50%,50%);box-shadow:0 2px 5px #263b3244;transition:bottom .1s linear}.meter-target{position:absolute;left:-7px;right:-7px;height:3px;bottom:50%;border-radius:2px;background:#455a3c}.scale-tick{position:absolute;right:calc(100% + 7px);font-size:8px;color:#526049;font-variant-numeric:tabular-nums}.t100{top:-5px}.t50{top:calc(50% - 5px)}.t0{bottom:-5px}.placed{position:absolute;width:min(20%,24vh);width:min(20cqw,24cqh);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .6s;z-index:2}.placed.unseen{opacity:0;visibility:hidden}.placed.sheltered{opacity:0}.placed.arrived .sprite{animation:arrive .7s ease-out!important}.placed.frightened .sprite{animation:flinch .32s ease-in-out infinite!important}.float{animation:float 7s ease-in-out infinite}.sway{animation:sway 8s ease-in-out infinite}.twinkle{animation:twinkle 7s ease-in-out infinite}#app.still .sprite{animation:none!important}.haze{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:#e8cea930;transition:opacity .6s}.startled .haze{opacity:1}.startled-sign{position:absolute;top:4%;right:4%;z-index:6;opacity:0;border:2px solid #ba8d51;background:#fff2dbdd;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:700;color:#966d39;transition:opacity .3s}.startled .startled-sign{opacity:1}.page-scene{overflow:hidden}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.placed .sprite img{animation:gentle-drift var(--motion-duration,8s) ease-in-out var(--motion-delay,0s) infinite}
+.world-plane{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;isolation:isolate;container-type:size;background:center/100% 100% no-repeat}
+.sprite.roaming img{animation-timing-function:linear}
+.ambient-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient-detail{position:absolute;display:block;animation-duration:var(--ambient-duration,15s);animation-delay:var(--ambient-delay,0s);animation-timing-function:ease-in-out;animation-iteration-count:infinite;pointer-events:none}
+.ambient-cloud{width:13%;height:6%;border-radius:50%;background:radial-gradient(ellipse at 30% 70%,#fff9 0 33%,transparent 35%),radial-gradient(ellipse at 54% 40%,#fff9 0 39%,transparent 41%),radial-gradient(ellipse at 78% 70%,#fff9 0 30%,transparent 32%);animation-name:ambient-drift;opacity:.55}
+.ambient-ripple{width:7%;height:1.2%;border:1px solid #eefcf0;border-radius:50%;animation-name:ambient-ripple;opacity:.4}
+.ambient-grass{width:.7%;height:4%;border-left:2px solid #858e3b;border-radius:80% 0 0;transform-origin:bottom;animation-name:ambient-sway;opacity:.5}
+.ambient-bubble{width:.9%;aspect-ratio:1;border:1px solid #efffff;border-radius:50%;animation-name:ambient-rise;opacity:.5}
+.ambient-ray{width:5%;height:65%;transform-origin:top;filter:blur(3px);background:linear-gradient(#fff4,transparent);animation-name:ambient-sway;opacity:.35}
+.ambient-star,.ambient-glint{width:.35%;aspect-ratio:1;border-radius:50%;background:var(--atmosphere-color,#fff9df);box-shadow:0 0 6px var(--atmosphere-color,#fffbc5);animation-name:ambient-twinkle}
+.ambient-glint{width:.6%;background:#ffedb3;opacity:.5}
+.ambient-pollen{width:.5%;aspect-ratio:1;border-radius:50%;background:#fff2ac;animation-name:ambient-drift;opacity:.6}
+.ambient-leaf{width:1.5%;height:1%;border-radius:80% 0;background:#8ca36a;animation-name:ambient-fall;opacity:.5}
+.ambient-snow{width:.6%;aspect-ratio:1;border-radius:50%;background:#fff;animation-name:ambient-fall;opacity:.6}
+.ambient-aurora{width:52%;height:22%;filter:blur(5px);border-radius:50%;background:repeating-linear-gradient(105deg,transparent 0 7%,#76ffd399 10%,#a6eaff66 14%,#c096ff88 18%,transparent 25%);animation-name:atmosphere-aurora;opacity:.55}
+.ambient-sunshine{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff9d6b3 0,#ffe17b88 17%,#ffba5838 40%,transparent 68%);mix-blend-mode:screen;animation-name:atmosphere-glow}
+.ambient-sunbeam{width:14%;height:78%;transform-origin:50% 0;background:linear-gradient(#fff8cb88,#ffd36e33 55%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);mix-blend-mode:screen;animation-name:atmosphere-beam}
+.ambient-caustic{width:72%;height:64%;border-radius:50%;background:repeating-radial-gradient(ellipse at 35% 40%,transparent 0 6%,#9bffe448 7% 8%,transparent 9% 14%),radial-gradient(ellipse,#67dcf044,transparent 70%);mix-blend-mode:screen;animation-name:atmosphere-water}
+.ambient-nebula{width:58%;height:44%;border-radius:50%;background:radial-gradient(ellipse at 35% 40%,#c58aff55,transparent 60%),radial-gradient(ellipse at 70% 55%,#69dcff44,transparent 55%),radial-gradient(ellipse at 45% 75%,#ff9bdc33,transparent 60%);mix-blend-mode:screen;animation-name:atmosphere-glow}
+.ambient-meteor{width:12%;height:.4%;border-radius:99px;background:linear-gradient(90deg,transparent,var(--atmosphere-color),#fff);box-shadow:0 0 7px var(--atmosphere-color);animation-name:atmosphere-meteor;animation-timing-function:linear;opacity:0}
+.ambient-rainbow{width:46%;height:38%;background:radial-gradient(ellipse at 50% 100%,transparent 0 48%,#b698ff88 49% 52%,#8fbaff88 53% 56%,#87e8ce88 57% 60%,#fff19388 61% 64%,#ffbb8d88 65% 68%,#ff9cbd88 69% 72%,transparent 73%);animation-name:atmosphere-glow;opacity:.65}
+.ambient-firefly{width:.6%;aspect-ratio:1;border-radius:50%;background:var(--atmosphere-color);box-shadow:0 0 7px 2px var(--atmosphere-color);animation-name:atmosphere-firefly}
+.ambient-prism{width:24%;height:90%;background:linear-gradient(105deg,transparent,#ffb0cf22,#ffe99c33,#9af4e533,#a1bbff33,transparent);mix-blend-mode:screen;animation-name:atmosphere-water}
+.ambient-mist{width:65%;height:14%;border-radius:50%;background:radial-gradient(ellipse,#c8efd455,transparent 70%);animation-name:atmosphere-water}
+.ambient-sea-sparkle,.ambient-frost{width:.8%;aspect-ratio:1;background:var(--atmosphere-color);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation-name:ambient-twinkle}
+.ambient-frost{width:.6%}
+.ambient-confetti{width:.8%;height:2.2%;border-radius:30%;background:var(--atmosphere-color);animation-name:atmosphere-firefly;opacity:.6}
+.ambient-sunshine,.ambient-nebula,.ambient-rainbow,.ambient-caustic,.ambient-prism,.ambient-mist{transform:translate(-50%,-50%);opacity:.6}
+.ambient-sunbeam{transform:translateX(-50%) rotate(var(--beam-angle))}
+.ambient-aurora{transform:translate(-25%,-15%)}
+@keyframes atmosphere-glow{0%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
+@keyframes atmosphere-beam{0%,100%{transform:translateX(-50%) rotate(calc(var(--beam-angle) - 5deg));opacity:.35}50%{transform:translateX(-50%) rotate(calc(var(--beam-angle) + 5deg));opacity:.7}}
+@keyframes atmosphere-water{0%,100%{transform:translate(-50%,-50%) rotate(-4deg);opacity:.35}50%{transform:translate(-45%,-47%) rotate(4deg);opacity:.65}}
+@keyframes atmosphere-meteor{0%,2%{transform:translate(0,0) rotate(25deg);opacity:0}4%{opacity:.9}16%,100%{transform:translate(24cqw,12cqh) rotate(25deg);opacity:0}}
+@keyframes atmosphere-firefly{0%,100%{transform:translate(-1cqw,1cqh) rotate(-15deg);opacity:.3}50%{transform:translate(2cqw,-3cqh) rotate(20deg);opacity:.9}}
+@keyframes atmosphere-aurora{0%,100%{transform:translate(-30%,-20%) skewX(-12deg) scaleY(.8);opacity:.4}50%{transform:translate(-20%,-10%) skewX(12deg) scaleY(1.2);opacity:.75}}
+#app.still .ambient-detail{animation-play-state:paused}
+@keyframes ambient-drift{0%,100%{transform:translate(-3cqw,0)}50%{transform:translate(4cqw,-1cqh)}}
+@keyframes ambient-ripple{0%,100%{transform:scale(.5);opacity:.15}50%{transform:scale(1.5);opacity:.8}}
+@keyframes ambient-sway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+@keyframes ambient-rise{0%{transform:translateY(0);opacity:0}15%,80%{opacity:.7}100%{transform:translateY(-28cqh);opacity:0}}
+@keyframes ambient-fall{0%{transform:translate(0,0) rotate(0deg);opacity:0}15%,80%{opacity:.8}100%{transform:translate(6cqw,25cqh) rotate(70deg);opacity:0}}
+@keyframes ambient-twinkle{0%,100%{opacity:.1;transform:scale(.55)}50%{opacity:1;transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){#app .ambient-detail{animation:none!important}}
+.placed.unseen .sprite img,.placed.sheltered .sprite img,.placed.frightened .sprite img{animation-play-state:paused}
+#app.still .sprite img{animation:none!important}
+@media(prefers-reduced-motion:reduce){#app .sprite img{animation:none!important}}
+@keyframes gentle-drift{0%,100%{transform:translate(calc(0px - var(--motion-x,4px)),0) rotate(calc(0deg - var(--motion-tilt,.6deg)))}25%{transform:translate(0,calc(0px - var(--motion-y,0px))) rotate(0deg)}50%{transform:translate(var(--motion-x,4px),0) rotate(var(--motion-tilt,.6deg))}75%{transform:translate(0,var(--motion-y,0px)) rotate(0deg)}}
+@keyframes flinch{0%,100%{transform:translate(0,0)}35%{transform:translate(-3%,-2%) rotate(-4deg)}70%{transform:translate(3%,0) rotate(3deg)}}@keyframes arrive{from{opacity:0;transform:translateY(5%) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:750px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.world-header{grid-template-columns:1fr 160px}.audio-row{grid-template-columns:1fr}.audio-panel{padding:18px}}@media(max-width:450px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.world-header{grid-template-columns:1fr}.world-header img{max-height:150px;aspect-ratio:auto}.settings{grid-template-columns:1fr}.start-row button{width:100%;flex-basis:100%}.scale-sidebar{padding-left:20px;padding-right:9px}.scale-tick{right:calc(100% + 5px)}}@media(prefers-reduced-motion:reduce){#app .sprite{animation:none!important}.placed,.haze,.meter-dot{transition:none!important}}
+
+.scale-sidebar{position:relative}.scale-exit{position:absolute;inset:0;z-index:5;width:100%;height:100%;min-height:0;border:0;border-radius:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation}.scale-exit:hover{background:transparent}.scale-exit:focus-visible{outline-offset:-4px}.noise-meter.signal-missing{filter:grayscale(1);opacity:.45}
+</style>
+<link rel="stylesheet" href="ruhe-safari-cozy.css">
+<link rel="stylesheet" href="ruhe-safari-atmosphere.css">
+</head>
+<body>
+<main id="app">
+  <section id="setup" class="setup" aria-labelledby="heading">
+    <header class="welcome">
+      <p class="eyebrow">RUHIGE WELTEN · ZEIT ZUM DURCHATMEN</p>
+      <h1 id="heading">Ein kleiner Ort voller Ruhe.</h1>
+      <p class="intro">Sucht euch eine Welt aus und macht es euch gemütlich. Während ihr in Ruhe arbeitet, erwacht euer kleiner Lieblingsort zum Leben.</p>
+      <button id="fullscreen-toggle" class="fullscreen-toggle" type="button" hidden>Vollbild öffnen</button>
+      <p id="fullscreen-status" class="status" role="status" hidden></p>
+    </header>
+    <div class="world-header"><label class="field" for="theme">1. Welche Welt soll wachsen?<select id="theme"></select></label><img id="world-preview" alt="Vorschau der gewählten Welt"></div>
+    <div class="section-line"><h2 id="motif-heading">2. Welche Motive dürfen erscheinen?</h2><span id="count"></span><button id="all" type="button">Alle wählen</button></div>
+    <div id="cards" class="cards"></div>
+    <p id="asset-status" class="status" role="status">Bilder werden geprüft …</p>
+    <button id="retry-media" type="button" hidden>Bilder erneut prüfen</button>
+    <section class="audio-panel" aria-labelledby="audio-heading">
+      <h2 id="audio-heading">3. Mikrofon vorbereiten</h2>
+      <p class="hint">Mikrofon freigeben, auswählen und den Raum sechs Sekunden lang bei der gewünschten Arbeitsruhe einmessen.</p>
+      <div class="audio-row"><label class="field" for="microphone">Mikrofon<select id="microphone"><option value="">Systemstandard</option></select></label><button id="prepare" type="button">Mikrofon aktivieren &amp; einmessen</button><button id="cancel-mic" type="button" hidden>Abbrechen</button></div>
+      <div class="mic-preview"><label for="test-meter">Mikrofontest</label><meter id="test-meter" min="0" max="100" value="0"></meter><span id="test-reading">—</span></div>
+      <p id="mic-status" class="status" role="status">Mikrofon noch nicht aktiviert.</p>
+      <p class="technical">Nur die Lautstärke wird auf diesem Gerät ausgewertet. Es wird kein Ton gespeichert oder übertragen. Die Skala zeigt einen relativen Pegel, keine geeichte dB(A)-Messung. Für das Mikrofon über HTTPS oder localhost öffnen.</p>
+    </section>
+    <div class="settings">
+      <label class="field" for="interval">4. Tempo der neuen Motive<select id="interval"><option value="20">Schnell · etwa 20 ruhige Sekunden</option><option value="45">Normal · etwa 45 ruhige Sekunden</option><option value="90">Langsam · etwa 90 ruhige Sekunden</option><option value="180">Sehr langsam · etwa 3 Minuten</option></select></label>
+      <label class="field" for="tolerance">Spielraum über der eingemessenen Ruhe<input id="tolerance" type="range" min="4" max="20" value="10"><output id="tolerance-label">Leise Arbeit</output></label>
+    </div>
+    <details><summary>Weitere Einstellungen</summary><div class="options"><label><input id="motion" type="checkbox" checked>Motive und Hintergrund bewegen</label><label><input id="adaptive" type="checkbox" checked>Raumreferenz in ruhigen Phasen nachführen</label><label id="fullscreen-option"><input id="native-fullscreen" type="checkbox" checked>Vollbild beim Rundenstart öffnen</label></div></details>
+    <p id="round-status" class="status" role="status" hidden></p>
+    <div class="start-row"><button id="start" class="primary" type="button" disabled>Welt im Vollbild starten →</button><button id="demo" type="button" disabled>Demo ohne Mikrofon</button><button id="reset-round" type="button" hidden>Rundenstand löschen</button></div>
+    <p class="hint">In der Szene siehst du nur eure Welt und rechts die Lautstärkeskala. Die Linie markiert die nötige Ruhe; nach einem Erschrecken liegt sie etwas tiefer. Tippe auf die Skala oder drücke Esc, um die Runde zu pausieren und zu diesem Menü zurückzukehren. Unterstützt der Browser kein Vollbild, füllt die Szene den verfügbaren Bildschirm aus.</p>
+    <p id="storage-status" class="technical"></p>
+  </section>
+  <section id="stage" class="stage" hidden aria-label="Vollbildszene">
+    <div id="scene" class="scene" aria-label="Eure Welt"></div>
+    <aside class="scale-sidebar" aria-label="Lautstärke">
+      <div id="noise-meter" class="noise-meter" role="meter" aria-label="Relative Lautstärke" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="scale-tick t100">100</span><span class="scale-tick t50">50</span><span class="scale-tick t0">0</span>
+        <span id="meter-target" class="meter-target"></span><span id="meter-dot" class="meter-dot"></span>
+      </div>
+      <button id="scale-back" class="scale-exit" type="button" aria-label="Runde pausieren und Einstellungsmenü öffnen" title="Pausieren und zum Menü"><span class="sr-only">Runde pausieren und zum Menü</span></button>
+    </aside>
+    <span id="live-status" class="sr-only" role="status"></span>
+  </section>
+</main>
+<script src="ruhe-safari-worlds.js"></script>
+<script src="ruhe-safari-scene.js"></script>
+<script>
+'use strict';
+class QuietWorldEngine {
+  constructor(pool, interval=45) {
+    this.pool=[...pool];this.interval=interval;this.earned=[];this.hidden=0;
+    this.credit=0;this.charge=0;this.startled=false;this.calmFor=0;
+    this.hideFor=0;this.returnFor=0;this.baseline=null;this.initialBaseline=null;
+    this.adaptSamples=[];this.sampleFor=0;this.adaptFor=0;
+  }
+  calibrate(samples) {
+    const sorted=samples.filter(Number.isFinite).sort((a,b)=>a-b);
+    if(!sorted.length)throw new Error('Kein Mikrofonsignal für die Kalibrierung.');
+    this.baseline=Math.max(-90,Math.min(-24,sorted[Math.floor((sorted.length-1)*.2)]));
+    this.initialBaseline=this.baseline;this.adaptSamples=[];this.sampleFor=0;this.adaptFor=0;
+    this.charge=0;this.startled=false;this.calmFor=0;this.hideFor=0;
+  }
+  threshold(tolerance) {return Math.max(-85,Math.min(-10,this.baseline+tolerance));}
+  target() {return this.earned.length===0?8:this.interval;}
+  progress() {return this.earned.length===this.pool.length?1:Math.min(1,this.credit/this.target());}
+  visible() {return this.earned.slice(0,this.earned.length-this.hidden);}
+  tick(db,dt,{tolerance=10,adaptive=true}={}) {
+    if(!Number.isFinite(db)||!Number.isFinite(dt)||dt<=0||dt>.25||this.baseline===null)return;
+    let limit=this.threshold(tolerance);
+    // Nur bereits akzeptierte ruhige Phasen dürfen die Referenz beeinflussen.
+    // Anhaltender Lärm erhöht die Grenze nicht. Höchstens +2 dB zur Kalibrierung.
+    if(adaptive&&!this.startled&&db<limit-3){
+      this.sampleFor+=dt;
+      if(this.sampleFor>=.2){this.sampleFor=0;this.adaptSamples.push(db);if(this.adaptSamples.length>90)this.adaptSamples.shift();}
+      this.adaptFor+=dt;
+      if(this.adaptSamples.length>=10){
+        const sorted=[...this.adaptSamples].sort((a,b)=>a-b);
+        const target=Math.max(this.initialBaseline-12,Math.min(this.initialBaseline+2,sorted[Math.floor(sorted.length*.2)]));
+        const difference=target-this.baseline;
+        this.baseline+=Math.max(-.2*dt,Math.min(.035*dt,difference));
+      }
+    }
+    limit=this.threshold(tolerance);
+    if(!this.startled){
+      if(db>limit){
+        const required=db>limit+10?.8:db>limit+4?1.6:3;
+        this.charge=Math.min(1,this.charge+dt/required);
+      }else this.charge=Math.max(0,this.charge-dt*1.5);
+      if(this.charge>=1){this.startled=true;this.calmFor=0;this.hideFor=0;}
+    }else{
+      this.calmFor=db<limit-3?this.calmFor+dt:0;
+      if(this.calmFor>=1.5){this.startled=false;this.charge=0;this.hideFor=0;this.calmFor=0;}
+    }
+    if(this.startled){
+      if(db>limit){
+        this.hideFor+=dt;
+        if(this.hideFor>=4){this.hideFor=0;this.hidden=Math.min(this.earned.length,this.hidden+1);}
+      }
+      this.returnFor=0;
+      return;
+    }
+    if(db>limit)return;
+    if(this.hidden>0){
+      this.returnFor+=dt;
+      if(this.returnFor>=2){this.returnFor=0;this.hidden--;}
+      return;
+    }
+    if(this.earned.length>=this.pool.length)return;
+    // Deutlich ruhigere Phasen lassen die Welt etwas schneller wachsen.
+    const calmness=Math.max(0,Math.min(1,(limit-db)/12));
+    this.credit+=dt*(.6+.9*calmness);
+    if(this.credit>=this.target()){
+      this.credit=0;this.earned.push(this.pool[this.earned.length]);
+    }
+  }
+}
+
+'use strict';
+const worlds=RuheSafariScene.withSpecialWorlds(RuheSafariWorlds);
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='ruhige-welten-motivauswahl-v1';
+const state={theme:'safari',selected:{},settings:{interval:45,tolerance:10,motion:true,adaptive:true}};
+let engine=null,mode='setup',view='setup',demoMode=false,mediaReady=false,mediaToken=0;
+let context=null,stream=null,source=null,analyser=null,samples=null;
+let session=0,frame=0,lastFrame=null,lastPaint=0,smoothDb=null,calibration=[],calibrationTime=0,mutedFor=0,noSignalFor=0;
+let pausedRound=null;
+let actorNodes=new Map(),lastVisible=new Set(),deviceSelection='';
+let sceneLayout=null;
+let sceneWorld=null;
+const portraitViewport=window.matchMedia('(orientation: portrait)');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const mediaPromises=new Map();
+try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+  if(saved&&typeof saved==='object'){
+    if(worlds.some(w=>w.id===saved.theme))state.theme=saved.theme;
+    if([20,45,90,180].includes(saved.settings?.interval))state.settings.interval=saved.settings.interval;
+    if(Number.isFinite(saved.settings?.tolerance))state.settings.tolerance=Math.max(4,Math.min(20,saved.settings.tolerance));
+    for(const key of ['motion','adaptive'])if(typeof saved.settings?.[key]==='boolean')state.settings[key]=saved.settings[key];
+    for(const w of worlds)if(Array.isArray(saved.selected?.[w.id]))state.selected[w.id]=[...new Set(saved.selected[w.id].filter(n=>w.items.some(i=>i.index===n)))];
+  }
+}catch{}
+for(const w of worlds){
+  if(!state.selected[w.id])state.selected[w.id]=w.items.map(i=>i.index);
+  const option=document.createElement('option');option.value=w.id;option.textContent=w.name;$('theme').append(option);
+}
+function current(){return worlds.find(w=>w.id===state.theme);}
+function selectionKey(){return [...state.selected[state.theme]].sort((a,b)=>a-b).join(',');}
+function canResume(demo){return Boolean(pausedRound&&pausedRound.theme===state.theme&&pausedRound.selection===selectionKey()&&pausedRound.demo===demo);}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));$('storage-status').textContent='Die Auswahl wird in diesem Browser gespeichert. Beim Öffnen erscheint immer dieses Startmenü.';}catch{$('storage-status').textContent='Die Auswahl bleibt für diese geöffnete Sitzung erhalten.';}}
+function settingsChanged(){
+  state.settings.interval=Number($('interval').value);state.settings.tolerance=Number($('tolerance').value);
+  state.settings.motion=$('motion').checked;state.settings.adaptive=$('adaptive').checked;
+  $('tolerance-label').textContent=state.settings.tolerance<=7?'Kleiner Spielraum · sehr leise':state.settings.tolerance<=12?'Mittlerer Spielraum · leise Arbeit':'Großer Spielraum · Partnerarbeit';
+  $('app').classList.toggle('still',!state.settings.motion);save();
+  updateControls();
+}
+function setStatus(id,message,error=false){$(id).textContent=message;$(id).classList.toggle('error',error);}
+function sprite(item){
+  const el=document.createElement('span');el.className='sprite';el.setAttribute('aria-hidden','true');
+  const img=document.createElement('img');img.alt='';img.draggable=false;img.src=item.image;img.decoding='async';el.append(img);return el;
+}
+function imageLoaded(src){
+  if(mediaPromises.has(src))return mediaPromises.get(src);
+  const promise=new Promise((resolve,reject)=>{
+    const img=new Image();img.onload=async()=>{
+      try{
+        if(!img.naturalWidth||!img.naturalHeight)throw new Error('Bild leer');
+        if(img.decode)await img.decode();
+        resolve();
+      }catch(e){reject(e);}
+    };img.onerror=()=>reject(new Error('Bild kann nicht geladen werden'));img.src=src;
+  });mediaPromises.set(src,promise);return promise;
+}
+async function loadCurrentMedia(){
+  const token=++mediaToken;mediaReady=false;updateControls();$('retry-media').hidden=true;
+  setStatus('asset-status','Hintergrund und '+current().items.length+' Motive werden geprüft …');
+  try{
+    const world=current();
+    const decorations=(world.decorations||[]).map(([, , , , , , image])=>image).filter(Boolean);
+    const images=[world.background,...world.items.map(item=>item.image),...decorations];
+    await Promise.all([...new Set(images)].map(imageLoaded));
+    if(token!==mediaToken)return;mediaReady=true;setStatus('asset-status','✓ Hintergrund und alle '+world.items.length+' Motive sind geladen und sichtbar.');
+  }catch(e){if(token!==mediaToken)return;setStatus('asset-status','Ein Bild konnte nicht geprüft werden. Bitte erneut prüfen oder die Datei neu öffnen.',true);$('retry-media').hidden=false;}
+  updateControls();
+}
+function renderCards(){
+  const w=current(),chosen=new Set(state.selected[w.id]);$('cards').replaceChildren();
+  const colony=w.mode==='meerkats';$('cards').classList.toggle('colony-cards',colony);
+  $('motif-heading').textContent=colony?'2. Eure Erdmännchenkolonie':'2. Welche Motive dürfen erscheinen?';
+  for(const item of colony?[w.items[0]]:w.items){
+    const card=document.createElement('button');card.type='button';card.className='card';card.dataset.index=item.index;
+    const active=colony?chosen.size===w.items.length:chosen.has(item.index);
+    card.setAttribute('aria-pressed',String(active));card.setAttribute('aria-label',colony?'Kolonie mit 30 Erdmännchen auswählen':item.name);
+    const check=document.createElement('span');check.className='check';check.textContent='✓';check.setAttribute('aria-hidden','true');
+    const name=document.createElement('span');name.className='card-name';name.textContent=colony?'30 Erdmännchen':item.name;
+    card.append(check,sprite(item),name);card.onclick=()=>{
+      if(colony)state.selected[w.id]=active?[]:w.items.map(item=>item.index);
+      else{const next=new Set(state.selected[w.id]);next.has(item.index)?next.delete(item.index):next.add(item.index);state.selected[w.id]=[...next];}
+      save();renderCards();updateControls();
+      $('cards').querySelector('[data-index="'+item.index+'"]').focus({preventScroll:true});
+    };$('cards').append(card);
+  }
+  if(colony){const note=document.createElement('p');note.className='colony-note';note.textContent='Eine ganze Kolonie für eure Savanne: Bei ruhiger Arbeit erscheinen nach und nach bis zu 30 Erdmännchen. Jedes ist ein bisschen anders groß und erkundet langsam seinen Platz.';$('cards').append(note);}
+  $('count').textContent=chosen.size+' / '+w.items.length;
+}
+function showWorld(){
+  $('world-preview').src=current().background;$('world-preview').alt='Vorschau: '+current().name;
+  renderCards();void loadCurrentMedia();
+}
+function updateControls(){
+  const busy=mode==='starting'||mode==='calibrating';
+  $('prepare').disabled=busy;$('microphone').disabled=busy;
+  $('prepare').textContent=mode==='ready'?'Raum erneut einmessen':'Mikrofon aktivieren & einmessen';
+  $('cancel-mic').hidden=!busy;
+  $('start').disabled=!mediaReady||mode!=='ready'||!state.selected[state.theme].length;
+  $('start').textContent=canResume(false)?'Runde im Vollbild fortsetzen →':'Welt im Vollbild starten →';
+  // A pending browser permission must never block the microphone-free route.
+  $('demo').disabled=!mediaReady||!state.selected[state.theme].length;
+  $('demo').textContent=canResume(true)?'Demo fortsetzen':'Demo ohne Mikrofon';
+  $('reset-round').hidden=!pausedRound;
+  $('round-status').hidden=!pausedRound;
+  if(pausedRound){
+    const name=worlds.find(w=>w.id===pausedRound.theme).name;
+    $('round-status').textContent=(pausedRound.demo?'Demo':'Runde')+' pausiert: '+name+' · '+pausedRound.engine.earned.length+' / '+pausedRound.engine.pool.length+' Motive entdeckt. '+(canResume(pausedRound.demo)?(pausedRound.demo?'Mit „Demo fortsetzen“ geht es weiter.':'Nach dem Mikrofontest kannst du fortsetzen.'):'Wähle dieselbe Welt und dieselben Motive, um den Stand fortzusetzen.');
+  }
+}
+function fitScene(){
+  const scene=$('scene'),plane=scene.querySelector('.world-plane');
+  $('stage').style.setProperty('--navigation-height',Math.max(0,$('sammlung-navigation')?.getBoundingClientRect().bottom||0)+'px');
+  if(!plane||!sceneLayout||!scene.clientWidth||!scene.clientHeight)return;
+  if(view==='scene'&&sceneWorld.composition&&sceneWorld.portrait!==portraitViewport.matches){
+    renderScene();
+    return;
+  }
+  const width=Math.min(scene.clientWidth,scene.clientHeight*sceneLayout.aspect);
+  plane.style.width=width+'px';plane.style.height=width/sceneLayout.aspect+'px';
+}
+function renderScene(layout=null){
+  const world=current(),scene=$('scene');scene.replaceChildren();scene.style.backgroundImage='none';
+  const w=world.composition?{...world,portrait:portraitViewport.matches}:world;
+  sceneWorld=w;
+  const mood=RuheSafariScene.moodFor(w);$('stage').dataset.world=w.id;
+  for(const [key,value] of Object.entries(mood))$('stage').style.setProperty('--cozy-'+key,value);
+  const sameFormat=!w.composition||Boolean(layout?.portrait)===w.portrait;
+  sceneLayout=(sameFormat&&layout)||RuheSafariScene.createLayout(w,state.selected[w.id]);
+  if(w.composition)sceneLayout.portrait=w.portrait;
+  const plane=document.createElement('div');plane.className='world-plane';plane.style.backgroundImage='url("'+w.background+'")';scene.append(plane);
+  plane.append(RuheSafariScene.createAmbiance(w));
+  actorNodes=new Map();lastVisible=new Set();
+  for(const item of w.items){
+    if(!state.selected[w.id].includes(item.index))continue;
+    const actor=document.createElement('div');actor.className='placed unseen';actor.setAttribute('role','img');actor.setAttribute('aria-label',item.name);
+    const position=sceneLayout.placements.find(placed=>placed.index===item.index);
+    actor.style.left=position.x*100+'%';actor.style.top=position.y*100+'%';actor.style.width=RuheSafariScene.visualSizeFor(w,item,position)*100+'%';
+    actor.dataset.index=item.index;
+    const visual=sprite(item),motion=RuheSafariScene.motionFor(w,item);visual.classList.add(motion);
+    const profile=RuheSafariScene.motionProfileFor(w,item);
+    const art=RuheSafariScene.artworkFor(w,item),image=visual.querySelector('img');
+    image.style.position='relative';image.style.left=art.offsetX*100+'%';image.style.top=art.offsetY*100+'%';
+    visual.style.setProperty('--motion-x',profile.horizontal*100+'%');
+    visual.style.setProperty('--motion-y',profile.vertical*100+'%');
+    visual.style.setProperty('--motion-tilt',profile.tilt+'deg');
+    visual.style.setProperty('--motion-duration',(profile.duration+item.index%5*.22)+'s');
+    visual.style.setProperty('--motion-delay',(-item.index*.43)+'s');
+    actor.append(visual);plane.append(actor);actorNodes.set(item.index,actor);
+  }
+  const haze=document.createElement('div');haze.className='haze';haze.setAttribute('aria-hidden','true');plane.append(haze);
+  const sign=document.createElement('div');sign.id='noise-warning';sign.className='startled-sign';sign.hidden=true;sign.setAttribute('aria-hidden','true');
+  const symbol=document.createElement('span');symbol.className='warning-symbol';symbol.textContent='!';
+  const copy=document.createElement('span');copy.className='warning-copy';
+  const title=document.createElement('strong');title.textContent='Zu laut';
+  const instruction=document.createElement('span');instruction.textContent='Bitte wieder leiser arbeiten.';
+  copy.append(title,instruction);sign.append(symbol,copy);plane.append(sign);
+  fitScene();
+  refreshVisibility();
+}
+function refreshVisibility(){
+  if(!engine||!sceneLayout)return;
+  const visible=new Set(RuheSafariScene.syncVisible(sceneWorld,sceneLayout,engine.visible())),earned=new Set(engine.earned);$('scene').classList.toggle('startled',engine.startled);
+  for(const [id,el] of actorNodes){
+    const position=sceneLayout.placements.find(actor=>actor.index===id);
+    el.style.left=position.x*100+'%';el.style.top=position.y*100+'%';
+    el.style.width=RuheSafariScene.visualSizeFor(sceneWorld,sceneWorld.items.find(item=>item.index===id),position)*100+'%';
+    el.classList.toggle('unseen',!earned.has(id));el.classList.toggle('sheltered',earned.has(id)&&!visible.has(id));el.classList.toggle('frightened',engine.startled&&visible.has(id));
+    el.setAttribute('aria-hidden',String(!visible.has(id)));
+    if(visible.has(id)&&!lastVisible.has(id)){el.classList.add('arrived');setTimeout(()=>el.classList.remove('arrived'),750);}
+  }
+  lastVisible=visible;$('scene').setAttribute('aria-label',current().name+' · '+visible.size+' sichtbare Motive');
+}
+function moveActors(seconds){
+  if(!engine||!sceneLayout||mode!=='running'||engine.startled||!state.settings.motion||reducedMotion.matches)return;
+  for(const actor of RuheSafariScene.stepMotion(sceneWorld,sceneLayout,engine.visible(),seconds)){
+    const node=actorNodes.get(actor.index);
+    if(node){node.style.left=actor.x*100+'%';node.style.top=actor.y*100+'%';node.style.width=RuheSafariScene.visualSizeFor(sceneWorld,sceneWorld.items.find(item=>item.index===actor.index),actor)*100+'%';}
+  }
+}
+function setView(next){
+  view=next;const live=next==='scene';$('setup').hidden=live;$('stage').hidden=!live;document.body.classList.toggle('page-scene',live);
+  if(live)fitScene();
+  try{history.replaceState({view:next},'',live?'#szene':'#auswahl');}catch{}
+}
+function isFullscreen(){
+  return Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+}
+function updateFullscreenControls(){
+  const root=document.documentElement;
+  const supported=Boolean((root.requestFullscreen&&document.fullscreenEnabled!==false)
+    || (root.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false));
+  const button=$('fullscreen-toggle');
+  button.hidden=!supported;
+  button.textContent=isFullscreen()?'Vollbild verlassen':'Vollbild öffnen';
+  $('fullscreen-option').hidden=!supported;
+  $('fullscreen-status').hidden=true;
+}
+async function requestFullscreen(showError=false){
+  if(isFullscreen()||$('fullscreen-toggle').hidden)return;
+  const root=document.documentElement;
+  try{
+    if(root.requestFullscreen&&document.fullscreenEnabled!==false){
+      await root.requestFullscreen({navigationUI:'hide'});
+    }else{
+      await root.webkitRequestFullscreen();
+    }
+  }catch{
+    if(showError){
+      setStatus('fullscreen-status','Das Vollbild konnte nicht geöffnet werden. Du kannst im Browserfenster fortfahren.');
+      $('fullscreen-status').hidden=false;
+    }
+  }
+}
+async function toggleFullscreen(){
+  if(!isFullscreen()){
+    await requestFullscreen(true);
+    return;
+  }
+  try{
+    const exit=document.exitFullscreen||document.webkitExitFullscreen;
+    await exit.call(document);
+  }catch{
+    setStatus('fullscreen-status','Nutze Esc oder die Vollbildsteuerung deines Browsers, um das Vollbild zu verlassen.');
+    $('fullscreen-status').hidden=false;
+  }
+}
+async function openFullscreenOnLoad(){
+  if(!$('native-fullscreen').checked||!navigator.permissions?.query)return;
+  try{
+    const permission=await navigator.permissions.query({name:'fullscreen',allowWithoutGesture:true});
+    if(permission.state==='granted'&&!document.hidden){
+      await requestFullscreen();
+    }
+  }catch{
+    // Browsers without automatic fullscreen still accept the button in the setup view.
+  }
+}
+function releaseAudio(){
+  session++;cancelAnimationFrame(frame);frame=0;const old=stream;stream=null;old?.getTracks().forEach(t=>t.stop());
+  try{source?.disconnect();}catch{}if(context&&context.state!=='closed')void context.close().catch(()=>{});
+  context=source=analyser=samples=null;lastFrame=null;smoothDb=null;mutedFor=0;noSignalFor=0;
+}
+function backToSetup(message='Mikrofon ist aus. Zum Starten erneut aktivieren und einmessen.'){
+  if(view==='scene'&&engine?.pool.length)pausedRound={engine,theme:state.theme,selection:selectionKey(),demo:demoMode,layout:sceneLayout};
+  releaseAudio();mode='setup';engine=null;demoMode=false;setView('setup');
+  setStatus('mic-status',message);paint();updateControls();$('prepare').focus({preventScroll:true});
+}
+async function refreshDevices(token=session){
+  if(!navigator.mediaDevices?.enumerateDevices)return;
+  try{
+    const devices=await navigator.mediaDevices.enumerateDevices();if(token!==session)return;
+    const previous=deviceSelection;const select=$('microphone');select.replaceChildren();
+    const standard=document.createElement('option');standard.value='';standard.textContent='Systemstandard';select.append(standard);
+    let count=0;for(const device of devices.filter(d=>d.kind==='audioinput'&&d.deviceId)){
+      const option=document.createElement('option');option.value=device.deviceId;option.textContent=device.label||'Mikrofon '+(++count);select.append(option);
+    }
+    select.value=previous;if(select.value!==previous){select.value='';deviceSelection='';}
+  }catch{}
+}
+function audioError(error){
+  const messages={NotAllowedError:'Mikrofonzugriff wurde nicht erlaubt. Bitte in den Website-Berechtigungen freigeben oder die Demo nutzen.',NotFoundError:'Kein Mikrofon gefunden. Bitte ein Mikrofon anschließen oder die Demo nutzen.',NotReadableError:'Mikrofon kann nicht geöffnet werden. Bitte Verbindung und andere Audioanwendungen prüfen.',OverconstrainedError:'Das gewählte Mikrofon ist nicht verfügbar. Bitte Systemstandard wählen.'};
+  if(view==='scene')backToSetup();else releaseAudio();
+  mode='setup';engine=null;paint();
+  setStatus('mic-status',messages[error.name]||error.message,true);updateControls();
+}
+async function prepareMic(){
+  if(['starting','calibrating'].includes(mode))return;
+  releaseAudio();const token=session;mode='starting';engine=null;demoMode=false;paint();updateControls();setStatus('mic-status','Bitte den Mikrofonzugriff erlauben …');
+  try{
+    if(!isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('Für das Mikrofon die HTML-Datei über HTTPS oder localhost öffnen. Die Demo funktioniert ohne Mikrofon.');
+    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw new Error('Dieser Browser unterstützt die Audioauswertung nicht. Bitte die Demo nutzen.');
+    context=new Audio();await context.resume();if(token!==session)return;
+    const opts={echoCancellation:false,noiseSuppression:false,autoGainControl:false};if(deviceSelection)opts.deviceId={exact:deviceSelection};
+    const input=await navigator.mediaDevices.getUserMedia({audio:opts,video:false});
+    if(token!==session||document.hidden){input.getTracks().forEach(t=>t.stop());return;}
+    stream=input;analyser=context.createAnalyser();analyser.fftSize=2048;samples=new Float32Array(analyser.fftSize);
+    source=context.createMediaStreamSource(input);source.connect(analyser);
+    input.getAudioTracks()[0].addEventListener('ended',()=>{if(token===session)audioError(new Error('Mikrofon wurde getrennt. Bitte erneut auswählen und einmessen.'));});
+    calibration=[];calibrationTime=0;mutedFor=0;noSignalFor=0;lastFrame=null;lastPaint=0;smoothDb=null;mode='calibrating';updateControls();void refreshDevices(token);
+    setStatus('mic-status','Raum einmessen: bitte sechs Sekunden bei der gewünschten Arbeitsruhe bleiben.');frame=requestAnimationFrame(loop);
+  }catch(e){if(token===session)audioError(e);}
+}
+function enterScene(demo=false){
+  if(!mediaReady||!state.selected[state.theme].length||(!demo&&mode!=='ready'))return;
+  // Synthetic audio always uses its own reference, independently of real calibration.
+  const base=demo?-55:engine.baseline;
+  if(demo)releaseAudio();
+  demoMode=demo;
+  const resume=canResume(demo),layout=resume?pausedRound.layout:null;
+  if(resume)engine=pausedRound.engine;
+  else{
+    const selected=state.selected[state.theme];
+    const order=current().arrivalOrder?.filter(index=>selected.includes(index))??RuheSafariScene.shuffleOrder(selected);
+    engine=new QuietWorldEngine(order,state.settings.interval);
+    // A first selected picture is visible immediately; quiet time earns the rest.
+    engine.earned.push(engine.pool[0]);
+  }
+  pausedRound=null;engine.interval=demo?Math.min(12,state.settings.interval):state.settings.interval;engine.calibrate([base]);
+  mode='running';lastFrame=null;lastPaint=0;
+  renderScene(layout);setView('scene');paint(base);
+  if($('native-fullscreen').checked)void requestFullscreen();
+  $('scale-back').focus({preventScroll:true});
+  if(demo)frame=requestAnimationFrame(loop);
+}
+function paint(db=null){
+  const base=engine?.baseline??-55,limit=engine?engine.threshold(state.settings.tolerance):base+state.settings.tolerance;
+  const activeLimit=engine?.startled?limit-3:limit;
+  const valid=Number.isFinite(db),floor=base-8,value=valid?Math.max(0,Math.min(100,(db-floor)/36*100)):0,target=Math.max(0,Math.min(100,(activeLimit-floor)/36*100));
+  $('test-meter').value=value;$('test-reading').textContent=valid?String(Math.round(value)):'—';
+  $('noise-meter').classList.toggle('signal-missing',!valid);
+  $('meter-dot').style.visibility=valid?'visible':'hidden';
+  $('meter-dot').style.bottom=value+'%';$('meter-target').style.bottom=target+'%';
+  $('meter-target').title=engine?.startled?'Ruhegrenze für die Rückkehr':'Grenze für ruhige Arbeit';
+  $('noise-meter').setAttribute('aria-valuenow',String(Math.round(value)));$('noise-meter').setAttribute('aria-valuetext',valid?Math.round(value)+' von 100'+(demoMode?' · Demo ohne Mikrofon':''):'Kein gültiges Mikrofonsignal');
+  refreshVisibility();
+  const tooLoud=Boolean(valid&&mode==='running'&&engine?.startled);
+  $('stage').classList.toggle('is-too-loud',tooLoud);
+  const warning=$('noise-warning');if(warning)warning.hidden=!tooLoud;
+  const status=!valid?'Mikrofonsignal fehlt. Der Fortschritt wartet.':engine?.startled?'Zu laut. Die Motive erschrecken. Bitte unter die Ruhemarke kommen.':engine?.hidden?'Die Motive kehren zurück.':'Ruhige Arbeit lässt eure Welt wachsen.';
+  if($('live-status').textContent!==status)$('live-status').textContent=status;
+}
+function loop(time){
+  if(!['calibrating','ready','running'].includes(mode))return;
+  const dt=lastFrame===null?0:Math.max(0,Math.min(.15,(time-lastFrame)/1000));lastFrame=time;
+  let db;
+  if(demoMode){db=-62+Math.sin(time/1400)*2;}
+  else{
+    const track=stream?.getAudioTracks()[0];
+    if(!track||track.readyState!=='live'||context?.state!=='running'){audioError(new Error('Audio wurde unterbrochen. Bitte das Mikrofon erneut aktivieren.'));return;}
+    if(track.muted){
+      mutedFor+=dt;
+      if(mutedFor>8){audioError(new Error('Das Mikrofon liefert kein Signal. Bitte Verbindung und Stummschaltung prüfen.'));return;}
+      if(view==='setup')setStatus('mic-status','Warte auf das Mikrofonsignal …');
+      paint();
+      frame=requestAnimationFrame(loop);return;
+    }
+    mutedFor=0;
+    analyser.getFloatTimeDomainData(samples);let square=0;for(const x of samples)square+=x*x;
+    // Exact digital silence is not evidence that the classroom is quiet.
+    // Freeze progress immediately, but tolerate short interruptions before returning to the menu.
+    if(track.enabled===false||square===0){
+      noSignalFor+=dt;paint();
+      if(view==='setup')setStatus('mic-status','Kein Mikrofonsignal. Bitte Stummschaltung und Verbindung prüfen.');
+      if(noSignalFor>=3){audioError(new Error('Kein Mikrofonsignal. Die Runde wurde pausiert. Bitte Mikrofon und Stummschaltung prüfen und erneut einmessen.'));return;}
+      frame=requestAnimationFrame(loop);return;
+    }
+    noSignalFor=0;
+    db=20*Math.log10(Math.max(1e-5,Math.sqrt(square/samples.length)));
+  }
+  if(!Number.isFinite(db)){audioError(new Error('Kein gültiges Mikrofonsignal. Bitte erneut einmessen.'));return;}
+  const alpha=1-Math.exp(-dt/.22);smoothDb=smoothDb===null?db:smoothDb+alpha*(db-smoothDb);
+  const shown=engine?engine.earned.length-engine.hidden:0;
+  if(mode==='calibrating'){
+    calibration.push(smoothDb);calibrationTime+=dt;
+    if(calibrationTime>=6){
+      if(calibration.every(n=>n<=-99)){audioError(new Error('Kein Mikrofonsignal erkannt. Bitte Stummschaltung und Mikrofon prüfen.'));return;}
+      engine=new QuietWorldEngine([],state.settings.interval);engine.calibrate(calibration);mode='ready';updateControls();
+      setStatus('mic-status','✓ Mikrofon bereit. Die Skala reagiert auf deine Stimme. Jetzt kannst du die Welt starten.');
+    }else setStatus('mic-status','Raum einmessen: noch '+Math.max(1,Math.ceil(6-calibrationTime))+' Sekunden bei der gewünschten Arbeitsruhe bleiben.');
+  }else if(mode==='running')engine.tick(smoothDb,dt,state.settings);
+  const visibilityChanged=engine&&engine.earned.length-engine.hidden!==shown;
+  if(visibilityChanged||time-lastPaint>=100||lastPaint===0){lastPaint=time;paint(smoothDb);}
+  moveActors(dt);
+  frame=requestAnimationFrame(loop);
+}
+$('theme').value=state.theme;$('interval').value=String(state.settings.interval);$('tolerance').value=String(state.settings.tolerance);
+$('motion').checked=state.settings.motion;$('adaptive').checked=state.settings.adaptive;
+$('theme').onchange=()=>{state.theme=$('theme').value;save();showWorld();};
+$('all').onclick=()=>{state.selected[state.theme]=current().items.map(i=>i.index);save();renderCards();updateControls();};
+$('retry-media').onclick=()=>{mediaPromises.clear();void loadCurrentMedia();};
+$('prepare').onclick=()=>void prepareMic();$('start').onclick=()=>enterScene(false);$('demo').onclick=()=>enterScene(true);
+$('cancel-mic').onclick=()=>backToSetup('Mikrofonanfrage abgebrochen. Du kannst erneut einmessen oder die Demo nutzen.');
+$('reset-round').onclick=()=>{pausedRound=null;updateControls();};
+$('microphone').onchange=()=>{deviceSelection=$('microphone').value;releaseAudio();engine=null;mode='setup';paint();setStatus('mic-status','Mikrofon gewählt. Bitte aktivieren und neu einmessen.');updateControls();};
+for(const id of ['interval','tolerance','motion','adaptive'])$(id).addEventListener(id==='tolerance'?'input':'change',settingsChanged);
+$('scale-back').onclick=()=>backToSetup();
+$('fullscreen-toggle').onclick=()=>void toggleFullscreen();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='scene')backToSetup();});
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{
+  updateFullscreenControls();
+  if(view==='scene'&&!isFullscreen())backToSetup();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&['starting','calibrating','ready','running'].includes(mode))backToSetup('Ansicht verlassen · Mikrofon ausgeschaltet. Bitte erneut aktivieren und einmessen.');});
+window.addEventListener('pagehide',()=>{if(view==='scene')backToSetup('Ansicht verlassen · Runde pausiert und Mikrofon ausgeschaltet.');else releaseAudio();});
+navigator.mediaDevices?.addEventListener?.('devicechange',()=>void refreshDevices());
+if(window.ResizeObserver)new ResizeObserver(fitScene).observe($('scene'));
+else window.addEventListener('resize',fitScene);
+// Never restore a live view or start a microphone from a saved URL or settings.
+setView('setup');updateFullscreenControls();settingsChanged();showWorld();void refreshDevices();updateControls();
+void openFullscreenOnLoad();
+</script>
+<script src="../material-navigation.js" defer data-sammlung-navigation></script>
+</body>
+</html>

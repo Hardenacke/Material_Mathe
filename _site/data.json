@@ -5,7 +5,7 @@
     "bereiche": 9,
     "inhaltsfelder": 33,
     "themen": 105,
-    "materialien": 419,
+    "materialien": 420,
     "lernspiele": 74,
     "unterstuetzung": 12,
     "zusatzaufgaben": 187,
@@ -2912,6 +2912,13 @@
                   "kategorie": "Lernpfad",
                   "url": "klasse-9/02-funktionen/01-quadratische-funktionen/scheitelpunkt-trainer.html",
                   "beschreibung": "Parabel-Labor, zehn adaptive Trainingsaufgaben und ein Abschlusscheck in beiden Umformungsrichtungen. Mit KI-gestützter Aufgabenauswahl, schrittweisen Hilfen und lokal gespeichertem Fortschritt."
+                },
+                {
+                  "titel": "Quadratische Funktionen Verschiebung Praesentation",
+                  "datei": "Quadratische_Funktionen_Verschiebung_Praesentation.html",
+                  "typ": "HTML",
+                  "kategorie": "HTML",
+                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/Quadratische_Funktionen_Verschiebung_Praesentation.html"
                 },
                 {
                   "titel": "Wiederholung: Die Spur der Normalparabel",

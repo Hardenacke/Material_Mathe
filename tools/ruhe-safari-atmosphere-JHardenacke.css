@@ -1,0 +1,273 @@
+.ambient-detail {
+  --effect-anchor-x: 0%;
+  --effect-anchor-y: 0%;
+  transform: translate(var(--effect-anchor-x), var(--effect-anchor-y)) rotate(var(--effect-rotation)) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+}
+.ambient-sunshine, .ambient-nebula, .ambient-rainbow, .ambient-caustic, .ambient-prism, .ambient-mist {
+  --effect-anchor-x: -50%;
+  --effect-anchor-y: -50%;
+}
+.ambient-aurora { --effect-anchor-x: -25%; --effect-anchor-y: -15%; }
+.ambient-sunbeam {
+  --effect-anchor-x: -50%;
+  transform: translateX(-50%) rotate(calc(var(--beam-angle) + var(--effect-rotation))) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+}
+.ambient-cloud, .ambient-ripple, .ambient-bubble, .ambient-pollen, .ambient-snow,
+.ambient-aurora, .ambient-caustic, .ambient-nebula, .ambient-prism, .ambient-mist, .ambient-confetti {
+  border-radius: var(--effect-radius-start);
+}
+.ambient-cloud {
+  background: radial-gradient(ellipse at var(--cloud-puff-left) 70%, #fff9 0 33%, transparent 35%),
+    radial-gradient(ellipse at 54% var(--cloud-puff-top), #fff9 0 39%, transparent 41%),
+    radial-gradient(ellipse at 78% 70%, #fff9 0 30%, transparent 32%);
+}
+
+.ambient-rain, .ambient-falls, .ambient-dust, .ambient-canopy-leaf,
+.ambient-autumn-leaf, .ambient-blossom, .ambient-winter-flake {
+  animation-name: ambient-fall;
+}
+.ambient-rain {
+  height: 3.2%;
+  border-radius: 50%;
+  background: linear-gradient(transparent, #dffaff90);
+}
+.ambient-falls {
+  height: 20%;
+  background: repeating-linear-gradient(90deg, #cefaff80 0 12%, transparent 12% 32%);
+  mask-image: linear-gradient(transparent, black 28%, transparent 95%);
+  animation-name: ambient-waterfall;
+}
+.ambient-dust, .ambient-winter-flake {
+  aspect-ratio: 1;
+  border-radius: var(--effect-radius-start);
+  background: #faffff;
+}
+.ambient-dust { background: #f6cf96; animation-name: ambient-drift; }
+.ambient-canopy-leaf, .ambient-autumn-leaf, .ambient-blossom {
+  aspect-ratio: .72;
+  border-radius: 75% 10% 72% 28%;
+  background: #9ab953b3;
+}
+.ambient-autumn-leaf { background: #dd844bbd; }
+.ambient-blossom { background: #ffd5e1d9; }
+.ambient-cartoon-cloud, .ambient-cloudshade, .ambient-nightcloud, .ambient-heat {
+  height: 9%;
+  animation-name: ambient-drift;
+}
+.ambient-cartoon-cloud {
+  background: radial-gradient(ellipse at 28% 66%, #fff2 0 32%, transparent 35%),
+    radial-gradient(ellipse at 58% 40%, #fff5 0 40%, transparent 43%);
+}
+.ambient-nightcloud { background: radial-gradient(ellipse, #b4c8f02b, transparent 72%); }
+.ambient-cloudshade { background: radial-gradient(ellipse, #39526535, transparent 70%); }
+.ambient-heat {
+  background: repeating-linear-gradient(0deg, transparent 0 12%, #ffe9ca44 14%, transparent 20%);
+  mask-image: radial-gradient(ellipse, black, transparent 72%);
+}
+.ambient-sunpatch, .ambient-moonhalo {
+  --effect-anchor-x: -50%;
+  --effect-anchor-y: -50%;
+  aspect-ratio: 1.6;
+  animation-name: atmosphere-glow;
+  background: radial-gradient(ellipse, #fff4b964, transparent 70%);
+}
+.ambient-moonhalo { background: radial-gradient(ellipse, #d9ebfb63, transparent 70%); }
+.ambient-stream, .ambient-surf {
+  height: 1.1%;
+  border-top: 2px solid #f7ffffc0;
+  border-radius: var(--effect-radius-start);
+  animation-name: ambient-ripple;
+}
+.ambient-surf { background: linear-gradient(#e3f7f673, transparent); }
+.ambient-spark {
+  aspect-ratio: 1;
+  background: var(--atmosphere-color);
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+  animation-name: ambient-twinkle;
+}
+@keyframes ambient-waterfall {
+  from { transform: translateY(-5%) skewX(var(--effect-skew)) scaleX(var(--effect-scale-x)); opacity: .25; }
+  50% { opacity: .65; }
+  to { transform: translateY(15%) skewX(var(--effect-skew)) scaleX(calc(var(--effect-scale-x) * 1.1)); opacity: .25; }
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate(calc(var(--effect-anchor-x) - var(--effect-drift-x)), var(--effect-anchor-y)) rotate(calc(var(--effect-rotation) - var(--effect-sway))) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+    border-radius: var(--effect-radius-start);
+  }
+  50% {
+    transform: translate(calc(var(--effect-anchor-x) + var(--effect-drift-x)), calc(var(--effect-anchor-y) - var(--effect-drift-y))) rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(var(--effect-skew)) scale(calc(var(--effect-scale-x) * 1.03), calc(var(--effect-scale-y) * .98));
+    border-radius: var(--effect-radius-end);
+  }
+}
+@keyframes ambient-ripple {
+  0%, 100% {
+    transform: rotate(var(--effect-rotation)) skewX(var(--effect-skew)) scale(calc(var(--effect-scale-x) * .55), calc(var(--effect-scale-y) * .7));
+    border-radius: var(--effect-radius-start);
+    opacity: calc(var(--effect-opacity) * .15);
+  }
+  50% {
+    transform: rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(var(--effect-skew)) scale(calc(var(--effect-scale-x) * 1.4), calc(var(--effect-scale-y) * 1.15));
+    border-radius: var(--effect-radius-end);
+    opacity: calc(var(--effect-opacity) * .7);
+  }
+}
+@keyframes ambient-sway {
+  0%, 100% { transform: rotate(calc(var(--effect-rotation) - var(--effect-sway))) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y)); }
+  50% { transform: rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(calc(var(--effect-skew) * .6)) scale(var(--effect-scale-x), var(--effect-scale-y)); }
+}
+@keyframes ambient-rise {
+  0% {
+    transform: translate(0, 0) rotate(var(--effect-rotation)) scale(var(--effect-scale-x), var(--effect-scale-y));
+    border-radius: var(--effect-radius-start);
+    opacity: 0;
+  }
+  20%, 75% { opacity: calc(var(--effect-opacity) * .65); }
+  50% { border-radius: var(--effect-radius-end); }
+  100% {
+    transform: translate(var(--effect-drift-x), calc(0cqh - var(--effect-fall-y))) rotate(calc(var(--effect-rotation) + var(--effect-sway))) scale(calc(var(--effect-scale-x) * 1.04), calc(var(--effect-scale-y) * .97));
+    border-radius: var(--effect-radius-start);
+    opacity: 0;
+  }
+}
+@keyframes ambient-fall {
+  0% {
+    transform: translate(0, 0) rotate(var(--effect-rotation)) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+    opacity: 0;
+  }
+  20%, 75% { opacity: calc(var(--effect-opacity) * .7); }
+  50% { transform: translate(calc(var(--effect-fall-x) * .35), calc(var(--effect-fall-y) * .5)) rotate(calc(var(--effect-rotation) - var(--effect-sway))) skewX(calc(var(--effect-skew) * -.5)) scale(var(--effect-scale-x), var(--effect-scale-y)); }
+  100% {
+    transform: translate(var(--effect-fall-x), var(--effect-fall-y)) rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+    opacity: 0;
+  }
+}
+@keyframes ambient-twinkle {
+  0%, 100% {
+    transform: rotate(var(--effect-rotation)) skewX(var(--effect-skew)) scale(calc(var(--effect-scale-x) * .85), calc(var(--effect-scale-y) * .85));
+    opacity: calc(var(--effect-opacity) * .35);
+  }
+  50% {
+    transform: rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(var(--effect-skew)) scale(calc(var(--effect-scale-x) * 1.15), calc(var(--effect-scale-y) * 1.15));
+    opacity: calc(var(--effect-opacity) * .8);
+  }
+}
+@keyframes atmosphere-glow {
+  0%, 100% {
+    transform: translate(var(--effect-anchor-x), var(--effect-anchor-y)) rotate(calc(var(--effect-rotation) - var(--effect-sway))) skewX(var(--effect-skew)) scale(calc(var(--effect-scale-x) * .96), calc(var(--effect-scale-y) * .98));
+    opacity: calc(var(--effect-opacity) * .45);
+  }
+  50% {
+    transform: translate(var(--effect-anchor-x), var(--effect-anchor-y)) rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(calc(var(--effect-skew) * .6)) scale(calc(var(--effect-scale-x) * 1.06), calc(var(--effect-scale-y) * 1.03));
+    opacity: calc(var(--effect-opacity) * .65);
+  }
+}
+@keyframes atmosphere-beam {
+  0%, 100% {
+    transform: translateX(-50%) rotate(calc(var(--beam-angle) + var(--effect-rotation) - var(--effect-sway))) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+    opacity: calc(var(--effect-opacity) * .3);
+  }
+  50% {
+    transform: translateX(-50%) rotate(calc(var(--beam-angle) + var(--effect-rotation) + var(--effect-sway))) skewX(calc(var(--effect-skew) * .7)) scale(calc(var(--effect-scale-x) * 1.04), var(--effect-scale-y));
+    opacity: calc(var(--effect-opacity) * .55);
+  }
+}
+@keyframes atmosphere-water {
+  0%, 100% {
+    transform: translate(var(--effect-anchor-x), var(--effect-anchor-y)) rotate(calc(var(--effect-rotation) - var(--effect-sway))) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+    border-radius: var(--effect-radius-start);
+    opacity: calc(var(--effect-opacity) * .35);
+  }
+  50% {
+    transform: translate(calc(var(--effect-anchor-x) + var(--effect-drift-x)), calc(var(--effect-anchor-y) - var(--effect-drift-y))) rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(calc(var(--effect-skew) * -.5)) scale(calc(var(--effect-scale-x) * 1.04), calc(var(--effect-scale-y) * .96));
+    border-radius: var(--effect-radius-end);
+    opacity: calc(var(--effect-opacity) * .6);
+  }
+}
+@keyframes atmosphere-meteor {
+  0%, 2% { transform: translate(0, 0) rotate(var(--effect-rotation)) scale(var(--effect-scale-x), var(--effect-scale-y)); opacity: 0; }
+  4% { opacity: calc(var(--effect-opacity) * .9); }
+  16%, 100% { transform: translate(var(--effect-fall-x), var(--effect-fall-y)) rotate(var(--effect-rotation)) scale(var(--effect-scale-x), var(--effect-scale-y)); opacity: 0; }
+}
+@keyframes atmosphere-firefly {
+  0%, 100% {
+    transform: translate(calc(0cqw - var(--effect-drift-x)), var(--effect-drift-y)) rotate(calc(var(--effect-rotation) - var(--effect-sway))) skewX(var(--effect-skew)) scale(var(--effect-scale-x), var(--effect-scale-y));
+    border-radius: var(--effect-radius-start);
+    opacity: calc(var(--effect-opacity) * .3);
+  }
+  50% {
+    transform: translate(var(--effect-drift-x), calc(0cqh - var(--effect-drift-y))) rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(calc(var(--effect-skew) * -.5)) scale(calc(var(--effect-scale-x) * .96), calc(var(--effect-scale-y) * 1.04));
+    border-radius: var(--effect-radius-end);
+    opacity: calc(var(--effect-opacity) * .85);
+  }
+}
+.ambient-aquarium-bubble {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #e0fff0a8;
+  background: radial-gradient(circle at 31% 26%, #f5fff3b0 4%, transparent 23%);
+  opacity: 0;
+  animation-name: aquarium-bubble-rise;
+  animation-timing-function: linear;
+}
+
+.ambient-aquarium-ray {
+  height: 75%;
+  opacity: .13;
+  background: linear-gradient(90deg, transparent, #e8ffcb58 48%, transparent);
+  transform-origin: top;
+  transform: rotate(22deg);
+  animation-name: aquarium-light;
+}
+
+.ambient-aquarium-caustic {
+  height: 9%;
+  border-radius: 50%;
+  opacity: .14;
+  background: radial-gradient(ellipse, #fff7c78c, transparent 68%);
+  animation-name: aquarium-caustic;
+}
+
+.ambient-aquarium-plant {
+  background: center bottom / contain no-repeat;
+  transform-origin: 50% 97%;
+  opacity: .93;
+  animation-name: aquarium-plant-sway;
+}
+
+@keyframes aquarium-bubble-rise {
+  0% { transform: scale(.7); opacity: 0; }
+  15% { opacity: .77; }
+  48% { transform: translate(7px, -27cqh) scale(.95); }
+  77% { opacity: .56; }
+  100% { transform: translate(-3px, -56cqh) scale(1.1); opacity: 0; }
+}
+
+@keyframes aquarium-light {
+  0%, 100% { transform: rotate(19deg); opacity: .13; }
+  50% { transform: rotate(25deg); opacity: .38; }
+}
+
+@keyframes aquarium-caustic {
+  0%, 100% { transform: translateX(-20%) scaleX(.81); opacity: .14; }
+  50% { transform: translateX(31%) scaleX(1.18); opacity: .48; }
+}
+
+@keyframes aquarium-plant-sway {
+  0%, 100% { transform: skewX(-3deg); }
+  50% { transform: skewX(5deg); }
+}
+
+@keyframes atmosphere-aurora {
+  0%, 100% {
+    transform: translate(var(--effect-anchor-x), var(--effect-anchor-y)) rotate(calc(var(--effect-rotation) - var(--effect-sway))) skewX(calc(var(--effect-skew) - 6deg)) scale(var(--effect-scale-x), calc(var(--effect-scale-y) * .88));
+    border-radius: var(--effect-radius-start);
+    opacity: calc(var(--effect-opacity) * .4);
+  }
+  50% {
+    transform: translate(calc(var(--effect-anchor-x) + var(--effect-drift-x)), var(--effect-anchor-y)) rotate(calc(var(--effect-rotation) + var(--effect-sway))) skewX(calc(var(--effect-skew) + 6deg)) scale(calc(var(--effect-scale-x) * 1.03), calc(var(--effect-scale-y) * 1.08));
+    border-radius: var(--effect-radius-end);
+    opacity: calc(var(--effect-opacity) * .7);
+  }
+}
