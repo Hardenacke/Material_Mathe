@@ -1340,5 +1340,444 @@ globalThis.RuheSafariWorlds = [
       {"index": 4, "name": "Rotkehlchen", "image": "assets/ruhe-safari/zauberwald/tier-21-rotkehlchen.webp", "baseSize": 0.05, "sceneMotion": "gliding", "pose": {"x": 0.48, "y": 0.37, "portraitX": 0.4716, "portraitY": 0.37, "portraitSize": 0.0749, "ground": false}, "artworkBounds": [0.045, 0.07, 0.965, 0.895]},
       {"index": 5, "name": "Blaumeise", "image": "assets/ruhe-safari/zauberwald/tier-22-blaumeise.webp", "baseSize": 0.05, "sceneMotion": "fluttering", "pose": {"x": 0.79, "y": 0.31, "portraitX": 0.9, "portraitY": 0.31, "portraitSize": 0.0719, "ground": false}, "artworkBounds": [0.025, 0.075, 0.98, 0.86]}
     ]
-  }
+  },
+{
+  "id": "welpenschule",
+  "name": "Welpenschule – Der ruhige Hundegarten",
+  "background": "assets/ruhe-safari/welpenschule/garten-quer.webp",
+  "fixedLayout": true,
+  "atmosphere": "zaubergarten",
+  "arrivalOrder": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "layouts": {
+    "landscape": {
+      "background": "assets/ruhe-safari/welpenschule/garten-quer.webp",
+      "aspect": 1.7768331562167907,
+      "positions": {
+        "milo": {
+          "x": 34,
+          "y": 57,
+          "displayWidth": 10.1,
+          "layer": 9,
+          "groundShadow": true,
+          "revealWith": "milo",
+          "size": 0.11525705794947994,
+          "heightRatio": 1.0
+        },
+        "pippa": {
+          "x": 30,
+          "y": 78,
+          "displayWidth": 11.6,
+          "layer": 12,
+          "groundShadow": true,
+          "revealWith": "pippa",
+          "size": 0.11599999999999999,
+          "heightRatio": 0.875
+        },
+        "nala": {
+          "x": 55.9,
+          "y": 73,
+          "displayWidth": 12.9,
+          "layer": 14,
+          "groundShadow": true,
+          "revealWith": "nala",
+          "size": 0.129,
+          "heightRatio": 0.6080729166666666
+        },
+        "oskar": {
+          "x": 77.4,
+          "y": 76,
+          "displayWidth": 11.2,
+          "layer": 15,
+          "groundShadow": true,
+          "revealWith": "oskar",
+          "size": 0.11199999999999999,
+          "heightRatio": 0.5208333333333334
+        },
+        "keks": {
+          "x": 36.2,
+          "y": 94,
+          "displayWidth": 12,
+          "layer": 18,
+          "groundShadow": true,
+          "revealWith": "keks",
+          "size": 0.12,
+          "heightRatio": 0.7239583333333334
+        },
+        "flocke": {
+          "x": 64.2,
+          "y": 92.4,
+          "displayWidth": 10.6,
+          "layer": 20,
+          "groundShadow": false,
+          "revealWith": "flocke",
+          "size": 0.106,
+          "heightRatio": 0.7786458333333334
+        },
+        "taps": {
+          "x": 81,
+          "y": 57,
+          "displayWidth": 8.7,
+          "layer": 13,
+          "groundShadow": true,
+          "revealWith": "taps",
+          "size": 0.11974193548387098,
+          "heightRatio": 1.0
+        },
+        "heidi": {
+          "x": 17.5,
+          "y": 67,
+          "displayWidth": 9.3,
+          "layer": 16,
+          "groundShadow": true,
+          "revealWith": "heidi",
+          "size": 0.09300000000000001,
+          "heightRatio": 0.51953125
+        },
+        "muffin": {
+          "x": 76.8,
+          "y": 94,
+          "displayWidth": 10.7,
+          "layer": 21,
+          "groundShadow": false,
+          "revealWith": "muffin",
+          "size": 0.107,
+          "heightRatio": 0.5677083333333334
+        },
+        "wasserschale": {
+          "x": 22.45,
+          "y": 68.7,
+          "displayWidth": 3.8,
+          "layer": 17,
+          "groundShadow": true,
+          "size": 0.038,
+          "heightRatio": 0.5078125
+        },
+        "stoffball": {
+          "x": 44,
+          "y": 94.2,
+          "displayWidth": 3.05,
+          "layer": 19,
+          "groundShadow": true,
+          "size": 0.0305,
+          "heightRatio": 1.0
+        },
+        "tunnel": {
+          "x": 47.5,
+          "y": 68,
+          "displayWidth": 17,
+          "layer": 5,
+          "groundShadow": true,
+          "size": 0.17,
+          "heightRatio": 0.6796875
+        },
+        "balancierbrett": {
+          "x": 73.0,
+          "y": 76,
+          "displayWidth": 16.4,
+          "layer": 8,
+          "groundShadow": true,
+          "size": 0.16399999999999998,
+          "heightRatio": 0.1953125
+        },
+        "ruhedecke": {
+          "x": 70.6,
+          "y": 96.2,
+          "displayWidth": 27.1,
+          "layer": 2,
+          "groundShadow": false,
+          "size": 0.271,
+          "heightRatio": 0.28515625
+        },
+        "lichtfleck": {
+          "x": 27,
+          "y": 86,
+          "displayWidth": 21,
+          "layer": 1,
+          "groundShadow": false,
+          "size": 0.21,
+          "heightRatio": 0.4375
+        }
+      }
+    },
+    "portrait": {
+      "background": "assets/ruhe-safari/welpenschule/garten-hoch.webp",
+      "aspect": 0.75,
+      "positions": {
+        "milo": {
+          "x": 53,
+          "y": 44.6,
+          "displayWidth": 17.6,
+          "layer": 9,
+          "groundShadow": true,
+          "revealWith": "milo",
+          "size": 0.20084398216939078,
+          "heightRatio": 1.0
+        },
+        "pippa": {
+          "x": 22,
+          "y": 63,
+          "displayWidth": 23,
+          "layer": 12,
+          "groundShadow": true,
+          "revealWith": "pippa",
+          "size": 0.23,
+          "heightRatio": 0.875
+        },
+        "nala": {
+          "x": 70,
+          "y": 65.6,
+          "displayWidth": 22.2,
+          "layer": 14,
+          "groundShadow": true,
+          "revealWith": "nala",
+          "size": 0.222,
+          "heightRatio": 0.6080729166666666
+        },
+        "oskar": {
+          "x": 67,
+          "y": 81,
+          "displayWidth": 20.9,
+          "layer": 15,
+          "groundShadow": true,
+          "revealWith": "oskar",
+          "size": 0.209,
+          "heightRatio": 0.5208333333333334
+        },
+        "keks": {
+          "x": 23,
+          "y": 80,
+          "displayWidth": 23,
+          "layer": 18,
+          "groundShadow": true,
+          "revealWith": "keks",
+          "size": 0.23,
+          "heightRatio": 0.7239583333333334
+        },
+        "flocke": {
+          "x": 38.5,
+          "y": 95,
+          "displayWidth": 20.8,
+          "layer": 20,
+          "groundShadow": false,
+          "revealWith": "flocke",
+          "size": 0.20800000000000005,
+          "heightRatio": 0.7786458333333334
+        },
+        "taps": {
+          "x": 81,
+          "y": 43.8,
+          "displayWidth": 14,
+          "layer": 13,
+          "groundShadow": true,
+          "revealWith": "taps",
+          "size": 0.19268817204301078,
+          "heightRatio": 1.0
+        },
+        "heidi": {
+          "x": 22.5,
+          "y": 43.5,
+          "displayWidth": 15,
+          "layer": 16,
+          "groundShadow": true,
+          "revealWith": "heidi",
+          "size": 0.15,
+          "heightRatio": 0.51953125
+        },
+        "muffin": {
+          "x": 61.3,
+          "y": 95.5,
+          "displayWidth": 20,
+          "layer": 21,
+          "groundShadow": false,
+          "revealWith": "muffin",
+          "size": 0.20000000000000004,
+          "heightRatio": 0.5677083333333334
+        },
+        "wasserschale": {
+          "x": 30.2,
+          "y": 44.8,
+          "displayWidth": 6.4,
+          "layer": 17,
+          "groundShadow": true,
+          "size": 0.064,
+          "heightRatio": 0.5078125
+        },
+        "stoffball": {
+          "x": 37,
+          "y": 80.4,
+          "displayWidth": 5.3,
+          "layer": 19,
+          "groundShadow": true,
+          "size": 0.053,
+          "heightRatio": 1.0
+        },
+        "tunnel": {
+          "x": 58,
+          "y": 62.6,
+          "displayWidth": 29.5,
+          "layer": 5,
+          "groundShadow": true,
+          "size": 0.295,
+          "heightRatio": 0.6796875
+        },
+        "balancierbrett": {
+          "x": 59.5,
+          "y": 81.2,
+          "displayWidth": 31.7,
+          "layer": 8,
+          "groundShadow": true,
+          "size": 0.317,
+          "heightRatio": 0.1953125
+        },
+        "ruhedecke": {
+          "x": 50,
+          "y": 97.4,
+          "displayWidth": 52,
+          "layer": 2,
+          "groundShadow": false,
+          "size": 0.52,
+          "heightRatio": 0.28515625
+        },
+        "lichtfleck": {
+          "x": 35,
+          "y": 72,
+          "displayWidth": 32,
+          "layer": 1,
+          "groundShadow": false,
+          "size": 0.32,
+          "heightRatio": 0.4375
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "index": 0,
+      "id": "milo",
+      "name": "Milo – Cremefarbener Retrieverwelpe",
+      "image": "assets/ruhe-safari/welpenschule/milo.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.061197916666666664,
+        0.0,
+        0.9375,
+        1.0
+      ]
+    },
+    {
+      "index": 1,
+      "id": "pippa",
+      "name": "Pippa – Braunweiße Beaglewelpin",
+      "image": "assets/ruhe-safari/welpenschule/pippa.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.0,
+        0.0625,
+        1.0,
+        0.9375
+      ]
+    },
+    {
+      "index": 2,
+      "id": "nala",
+      "name": "Nala – Schwarze Labradorwelpin",
+      "image": "assets/ruhe-safari/welpenschule/nala.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.0,
+        0.1953125,
+        1.0,
+        0.8033854166666666
+      ]
+    },
+    {
+      "index": 3,
+      "id": "oskar",
+      "name": "Oskar – Rotbrauner Dackelwelpe",
+      "image": "assets/ruhe-safari/welpenschule/oskar.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.0,
+        0.23958333333333334,
+        1.0,
+        0.7604166666666667
+      ]
+    },
+    {
+      "index": 4,
+      "id": "keks",
+      "name": "Keks – Gefleckter Mischlingswelpe",
+      "image": "assets/ruhe-safari/welpenschule/keks.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.0,
+        0.13802083333333334,
+        1.0,
+        0.8619791666666667
+      ]
+    },
+    {
+      "index": 5,
+      "id": "flocke",
+      "name": "Flocke – Hellapricotfarbener Pudelwelpe",
+      "image": "assets/ruhe-safari/welpenschule/flocke.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.0,
+        0.11067708333333333,
+        1.0,
+        0.8893229166666667
+      ]
+    },
+    {
+      "index": 6,
+      "id": "taps",
+      "name": "Taps – Schwarzweißer Border-Collie-Welpe",
+      "image": "assets/ruhe-safari/welpenschule/taps.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.13671875,
+        0.0,
+        0.86328125,
+        1.0
+      ]
+    },
+    {
+      "index": 7,
+      "id": "heidi",
+      "name": "Heidi – Weiße Dackelwelpin mit Locken",
+      "image": "assets/ruhe-safari/welpenschule/heidi.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.0,
+        0.23958333333333334,
+        1.0,
+        0.7591145833333334
+      ]
+    },
+    {
+      "index": 8,
+      "id": "muffin",
+      "name": "Muffin – Brauner Spanielwelpe",
+      "image": "assets/ruhe-safari/welpenschule/muffin.webp",
+      "sceneMotion": "gentle",
+      "artworkBounds": [
+        0.0,
+        0.21614583333333334,
+        1.0,
+        0.7838541666666667
+      ]
+    }
+  ]
+}
 ];

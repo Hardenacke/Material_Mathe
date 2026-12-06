@@ -18,9 +18,41 @@ function seededRandom(seed) {
   };
 }
 
+test('Welpenschule behält Stationen, Größen und Reihenfolge in beiden Formaten', () => {
+  const garden = worlds.find((world) => world.id === 'welpenschule');
+  assert.deepEqual(garden.arrivalOrder, garden.items.map((item) => item.index));
+  assert.deepEqual(garden.items.map((item) => item.id), ['milo', 'pippa', 'nala', 'oskar', 'keks', 'flocke', 'taps', 'heidi', 'muffin']);
+  for (const portrait of [false, true]) {
+    const world = { ...garden, portrait };
+    const fixed = garden.layouts[portrait ? 'portrait' : 'landscape'];
+    const layout = scene.createLayout(world, garden.arrivalOrder);
+    assert.equal(layout.aspect, fixed.aspect);
+    const background = readFileSync(new URL(`../tools/${fixed.background}`, import.meta.url));
+    assert.equal(background.toString('ascii', 8, 12), 'WEBP');
+    for (const actor of layout.placements) {
+      const item = world.items[actor.index], pose = fixed.positions[item.id];
+      const art = scene.artworkFor(world, item);
+      assert.equal(actor.x, pose.x / 100);
+      assert.ok(Math.abs(actor.y + actor.size * (art.bottom - art.top) * layout.aspect / 2 - pose.y / 100) < 1e-12);
+      assert.ok(actor.bounds.every((coordinate) => coordinate > 0 && coordinate < 1));
+      assert.ok(!layout.placements.some((other) => other !== actor && scene.overlaps(actor.bounds, other.bounds)));
+    }
+    const selected = scene.createLayout(world, [0, 7]);
+    const before = structuredClone(selected.placements);
+    assert.deepEqual(scene.syncVisible(world, selected, [0, 7]), [0, 7]);
+    scene.stepMotion(world, selected, [0, 7], 0.1);
+    assert.deepEqual(selected.placements, before);
+    for (const id of ['tunnel', 'balancierbrett', 'ruhedecke', 'stoffball', 'wasserschale', 'lichtfleck']) {
+      assert.ok(fixed.positions[id]);
+      const image = readFileSync(new URL(`../tools/assets/ruhe-safari/welpenschule/${id}.webp`, import.meta.url));
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    }
+  }
+});
+
 test('Neue Welten enthalten ausschließlich die vollständigen lokalen Bildsätze mit vermessenen Bildgrenzen', () => {
   assert.equal(new Set(worlds.map((world) => world.id)).size, worlds.length);
-  const expected = [['zauberwald', 36], ['otterwelt', 12], ['axolotl', 8], ['regenwald', 6], ['bauernhof', 8],
+  const expected = [['welpenschule', 9], ['zauberwald', 36], ['otterwelt', 12], ['axolotl', 8], ['regenwald', 6], ['bauernhof', 8],
     ['almwiese', 6], ['nachtgarten', 6], ['kueste', 6], ['oase', 6], ['kirschblueten', 6],
     ['maercheninseln', 6], ['fruehling', 6], ['sommer', 6], ['herbst', 6], ['winter', 6]];
   for (const [worldId, count] of expected) {
@@ -43,7 +75,7 @@ test('Neue Welten enthalten ausschließlich die vollständigen lokalen Bildsätz
 });
 
 test('Alle Weltbilder liegen lokal vor und sind vom HTML getrennt', () => {
-  assert.equal(baseWorlds.length, 26);
+  assert.equal(baseWorlds.length, 27);
   assert.doesNotMatch(source, /data:image\/|id="world-data"/);
   for (const world of baseWorlds) {
     const decorations = (world.decorations || []).flatMap(([, , , , , , image]) => image ? [image] : []);

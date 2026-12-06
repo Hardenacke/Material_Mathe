@@ -58,6 +58,7 @@
   }
 
   function sizeProfileFor(world, item) {
+    if (world.fixedLayout) return { base: fixedLayoutFor(world).positions[item.id].size, variation: 0 };
     if (world.mode === 'meerkats') return { base: 0.078, variation: 0.08 };
     if (world.composition) return { base: world.portrait ? item.pose.portraitSize : item.baseSize, variation: 0.06 };
     return { base: baseSizes[world.id]?.[item.index] || item.baseSize || 0.09,
@@ -96,6 +97,7 @@
   }
 
   function habitatFor(world, item) {
+    if (world.fixedLayout) return { zones: [[0, 0, 1, 1]], blocked: [] };
     const name = item.name;
     if (world.id === 'sommer' && item.surface === 'water') {
       return { zones: zonesInScene(world, summerStream), blocked: [] };
@@ -166,6 +168,7 @@
   }
 
   function aspectFor(world) {
+    if (world.fixedLayout) return fixedLayoutFor(world).aspect;
     if (world.composition && world.portrait) return 5 / 4;
     return ['safari', 'erdmaennchensafari', 'zaubergarten', 'zukunftsstadt', 'dinosaurier', 'forschungsinsel', 'winterdorf', 'zauberwald', 'otterwelt'].includes(world.id) ? 4 / 3 : landscapeAspect;
   }
@@ -239,7 +242,25 @@
     });
   }
 
+  function fixedLayoutFor(world) {
+    return world.layouts[world.portrait ? 'portrait' : 'landscape'];
+  }
+
   function createLayout(world, selected, random = Math.random) {
+    if (world.fixedLayout) {
+      const { aspect, positions } = fixedLayoutFor(world);
+      const placements = world.items.filter((item) => selected.includes(item.index)).map((item) => {
+        const pose = positions[item.id], art = artworkFor(world, item), size = pose.size;
+        const halfWidth = size * (art.right - art.left) / 2 + 0.00001;
+        const halfHeight = size * (art.bottom - art.top) * aspect / 2 + 0.00001;
+        const actor = { index: item.index, x: pose.x / 100,
+          y: pose.y / 100 - size * (art.bottom - art.top) * aspect / 2,
+          size, baseSize: size, sizeFactor: 1, halfWidth, halfHeight };
+        actor.bounds = boundsAt(actor, actor);
+        return actor;
+      });
+      return { aspect, placements };
+    }
     const aspect = aspectFor(world);
     const height = 1000 / aspect;
     const items = world.items.filter((item) => selected.includes(item.index)).map((item) => {
@@ -439,6 +460,10 @@
   }
 
   function syncVisible(world, layout, visible, random = Math.random) {
+    if (world.fixedLayout) {
+      layout.present = visible.filter((index) => layout.placements.some((actor) => actor.index === index));
+      return layout.present;
+    }
     layout.homes ||= Object.fromEntries(layout.placements.map(({ index, x, y, bounds }) => [index, { x, y, bounds }]));
     const requested = new Set(visible);
     const present = new Set((layout.present || []).filter((index) => requested.has(index)));

@@ -61,6 +61,7 @@
 @media(max-width:750px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.world-header{grid-template-columns:1fr 160px}.audio-row{grid-template-columns:1fr}.audio-panel{padding:18px}}@media(max-width:450px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.world-header{grid-template-columns:1fr}.world-header img{max-height:150px;aspect-ratio:auto}.settings{grid-template-columns:1fr}.start-row button{width:100%;flex-basis:100%}.scale-sidebar{padding-left:20px;padding-right:9px}.scale-tick{right:calc(100% + 5px)}}@media(prefers-reduced-motion:reduce){#app .sprite{animation:none!important}.placed,.haze,.meter-dot{transition:none!important}}
 
 .scale-sidebar{position:relative}.scale-exit{position:absolute;inset:0;z-index:5;width:100%;height:100%;min-height:0;border:0;border-radius:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation}.scale-exit:hover{background:transparent}.scale-exit:focus-visible{outline-offset:-4px}.noise-meter.signal-missing{filter:grayscale(1);opacity:.45}
+.garden-prop{position:absolute;height:auto;transform:translate(-50%,-100%);pointer-events:none}#stage[data-world=welpenschule] .haze{z-index:30}#stage[data-world=welpenschule] .startled-sign{z-index:31}
 </style>
 <link rel="stylesheet" href="ruhe-safari-cozy.css">
 <link rel="stylesheet" href="ruhe-safari-atmosphere.css">
@@ -246,7 +247,7 @@ async function loadCurrentMedia(){
   try{
     const world=current();
     const decorationImages=(world.decorations||[]).map(([, , , , , , image])=>image).filter(Boolean);
-    await Promise.all([...new Set([world.background,...world.items.map(item=>item.image),...decorationImages])].map(imageLoaded));
+    await Promise.all([...new Set([world.background,...world.items.map(item=>item.image),...Object.values(world.layouts||{}).flatMap(layout=>[layout.background,...Object.keys(layout.positions).filter(id=>!world.items.some(item=>item.id===id)).map(id=>'assets/ruhe-safari/'+world.id+'/'+id+'.webp')]),...decorationImages])].map(imageLoaded));
     if(token!==mediaToken)return;mediaReady=true;setStatus('asset-status','✓ Hintergrund und alle '+world.items.length+' Motive sind geladen und sichtbar.');
   }catch(e){if(token!==mediaToken)return;setStatus('asset-status','Ein Bild konnte nicht geprüft werden. Bitte erneut prüfen oder die Datei neu öffnen.',true);$('retry-media').hidden=false;}
   updateControls();
@@ -296,7 +297,7 @@ function fitScene(){
   const scene=$('scene'),plane=scene.querySelector('.world-plane');
   $('stage').style.setProperty('--navigation-height',Math.max(0,$('sammlung-navigation')?.getBoundingClientRect().bottom||0)+'px');
   if(!plane||!sceneLayout||!scene.clientWidth||!scene.clientHeight)return;
-  if(view==='scene'&&sceneWorld.composition&&sceneWorld.portrait!==portraitViewport.matches){
+  if(view==='scene'&&(sceneWorld.composition||sceneWorld.fixedLayout)&&sceneWorld.portrait!==portraitViewport.matches){
     renderScene();
     return;
   }
@@ -305,15 +306,23 @@ function fitScene(){
 }
 function renderScene(layout=null){
   const world=current(),scene=$('scene');scene.replaceChildren();scene.style.backgroundImage='none';
-  const w=world.composition?{...world,portrait:portraitViewport.matches}:world;
+  const w=(world.composition||world.fixedLayout)?{...world,portrait:portraitViewport.matches}:world;
   sceneWorld=w;
   const mood=RuheSafariScene.moodFor(w);$('stage').dataset.world=w.id;
   for(const [key,value] of Object.entries(mood))$('stage').style.setProperty('--cozy-'+key,value);
-  const sameFormat=!w.composition||Boolean(layout?.portrait)===w.portrait;
+  const sameFormat=!(w.composition||w.fixedLayout)||Boolean(layout?.portrait)===w.portrait;
   sceneLayout=(sameFormat&&layout)||RuheSafariScene.createLayout(w,state.selected[w.id]);
-  if(w.composition)sceneLayout.portrait=w.portrait;
-  const plane=document.createElement('div');plane.className='world-plane';plane.style.backgroundImage='url("'+w.background+'")';scene.append(plane);
-  plane.append(RuheSafariScene.createAmbiance(w));
+  if(w.composition||w.fixedLayout)sceneLayout.portrait=w.portrait;
+  const fixed=w.fixedLayout?w.layouts[w.portrait?'portrait':'landscape']:null;
+  const plane=document.createElement('div');plane.className='world-plane';plane.style.backgroundImage='url("'+(fixed?.background||w.background)+'")';scene.append(plane);
+  if(fixed)for(const [id,pose] of Object.entries(fixed.positions)){
+    if(w.items.some(item=>item.id===id))continue;
+    const prop=document.createElement('img');prop.className='garden-prop';prop.alt='';prop.setAttribute('aria-hidden','true');
+    prop.src='assets/ruhe-safari/'+w.id+'/'+id+'.webp';
+    prop.style.left=pose.x+'%';prop.style.top=(pose.y+pose.size*fixed.aspect*(1-pose.heightRatio)*50)+'%';prop.style.width=pose.size*100+'%';prop.style.zIndex=pose.layer;
+    plane.append(prop);
+  }
+  if(!fixed)plane.append(RuheSafariScene.createAmbiance(w));
   actorNodes=new Map();lastVisible=new Set();
   for(const item of w.items){
     if(!state.selected[w.id].includes(item.index))continue;
@@ -321,6 +330,7 @@ function renderScene(layout=null){
     const position=sceneLayout.placements.find(placed=>placed.index===item.index);
     actor.style.left=position.x*100+'%';actor.style.top=position.y*100+'%';actor.style.width=RuheSafariScene.visualSizeFor(w,item,position)*100+'%';
     actor.dataset.index=item.index;
+    if(fixed)actor.style.zIndex=fixed.positions[item.id].layer;
     const visual=sprite(item),motion=RuheSafariScene.motionFor(w,item);visual.classList.add(motion);
     const profile=RuheSafariScene.motionProfileFor(w,item);
     const art=RuheSafariScene.artworkFor(w,item),image=visual.querySelector('img');
