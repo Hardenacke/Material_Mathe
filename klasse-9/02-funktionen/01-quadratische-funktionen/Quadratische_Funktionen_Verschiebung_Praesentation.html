@@ -10,8 +10,8 @@
 .road-item h3,.road-item p{margin:0;font-size:23px;line-height:1.2}
 .road-item .katex{font-size:1.2em}
 .road-item .qmark{display:grid;place-items:center;font-size:118px;font-weight:700;color:var(--green);background:#e8eddf;border-radius:22px}
-.formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:center;text-align:center}.formula{font-size:66px;display:flex;align-items:center;justify-content:center;min-height:170px;border-bottom:3px solid #9db59b}.formula.compact{font-size:48px;min-height:96px}.vanish{visibility:hidden}.reveal{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.question{font-size:44px;font-weight:700;max-width:1070px;line-height:1.2}.callout{background:#e7eddf;border-left:7px solid var(--green);padding:21px 26px;border-radius:0 12px 12px 0;font-size:31px;line-height:1.3}.callout strong{color:var(--green)}.task{display:flex;gap:22px;align-items:flex-start;font-size:35px;line-height:1.25}.task .n{flex:none;color:var(--green);font-size:29px;font-weight:bold;width:52px;height:52px;background:var(--lime);border-radius:50%;display:grid;place-items:center}.task strong{color:var(--green)}.tasks{display:grid;gap:24px}.meta{display:flex;align-items:center;gap:18px;font-size:22px;font-weight:600;color:var(--muted)}.foot{position:absolute;bottom:24px;left:68px;right:68px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:17px;font-weight:600}.foot .phase{letter-spacing:1.7px;text-transform:uppercase}.icon{width:70px;height:70px;color:var(--green);display:block}.small-icon{width:36px;height:36px;color:var(--green)}.process{display:flex;justify-content:space-between;align-items:center;gap:24px}.process .unit{flex:1;text-align:center;display:grid;justify-items:center;gap:12px}.process .arrow{font-size:48px;color:#8da78c}.process .unit h2{font-size:30px}.process .unit p{font-size:24px;color:var(--muted)}
-.work-plan{align-items:flex-start}
+.formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:center;text-align:center}.formula{font-size:66px;display:flex;align-items:center;justify-content:center;min-height:170px;border-bottom:3px solid #9db59b}.formula.compact{font-size:48px;min-height:96px}.vanish{visibility:hidden}.reveal{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.question{font-size:44px;font-weight:700;max-width:1070px;line-height:1.2}.callout{background:#e7eddf;border-left:7px solid var(--green);padding:21px 26px;border-radius:0 12px 12px 0;font-size:31px;line-height:1.3}.callout strong{color:var(--green)}.meta{display:flex;align-items:center;gap:18px;font-size:22px;font-weight:600;color:var(--muted)}.foot{position:absolute;bottom:24px;left:68px;right:68px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:17px;font-weight:600}.foot .phase{letter-spacing:1.7px;text-transform:uppercase}.icon{width:70px;height:70px;color:var(--green);display:block}.small-icon{width:36px;height:36px;color:var(--green)}.process{display:flex;justify-content:space-between;align-items:center;gap:24px}.process .unit{flex:1;text-align:center;display:grid;justify-items:center;gap:12px}.process .arrow{font-size:48px;color:#8da78c}.process .unit h2{font-size:30px}.process .unit p{font-size:24px;color:var(--muted)}
+.work-plan{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:start}
 .work-plan .arrow{margin-top:7px}
 .work-plan .unit h2{font-size:38px}
 .work-plan .unit p{font-size:23px;line-height:1.35}
@@ -282,7 +282,7 @@ const paths={user:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 
 const mathRender=(root=document)=>{root.querySelectorAll('[data-tex]').forEach(n=>{if(n.dataset.done===n.dataset.tex)return;katex.render(n.dataset.tex,n,{throwOnError:true,strict:'error',trust:false,output:'htmlAndMathml'});n.dataset.done=n.dataset.tex;})};
 let uid=0;function plot({xmin=-4,xmax=4,ymin=-3,ymax=7,curves=[],w=420,h=445,mini=false,labels=true,vertices=false}={}){const pad=mini?12:30, sc=Math.min((w-2*pad)/(xmax-xmin),(h-2*pad)/(ymax-ymin)), pw=(xmax-xmin)*sc,ph=(ymax-ymin)*sc,L=(w-pw)/2,T=(h-ph)/2,X=x=>L+(x-xmin)*sc,Y=y=>T+(ymax-y)*sc;let id='clip'+(++uid),out=`<svg class="graph" viewBox="0 0 ${w} ${h}" role="img" aria-label="Koordinatensystem mit Funktionsgraphen"><defs><clipPath id="${id}"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath></defs><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="#fff" stroke="#d5ded2"/>`;for(let x=Math.ceil(xmin);x<=xmax;x++)out+=`<path d="M${X(x)} ${T}V${T+ph}" stroke="#dde4dc" stroke-width="1"/>`;for(let y=Math.ceil(ymin);y<=ymax;y++)out+=`<path d="M${L} ${Y(y)}H${L+pw}" stroke="#dde4dc" stroke-width="1"/>`;const x0=X(0),y0=Y(0);out+=`<path d="M${L-6} ${y0}H${L+pw+6}m-7 -4 7 4-7 4M${x0} ${T+ph+6}V${T-6}m-4 7 4-7 4 7" fill="none" stroke="#405047" stroke-width="1.6"/>`;const lab=(s,x,y,ww=30,hh=23)=>`<foreignObject x="${x-ww/2}" y="${y-hh/2}" width="${ww}" height="${hh}"><div xmlns="http://www.w3.org/1999/xhtml" class="math-label">${M(s)}</div></foreignObject>`;if(!mini&&labels){for(let x=Math.ceil(xmin);x<=xmax;x++)if(x)out+=lab(x,X(x),y0+13);for(let y=Math.ceil(ymin);y<=ymax;y++)if(y&&(sc>=24||y%2===0))out+=lab(y,x0-18,Y(y));out+=lab('x',L+pw+15,y0-13)+lab('y',x0+13,T-13)}out+=`<g clip-path="url(#${id})">`;for(const c of curves){const f=c.fn|| (x=>(c.a??1)*(x-(c.d??0))**2+(c.c??0));let d='';for(let i=0;i<=400;i++){const x=xmin+i/400*(xmax-xmin);d+=`${i?'L':'M'}${X(x).toFixed(2)} ${Y(f(x)).toFixed(2)} `}out+=`<path d="${d}" stroke="${c.color||'#39463e'}" stroke-width="${mini?2.5:3}" fill="none" ${c.dash?'stroke-dasharray="7 6"':''} stroke-linejoin="round"/>`;if(vertices&&!c.fn)out+=`<circle cx="${X(c.d??0)}" cy="${Y(c.c??0)}" r="4.7" fill="${c.color||'#39463e'}"/>`}return out+'</g></svg>'}
 const colors={normal:'#39463e',g:'#2768b5',h:'#bd4147',green:'#477d4c'},base={dash:true,color:colors.normal},example=(dir)=>dir==='y'?[base,{c:2,color:colors.g},{c:-3,color:colors.h}]:[base,{d:1,color:colors.g},{d:-2,color:colors.h}];
-const header=(phase,title,body,sub='')=>` ${phase?`<div class="eyebrow">${phase}</div>`:''}${title?`<h1>${title}</h1>`:''}${sub?`<p class="sub">${sub}</p>`:''}<div class="body">${body}</div>`;const footer=(phase,index)=>`<div class="foot"><span class="phase">${phase}</span><span>${M(index+1)}</span></div>`;const slot=(html,show,animate=false)=>`<div class="${show?(animate?'reveal':''):'vanish'}">${html}</div>`;const task=(n,verb,txt)=>`<div class="task"><div class="n">${M(n)}</div><p><strong>${verb}</strong> ${txt}</p></div>`;const formulas=(s=2,compact=false)=>`<div class="formula-strip">${[raw`x^{2}`,raw`x^{2}+2`,raw`(x-1)^{2}`].map((t,i)=>`<div class="formula ${compact?'compact':''} ${s<i?'vanish':s===i&&i?'reveal':''}">${M(t)}</div>`).join('')}</div>`;
+const header=(phase,title,body,sub='')=>` ${phase?`<div class="eyebrow">${phase}</div>`:''}${title?`<h1>${title}</h1>`:''}${sub?`<p class="sub">${sub}</p>`:''}<div class="body">${body}</div>`;const footer=(phase,index)=>`<div class="foot"><span class="phase">${phase}</span><span>${M(index+1)}</span></div>`;const slot=(html,show,animate=false)=>`<div class="${show?(animate?'reveal':''):'vanish'}">${html}</div>`;const formulas=(s=2,compact=false)=>`<div class="formula-strip">${[raw`x^{2}`,raw`x^{2}+2`,raw`(x-1)^{2}`].map((t,i)=>`<div class="formula ${compact?'compact':''} ${s<i?'vanish':s===i&&i?'reveal':''}">${M(t)}</div>`).join('')}</div>`;
 function learning(step) {
   const miniPlot = {xmin:-3, xmax:3, ymin:-4, ymax:4, w:245, h:165, mini:true};
   const linear = plot({...miniPlot, ymin:-2, curves:[{fn:x=>x+1, color:colors.green}]});
@@ -319,33 +319,29 @@ const slides=[
  {n:4,phase:'Rückblick',draw:learning},
  {n:4,phase:'',draw:s=>header('','',`${formulas(Math.min(s,2))}${slot('<p class="question" style="text-align:center">Vergleiche die Funktionsterme.</p>',s>=3,s===3)}`)},
  {n:1,phase:'Forschungsfrage',draw:()=>header('','Unsere Forschungsfrage',`<div class="callout" style="font-size:38px;text-align:center;margin-top:100px;padding:40px">Wie wirken sich die Veränderungen im Funktionsterm auf den Graphen aus?</div>`)},
- {n:1,phase:'',draw:()=>header('','',`
+ {n:3,phase:'',draw:step=>header('','',`
    <div class="process work-plan">
      <div class="unit">
        ${icon('user')}
        <h2>Einzelarbeit</h2>
        <p>Aufgaben ${M(1)} und ${M(2)}</p>
      </div>
-     <div class="arrow" aria-hidden="true">→</div>
-     <div class="unit">
+     ${slot('<div class="arrow" aria-hidden="true">→</div>', step >= 1, step === 1)}
+     ${slot(`<div class="unit">
        ${icon('users')}
        <h2>Gruppenarbeit</h2>
        <p>Aufgaben ${M(3)} und ${M(4)}</p>
        <p>Fertig? Meldet euch für Teil B.<br>
           Aufgaben ${M(5)} bis ${M(7)}<br>
           Werte ablesen, Term bestimmen</p>
-     </div>
-     <div class="arrow" aria-hidden="true">→</div>
-     <div class="unit">
+     </div>`, step >= 1, step === 1)}
+     ${slot('<div class="arrow" aria-hidden="true">→</div>', step >= 2, step === 2)}
+     ${slot(`<div class="unit">
        ${icon('present')}
        <h2>Präsentation</h2>
        <p>Ergebnisse vorstellen</p>
-     </div>
+     </div>`, step >= 2, step === 2)}
    </div>`)},
- {n:1,phase:'Einzelarbeit',draw:()=>header('Teil A · Aufgaben '+M(1)+' und '+M(2),'Einzelarbeit',`<div class="row"><div style="flex:1" class="tasks">${task(1,'Vermute,',`wie sich der Graph von ${M('g')} von der Normalparabel unterscheidet.`)}${task(2,'Berechne','die fehlenden Funktionswerte in der Wertetabelle.')}</div><div style="width:220px;display:grid;place-items:center">${icon('user')}<div style="font-size:24px;color:var(--muted);margin-top:12px">Arbeite alleine.</div></div></div><div class="callout">Notiere deine Vermutung auf dem Arbeitsblatt.</div>`)},
- {n:1,phase:'Gruppenarbeit',draw:()=>header('Teil A · Aufgaben '+M(3)+' und '+M(4),'Gruppenarbeit',`<div class="tasks">${task(1,'Vergleicht','eure Vermutungen und Funktionswerte.')}${task(2,'Zeichnet','die Parabel mit der Parabelschablone in das laminierte Koordinatensystem.')}${task(3,'Beschreibt und begründet:','Was verändert sich? Was bleibt gleich? Nutzt die Formulierungshilfe auf dem Arbeitsblatt.')}</div><div class="callout" style="font-size:38px;font-weight:650">Wenn ihr fertig seid, meldet euch für Teil B.</div>`)},
- {n:1,phase:'Gruppenarbeit',draw:()=>header('Teil B · Aufgaben '+M(5)+' bis '+M(7),'Die unbekannte Parabel',`<p class="question">Bestimmt den Funktionsterm der unbekannten Parabel ${M('h')}.</p><div class="process"><div class="unit">${icon('graph')}<h2>Graph</h2></div><div class="arrow">→</div><div class="unit">${icon('table')}<h2>Wertetabelle</h2></div><div class="arrow">→</div><div class="unit">${icon('term')}<h2>Funktionsterm</h2></div></div><div class="callout">Vergleicht, lest die Werte ab und begründet euren Term mithilfe der Formulierungshilfe. Überprüft ihn mit einem Wertepaar.</div>`)},
-
 ];
 const content=$('#content'),canvas=$('#ink'),ctx=canvas.getContext('2d');const notes={};let active=null,dpr=1;const storeKey='funktionen-ub-v1-notes';try{Object.assign(notes,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch{}const strokes=()=>notes[state.slide]||(notes[state.slide]=[]);function save(){try{localStorage.setItem(storeKey,JSON.stringify(notes))}catch{notify('Notizen bleiben nur in dieser Sitzung erhalten.')}}
 function drawStroke(st){if(!st.points.length)return;ctx.save();ctx.globalCompositeOperation=st.tool==='eraser'?'destination-out':'source-over';ctx.strokeStyle=st.color;ctx.fillStyle=st.color;ctx.globalAlpha=st.tool==='marker'?.28:1;ctx.lineWidth=st.width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();const p=st.points[0];ctx.moveTo(p.x,p.y);if(st.points.length===1){ctx.arc(p.x,p.y,st.width/2,0,Math.PI*2);ctx.fill()}else{for(let i=1;i<st.points.length;i++)ctx.lineTo(st.points[i].x,st.points[i].y);ctx.stroke()}ctx.restore()}
