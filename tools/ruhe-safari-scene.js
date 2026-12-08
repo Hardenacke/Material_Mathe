@@ -605,7 +605,9 @@
     fruehling: { backdrop: '#dce5c2', halo: '#fff1dd', edge: '#5f733223', frame: '#edf0db', ink: '#52603c' },
     sommer: { backdrop: '#d0ddaa', halo: '#fff1b8', edge: '#686f2925', frame: '#ebedcf', ink: '#556039' },
     herbst: { backdrop: '#dfc2a3', halo: '#ffe9bf', edge: '#885c3230', frame: '#f0e3d1', ink: '#674d35' },
-    winter: { backdrop: '#cbd9e9', halo: '#eef2ff', edge: '#536a9230', frame: '#e7edf5', ink: '#4e607c' }
+    winter: { backdrop: '#cbd9e9', halo: '#eef2ff', edge: '#536a9230', frame: '#e7edf5', ink: '#4e607c' },
+    quokka: { backdrop: '#e2d6ad', halo: '#ffedc5', edge: '#67623c29', frame: '#f0e9ce', ink: '#586044' },
+    kattfiller: { backdrop: '#ddd2db', halo: '#fbe8df', edge: '#70577229', frame: '#eee5ea', ink: '#655168' }
   };
 
   function moodFor(world) {
@@ -662,8 +664,10 @@
     layer.setAttribute('aria-hidden', 'true');
     const environment = world.atmosphere || world.id;
     const effects = world.decorations
-      ? world.decorations.map(([kind, x, y, width, duration, phase, image]) => [kind, 1,
-        [x / 100, y / 100, x / 100, y / 100], { width, duration, phase, image }])
+      ? world.decorations.map(([kind, x, y, width, duration, phase, image, portrait]) => {
+        const [left, top, size] = world.portrait && portrait ? portrait : [x, y, width];
+        return [kind, 1, [left / 100, top / 100, left / 100, top / 100], { width: size, duration, phase, image }];
+      })
       : [...(ambiance[environment] || []), ...(atmosphere[environment] || [])];
     const colors = palettes[environment] || ['#fff2b0', '#eaf9ff', '#f6d7ce'];
     const crop = world.composition ? landscapeAspect / aspectFor(world) : 1;

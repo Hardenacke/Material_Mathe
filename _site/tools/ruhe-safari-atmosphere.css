@@ -236,3 +236,16 @@
     opacity: calc(var(--effect-opacity) * .7);
   }
 }
+.ambient-quokka-light {
+  height: 8%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, #ffe9aa62, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: .46;
+  animation-name: atmosphere-water;
+}
+.ambient-quokka-leaf {
+  filter: saturate(.75);
+  animation-name: ambient-fall;
+}
+.ambient-quokka-leaf img { display: block; width: 100%; height: auto; }

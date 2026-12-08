@@ -18,6 +18,15 @@ function seededRandom(seed) {
   };
 }
 
+function overlapsUnexpectedly(world, first, second) {
+  if (!scene.overlaps(first.bounds, second.bounds)) return false;
+  if (world.id !== 'kattfiller') return true;
+  // The parade uses fixed layers. Foreground wagons can cover parts of the groups behind them.
+  const pair = [world.items[first.index].id, world.items[second.index].id].sort().join('/');
+  return !['fanfarenzug/katzenwagen', 'fanfarenzug/motivwagen', 'garde/katzenwagen',
+    'garde/motivwagen', 'kamelle/motivwagen'].includes(pair);
+}
+
 test('Welpenschule behält Stationen, Größen und Reihenfolge in beiden Formaten', () => {
   const garden = worlds.find((world) => world.id === 'welpenschule');
   assert.deepEqual(garden.arrivalOrder, garden.items.map((item) => item.index));
@@ -50,9 +59,36 @@ test('Welpenschule behält Stationen, Größen und Reihenfolge in beiden Formate
   }
 });
 
+test('Quokka-Insel und Kattfiller haben feste Motive und lokale Bilder in beiden Formaten', () => {
+  for (const id of ['quokka', 'kattfiller']) {
+    const world = worlds.find((entry) => entry.id === id);
+    assert.deepEqual(world.arrivalOrder, world.items.map((item) => item.index));
+    for (const [format, fixed] of Object.entries(world.layouts)) {
+      const { placements } = scene.createLayout({ ...world, portrait: format === 'portrait' }, world.arrivalOrder);
+      assert.equal(placements.length, world.items.length);
+      for (const [index, actor] of placements.entries()) {
+        assert.ok(actor.bounds.every((coordinate) => coordinate > 0 && coordinate < 1));
+        assert.ok(placements.slice(index + 1).every((other) => !overlapsUnexpectedly(world, actor, other)));
+      }
+      const files = [fixed.background];
+      if (id === 'kattfiller') {
+        for (const prop of ['banner', 'konfetti']) {
+          assert.equal(fixed.positions[prop].revealWith, world.items.find((item) => item.id === 'katzenwagen').index);
+          assert.ok(fixed.positions[prop].layer > fixed.positions.katzenwagen.layer);
+          files.push(`assets/ruhe-safari/${id}/${prop}.webp`);
+        }
+      }
+      for (const file of files) {
+        const bytes = readFileSync(new URL(`../tools/${file}`, import.meta.url));
+        assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+      }
+    }
+  }
+});
+
 test('Neue Welten enthalten ausschließlich die vollständigen lokalen Bildsätze mit vermessenen Bildgrenzen', () => {
   assert.equal(new Set(worlds.map((world) => world.id)).size, worlds.length);
-  const expected = [['welpenschule', 9], ['zauberwald', 36], ['otterwelt', 12], ['axolotl', 8], ['regenwald', 6], ['bauernhof', 8],
+  const expected = [['welpenschule', 9], ['quokka', 6], ['kattfiller', 8], ['zauberwald', 36], ['otterwelt', 12], ['axolotl', 8], ['regenwald', 6], ['bauernhof', 8],
     ['almwiese', 6], ['nachtgarten', 6], ['kueste', 6], ['oase', 6], ['kirschblueten', 6],
     ['maercheninseln', 6], ['fruehling', 6], ['sommer', 6], ['herbst', 6], ['winter', 6]];
   for (const [worldId, count] of expected) {
@@ -75,7 +111,7 @@ test('Neue Welten enthalten ausschließlich die vollständigen lokalen Bildsätz
 });
 
 test('Alle Weltbilder liegen lokal vor und sind vom HTML getrennt', () => {
-  assert.equal(baseWorlds.length, 27);
+  assert.equal(baseWorlds.length, 29);
   assert.doesNotMatch(source, /data:image\/|id="world-data"/);
   for (const world of baseWorlds) {
     const decorations = (world.decorations || []).flatMap(([, , , , , , image]) => image ? [image] : []);
@@ -157,7 +193,7 @@ for (const world of worlds) {
         assert.ok(habitat.zones.some((zone) => placed.bounds[0] >= zone[0] - 1e-10 && placed.bounds[1] >= zone[1] - 1e-10
           && placed.bounds[2] <= zone[2] + 1e-10 && placed.bounds[3] <= zone[3] + 1e-10), `${item.name} verlässt seine Zone`);
         assert.ok(habitat.blocked.every((blocked) => !scene.overlaps(placed.bounds, blocked)));
-        for (const other of layout.placements.slice(index + 1)) assert.ok(!scene.overlaps(placed.bounds, other.bounds));
+        for (const other of layout.placements.slice(index + 1)) assert.ok(!overlapsUnexpectedly(world, placed, other));
       }
     }
   });
@@ -171,7 +207,7 @@ test('Alle Welten passen auch mit gleichzeitig minimaler oder maximaler Größen
       const habitat = scene.habitatFor(world, world.items[actor.index]);
       assert.ok(habitat.zones.some((zone) => actor.bounds[0] >= zone[0] - 1e-10 && actor.bounds[1] >= zone[1] - 1e-10
         && actor.bounds[2] <= zone[2] + 1e-10 && actor.bounds[3] <= zone[3] + 1e-10), world.id);
-      assert.ok(!layout.placements.some((other) => other !== actor && scene.overlaps(actor.bounds, other.bounds)), world.id);
+      assert.ok(!layout.placements.some((other) => other !== actor && overlapsUnexpectedly(world, actor, other)), world.id);
     }
   }
 });
@@ -448,7 +484,7 @@ test('Neue Entdeckungen erscheinen auch während des Wanderns ohne Zusammenstoß
       }
       const actors = layout.placements.filter((actor) => layout.present.includes(actor.index));
       assert.equal(actors.length, requested.length, world.id);
-      for (const [index, actor] of actors.entries()) for (const other of actors.slice(index + 1)) assert.ok(!scene.overlaps(actor.bounds, other.bounds), world.id);
+      for (const [index, actor] of actors.entries()) for (const other of actors.slice(index + 1)) assert.ok(!overlapsUnexpectedly(world, actor, other), world.id);
     }
     if (world.items.some((item) => scene.motionProfileFor(world, item).speed)) assert.ok(travelled > 0.03, world.id);
   }
@@ -554,7 +590,7 @@ test('Große Motive bleiben beim langsamen Wandern in allen Welten kollisionsfre
         assert.ok(habitat.zones.some((zone) => actor.bounds[0] >= zone[0] - 1e-10 && actor.bounds[1] >= zone[1] - 1e-10
           && actor.bounds[2] <= zone[2] + 1e-10 && actor.bounds[3] <= zone[3] + 1e-10));
         assert.ok(habitat.blocked.every((blocked) => !scene.overlaps(actor.bounds, blocked)));
-        for (const other of layout.placements.slice(index + 1)) assert.ok(!scene.overlaps(actor.bounds, other.bounds));
+        for (const other of layout.placements.slice(index + 1)) assert.ok(!overlapsUnexpectedly(world, actor, other));
         if (!profile.speed) assert.deepEqual(actor, starts[index]);
       }
     }
@@ -609,7 +645,8 @@ test('Alle atmosphärischen Details haben lokale Stile und bleiben dekorativ', (
     for (const world of worlds) {
       const layer = scene.createAmbiance(world, seededRandom(1));
       assert.equal(layer.attributes['aria-hidden'], 'true');
-      assert.ok(layer.children.length > 0 && layer.children.length <= 60);
+      if (world.id === 'kattfiller') assert.equal(layer.children.length, 0);
+      else assert.ok(layer.children.length > 0 && layer.children.length <= 60);
       for (const detail of layer.children) {
         const kind = detail.className.split(' ')[1];
         assert.match(atmosphereStyles, new RegExp(`\\.${kind}(?:\\s*\\{|,)`), `${world.id}: Stil für ${kind} fehlt`);

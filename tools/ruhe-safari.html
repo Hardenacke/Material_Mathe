@@ -61,7 +61,17 @@
 @media(max-width:750px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.world-header{grid-template-columns:1fr 160px}.audio-row{grid-template-columns:1fr}.audio-panel{padding:18px}}@media(max-width:450px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.world-header{grid-template-columns:1fr}.world-header img{max-height:150px;aspect-ratio:auto}.settings{grid-template-columns:1fr}.start-row button{width:100%;flex-basis:100%}.scale-sidebar{padding-left:20px;padding-right:9px}.scale-tick{right:calc(100% + 5px)}}@media(prefers-reduced-motion:reduce){#app .sprite{animation:none!important}.placed,.haze,.meter-dot{transition:none!important}}
 
 .scale-sidebar{position:relative}.scale-exit{position:absolute;inset:0;z-index:5;width:100%;height:100%;min-height:0;border:0;border-radius:0;padding:0;background:transparent;cursor:pointer;touch-action:manipulation}.scale-exit:hover{background:transparent}.scale-exit:focus-visible{outline-offset:-4px}.noise-meter.signal-missing{filter:grayscale(1);opacity:.45}
-.garden-prop{position:absolute;height:auto;transform:translate(-50%,-100%);pointer-events:none}#stage[data-world=welpenschule] .haze{z-index:30}#stage[data-world=welpenschule] .startled-sign{z-index:31}
+.scene-prop{position:absolute;height:auto;transform:translate(-50%,-100%);pointer-events:none}
+.fixed-layout .haze{z-index:30}
+.fixed-layout .startled-sign{z-index:31}
+.scene-prop[data-prop=konfetti]{animation:parade-confetti 11s ease-in-out infinite}
+@keyframes parade-confetti{
+  0%,100%{opacity:0;transform:translate(-58%,-117%) rotate(-5deg)}
+  25%,72%{opacity:.76}
+  90%{transform:translate(-39%,-61%) rotate(9deg)}
+}
+#app.still .scene-prop{animation:none}
+@media(prefers-reduced-motion:reduce){.scene-prop[data-prop=konfetti]{animation:none}}
 </style>
 <link rel="stylesheet" href="ruhe-safari-cozy.css">
 <link rel="stylesheet" href="ruhe-safari-atmosphere.css">
@@ -247,7 +257,11 @@ async function loadCurrentMedia(){
   try{
     const world=current();
     const decorationImages=(world.decorations||[]).map(([, , , , , , image])=>image).filter(Boolean);
-    await Promise.all([...new Set([world.background,...world.items.map(item=>item.image),...Object.values(world.layouts||{}).flatMap(layout=>[layout.background,...Object.keys(layout.positions).filter(id=>!world.items.some(item=>item.id===id)).map(id=>'assets/ruhe-safari/'+world.id+'/'+id+'.webp')]),...decorationImages])].map(imageLoaded));
+    const layoutImages=Object.values(world.layouts||{}).flatMap(layout=>[layout.background,
+      ...Object.entries(layout.positions).filter(([id])=>!world.items.some(item=>item.id===id))
+        .map(([id])=>propImage(world,id))]);
+    const images=new Set([world.background,...world.items.map(item=>item.image),...layoutImages,...decorationImages]);
+    await Promise.all([...images].map(imageLoaded));
     if(token!==mediaToken)return;mediaReady=true;setStatus('asset-status','✓ Hintergrund und alle '+world.items.length+' Motive sind geladen und sichtbar.');
   }catch(e){if(token!==mediaToken)return;setStatus('asset-status','Ein Bild konnte nicht geprüft werden. Bitte erneut prüfen oder die Datei neu öffnen.',true);$('retry-media').hidden=false;}
   updateControls();
@@ -304,6 +318,9 @@ function fitScene(){
   const width=Math.min(scene.clientWidth,scene.clientHeight*sceneLayout.aspect);
   plane.style.width=width+'px';plane.style.height=width/sceneLayout.aspect+'px';
 }
+function propImage(world,id){
+  return 'assets/ruhe-safari/'+world.id+'/'+id+'.webp';
+}
 function renderScene(layout=null){
   const world=current(),scene=$('scene');scene.replaceChildren();scene.style.backgroundImage='none';
   const w=(world.composition||world.fixedLayout)?{...world,portrait:portraitViewport.matches}:world;
@@ -314,15 +331,17 @@ function renderScene(layout=null){
   sceneLayout=(sameFormat&&layout)||RuheSafariScene.createLayout(w,state.selected[w.id]);
   if(w.composition||w.fixedLayout)sceneLayout.portrait=w.portrait;
   const fixed=w.fixedLayout?w.layouts[w.portrait?'portrait':'landscape']:null;
+  $('stage').classList.toggle('fixed-layout',Boolean(fixed));
   const plane=document.createElement('div');plane.className='world-plane';plane.style.backgroundImage='url("'+(fixed?.background||w.background)+'")';scene.append(plane);
   if(fixed)for(const [id,pose] of Object.entries(fixed.positions)){
     if(w.items.some(item=>item.id===id))continue;
-    const prop=document.createElement('img');prop.className='garden-prop';prop.alt='';prop.setAttribute('aria-hidden','true');
-    prop.src='assets/ruhe-safari/'+w.id+'/'+id+'.webp';
-    prop.style.left=pose.x+'%';prop.style.top=(pose.y+pose.size*fixed.aspect*(1-pose.heightRatio)*50)+'%';prop.style.width=pose.size*100+'%';prop.style.zIndex=pose.layer;
+    const prop=document.createElement('img');prop.className='scene-prop';prop.alt='';prop.setAttribute('aria-hidden','true');
+    prop.src=propImage(w,id);prop.dataset.prop=id;
+    if(Number.isInteger(pose.revealWith)){prop.dataset.revealWith=pose.revealWith;prop.hidden=true;}
+    prop.style.left=pose.x+'%';prop.style.top=(pose.y+pose.size*fixed.aspect*(1-(pose.heightRatio??1))*50)+'%';prop.style.width=pose.size*100+'%';prop.style.zIndex=pose.layer;
     plane.append(prop);
   }
-  if(!fixed)plane.append(RuheSafariScene.createAmbiance(w));
+  if(!fixed||w.decorations)plane.append(RuheSafariScene.createAmbiance(w));
   actorNodes=new Map();lastVisible=new Set();
   for(const item of w.items){
     if(!state.selected[w.id].includes(item.index))continue;
@@ -362,6 +381,9 @@ function refreshVisibility(){
     el.classList.toggle('unseen',!earned.has(id));el.classList.toggle('sheltered',earned.has(id)&&!visible.has(id));el.classList.toggle('frightened',engine.startled&&visible.has(id));
     el.setAttribute('aria-hidden',String(!visible.has(id)));
     if(visible.has(id)&&!lastVisible.has(id)){el.classList.add('arrived');setTimeout(()=>el.classList.remove('arrived'),750);}
+  }
+  for(const prop of $('scene').querySelectorAll('[data-reveal-with]')){
+    prop.hidden=!visible.has(Number(prop.dataset.revealWith));
   }
   lastVisible=visible;$('scene').setAttribute('aria-label',current().name+' · '+visible.size+' sichtbare Motive');
 }

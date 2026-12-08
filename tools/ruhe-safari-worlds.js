@@ -1779,5 +1779,104 @@ globalThis.RuheSafariWorlds = [
       ]
     }
   ]
-}
+},
+  {
+    "id": "quokka",
+    "name": "Quokka-Insel",
+    "background": "assets/ruhe-safari/quokka/kueste-quer.webp",
+    "fixedLayout": true,
+    "arrivalOrder": [0, 1, 2, 3, 4, 5],
+    "layouts": {
+      "landscape": {
+        "background": "assets/ruhe-safari/quokka/kueste-quer.webp",
+        "aspect": 1672 / 941,
+        "positions": {
+          "wache": {"x": 22, "y": 68, "size": 0.088688, "layer": 7},
+          "schnuppern": {"x": 47, "y": 71, "size": 0.1, "layer": 8},
+          "blaetter": {"x": 76, "y": 68, "size": 0.08, "layer": 6},
+          "jungtier": {"x": 35, "y": 88, "size": 0.076, "layer": 11},
+          "schlaf": {"x": 85, "y": 92, "size": 0.115, "layer": 12},
+          "familie": {"x": 61, "y": 91, "size": 0.111756, "layer": 13}
+        }
+      },
+      "portrait": {
+        "background": "assets/ruhe-safari/quokka/kueste-hoch.webp",
+        "aspect": 1086 / 1448,
+        "positions": {
+          "wache": {"x": 22, "y": 59, "size": 0.168929, "layer": 7},
+          "schnuppern": {"x": 70, "y": 68, "size": 0.21, "layer": 8},
+          "blaetter": {"x": 72, "y": 54, "size": 0.16, "layer": 6},
+          "jungtier": {"x": 26, "y": 78, "size": 0.152, "layer": 11},
+          "schlaf": {"x": 74, "y": 94, "size": 0.23, "layer": 12},
+          "familie": {"x": 40, "y": 96, "size": 0.233672, "layer": 13}
+        }
+      }
+    },
+    "decorations": [
+      ["quokka-light", 32, 68, "42%", 28, 4, null, [36, 72, "61%"]],
+      ["quokka-light", 74, 52, "33%", 35, 18, null, [69, 57, "48%"]],
+      ["quokka-leaf", 13, 17, "1.2%", 19, 7, "assets/ruhe-safari/quokka/flugblatt.webp", [14, 23, "2.1%"]],
+      ["quokka-leaf", 33, 11, "1.4%", 25, 13, "assets/ruhe-safari/quokka/flugblatt.webp", [43, 14, "2.2%"]],
+      ["quokka-leaf", 79, 33, "1.3%", 22, 5, "assets/ruhe-safari/quokka/flugblatt.webp", [75, 25, "2.2%"]]
+    ],
+    "items": [
+      {"index": 0, "id": "wache", "name": "Quokka am Weg", "image": "assets/ruhe-safari/quokka/wache.webp", "sceneMotion": "gentle", "artworkBounds": [0.032143, 0.004286, 0.963571, 0.994286]},
+      {"index": 1, "id": "schnuppern", "name": "Schnupperndes Quokka", "image": "assets/ruhe-safari/quokka/schnuppern.webp", "sceneMotion": "gentle", "artworkBounds": [0.011765, 0.233529, 0.996471, 0.767647]},
+      {"index": 2, "id": "blaetter", "name": "Quokka mit Blättern", "image": "assets/ruhe-safari/quokka/blaetter.webp", "sceneMotion": "gentle", "artworkBounds": [0.005291, 0.042328, 0.994709, 0.957672]},
+      {"index": 3, "id": "jungtier", "name": "Junges Quokka", "image": "assets/ruhe-safari/quokka/jungtier.webp", "sceneMotion": "gentle", "artworkBounds": [0.004706, 0.168824, 0.989412, 0.831176]},
+      {"index": 4, "id": "schlaf", "name": "Ruhendes Quokka", "image": "assets/ruhe-safari/quokka/schlaf.webp", "sceneMotion": "gentle", "artworkBounds": [0.007481, 0.069825, 0.993766, 0.930175]},
+      {"index": 5, "id": "familie", "name": "Quokka-Mutter mit Jungtier im Beutel", "image": "assets/ruhe-safari/quokka/familie.webp", "sceneMotion": "gentle", "artworkBounds": [0.013571, 0.002857, 0.986429, 0.995714]}
+    ]
+  },
+  {
+    "id": "kattfiller",
+    "name": "Kattfiller – Der leise Veilchendienstag",
+    "background": "assets/ruhe-safari/kattfiller/alter-markt-quer.webp",
+    "fixedLayout": true,
+    "arrivalOrder": [0, 1, 2, 3, 4, 5, 6, 7],
+    "layouts": {
+      "landscape": {
+        "background": "assets/ruhe-safari/kattfiller/alter-markt-quer.webp",
+        "aspect": 1672 / 941,
+        "positions": {
+          "katze": {"x": 12, "y": 88, "size": 0.077532, "layer": 15},
+          "wimpel": {"x": 29, "y": 39, "size": 0.34, "layer": 3},
+          "kamelle": {"x": 21, "y": 93, "size": 0.06, "layer": 16},
+          "fussgruppe": {"x": 23, "y": 82, "size": 0.132, "layer": 6},
+          "garde": {"x": 43, "y": 81, "size": 0.127, "layer": 9},
+          "fanfarenzug": {"x": 60, "y": 82, "size": 0.127, "layer": 7},
+          "motivwagen": {"x": 46, "y": 98, "size": 0.19, "layer": 11},
+          "katzenwagen": {"x": 78, "y": 93, "size": 0.24, "layer": 12},
+          "banner": {"x": 64, "y": 21, "size": 0.24, "layer": 25, "revealWith": 7},
+          "konfetti": {"x": 79, "y": 63, "size": 0.18, "layer": 24, "revealWith": 7}
+        }
+      },
+      "portrait": {
+        "background": "assets/ruhe-safari/kattfiller/alter-markt-hoch.webp",
+        "aspect": 1086 / 1448,
+        "positions": {
+          "katze": {"x": 14, "y": 85, "size": 0.121835, "layer": 15},
+          "wimpel": {"x": 29, "y": 38, "size": 0.43, "layer": 3},
+          "kamelle": {"x": 25, "y": 88, "size": 0.09, "layer": 16},
+          "fussgruppe": {"x": 21, "y": 68, "size": 0.22, "layer": 6},
+          "garde": {"x": 49, "y": 74, "size": 0.22, "layer": 9},
+          "fanfarenzug": {"x": 78, "y": 69, "size": 0.22, "layer": 7},
+          "motivwagen": {"x": 42, "y": 96, "size": 0.27, "layer": 11},
+          "katzenwagen": {"x": 77, "y": 89, "size": 0.35, "layer": 12},
+          "banner": {"x": 70, "y": 25, "size": 0.4, "layer": 25, "revealWith": 7},
+          "konfetti": {"x": 78, "y": 59, "size": 0.25, "layer": 24, "revealWith": 7}
+        }
+      }
+    },
+    "items": [
+      {"index": 0, "id": "katze", "name": "Kattfiller-Katze", "image": "assets/ruhe-safari/kattfiller/katze.webp", "sceneMotion": "gentle", "artworkBounds": [0.054286, 0.0, 0.945714, 0.994286]},
+      {"index": 1, "id": "wimpel", "name": "Wimpelkette", "image": "assets/ruhe-safari/kattfiller/wimpel.webp", "sceneMotion": "gentle", "artworkBounds": [0.003529, 0.368235, 0.996471, 0.631765]},
+      {"index": 2, "id": "kamelle", "name": "Kamellekorb", "image": "assets/ruhe-safari/kattfiller/kamelle.webp", "sceneMotion": "rooted", "artworkBounds": [0.006361, 0.061069, 0.993639, 0.938931]},
+      {"index": 3, "id": "fussgruppe", "name": "Kostümierte Fußgruppe", "image": "assets/ruhe-safari/kattfiller/fussgruppe.webp", "sceneMotion": "gentle", "artworkBounds": [0.004706, 0.169412, 0.995294, 0.830588]},
+      {"index": 4, "id": "garde", "name": "Tanzgarde", "image": "assets/ruhe-safari/kattfiller/garde.webp", "sceneMotion": "gentle", "artworkBounds": [0.00625, 0.065, 0.99375, 0.9375]},
+      {"index": 5, "id": "fanfarenzug", "name": "Fanfarenzug", "image": "assets/ruhe-safari/kattfiller/fanfarenzug.webp", "sceneMotion": "gentle", "artworkBounds": [0.004706, 0.145294, 0.995294, 0.854706]},
+      {"index": 6, "id": "motivwagen", "name": "Sauerland-Motivwagen", "image": "assets/ruhe-safari/kattfiller/motivwagen.webp", "sceneMotion": "rooted", "artworkBounds": [0.004706, 0.170588, 0.995294, 0.830588]},
+      {"index": 7, "id": "katzenwagen", "name": "Kattfiller-Katzenwagen", "image": "assets/ruhe-safari/kattfiller/katzenwagen.webp", "sceneMotion": "rooted", "artworkBounds": [0.004706, 0.142353, 0.995294, 0.857647]}
+    ]
+  }
 ];
