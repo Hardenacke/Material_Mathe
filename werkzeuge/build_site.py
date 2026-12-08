@@ -2,7 +2,7 @@
 """Baut die veröffentlichbare GitHub-Pages-Ausgabe nach _site/."""
 from __future__ import annotations
 from pathlib import Path
-import json, os, re, shutil, stat, subprocess, sys, time
+import filecmp, json, os, re, shutil, stat, subprocess, sys, time
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
@@ -13,14 +13,9 @@ STRUCT = json.loads((ROOT / "struktur.json").read_text(encoding="utf-8"))
 EXCLUDE_DIRS = {"privat", "entwuerfe", "ergebnisse", ".git", ".github", "_site", "__pycache__", "tests", "werkzeuge"}
 
 
-def ignore(_dir: str, names: list[str]) -> set[str]:
-    return {n for n in names if n in EXCLUDE_DIRS or n == ".DS_Store"}
-
-
-def copy_dir(name: str):
-    src = ROOT / name
-    if src.exists():
-        shutil.copytree(src, OUT / name, dirs_exist_ok=True, ignore=ignore)
+def source_entries(directory: Path) -> dict[str, Path]:
+    return {path.name: path for path in directory.iterdir()
+            if path.name not in EXCLUDE_DIRS and path.name != ".DS_Store"}
 
 
 class OutputLockedError(RuntimeError):
@@ -76,30 +71,56 @@ def remove_output_entry(path: Path):
             time.sleep(delays[attempt])
 
 
-def prepare_output():
-    # Nur die ausdrücklich erzeugte Ausgabe darf rekursiv gelöscht werden.
+def publish_output(incoming: dict[str, Path | None]):
     if OUT.is_symlink() or OUT.is_junction() or OUT.resolve() != ROOT.resolve() / "_site":
         raise ValueError(f"Unzulässiger Ausgabeordner: {OUT}")
-    OUT.mkdir(parents=True, exist_ok=True)
-    # Den Ordner selbst behalten: Windows sperrt aktuelle Arbeitsverzeichnisse.
-    for path in list(OUT.iterdir()):
-        remove_output_entry(path)
+    sync_directory(incoming, OUT)
 
 
-def add_material_navigation():
-    """Ergänzt Rückwege nur in erzeugten HTML-Dateien, nie in Materialquellen."""
-    # Übersichten und Folgeseiten brauchen ebenfalls den Rückweg.
-    for page in sorted(OUT.rglob("*")):
-        if page == OUT / "index.html" or page.suffix.lower() not in {".html", ".htm"} or not page.is_file():
-            continue
-        relative_script = os.path.relpath(OUT / "material-navigation.js", page.parent).replace(os.sep, "/")
-        script = f'<script src="{relative_script}" defer data-sammlung-navigation></script>'
-        content = page.read_text(encoding="utf-8")
-        if "data-sammlung-navigation" in content:
-            continue
-        closing_body = list(re.finditer(r"</body\s*>", content, flags=re.IGNORECASE))
-        position = closing_body[-1].start() if closing_body else len(content)
-        page.write_text(content[:position] + script + "\n" + content[position:], encoding="utf-8")
+def sync_directory(incoming: dict[str, Path | None], target: Path):
+    target.mkdir(exist_ok=True)
+    # Veraltete Namen zuerst entfernen, auch bei einer Änderung der Großschreibung.
+    for existing in target.iterdir():
+        source = incoming.get(existing.name)
+        if (existing.name not in incoming or existing.is_symlink() or existing.is_junction()
+                or existing.is_dir() != (source is not None and source.is_dir())):
+            remove_output_entry(existing)
+
+    for name, source in incoming.items():
+        destination = target / name
+        if source is not None and source.is_dir():
+            sync_directory(source_entries(source), destination)
+        else:
+            update_output_file(source, destination)
+
+
+def material_navigation(source: Path, destination: Path) -> bytes | None:
+    if destination == OUT / "index.html" or source.suffix.lower() not in {".html", ".htm"}:
+        return None
+    content = source.read_text(encoding="utf-8")
+    if "data-sammlung-navigation" in content:
+        return None
+    relative_script = os.path.relpath(OUT / "material-navigation.js", destination.parent).replace(os.sep, "/")
+    script = f'<script src="{relative_script}" defer data-sammlung-navigation></script>'
+    closing_body = list(re.finditer(r"</body\s*>", content, flags=re.IGNORECASE))
+    position = closing_body[-1].start() if closing_body else len(content)
+    return (content[:position] + script + "\n" + content[position:]).replace("\n", os.linesep).encode("utf-8")
+
+
+def update_output_file(source: Path | None, destination: Path):
+    content = b"" if source is None else material_navigation(source, destination)
+    if destination.is_file():
+        unchanged = (filecmp.cmp(source, destination, shallow=False) if content is None
+                     else destination.read_bytes() == content)
+        if unchanged:
+            return
+        mode = destination.stat().st_mode
+        if not mode & stat.S_IWRITE:
+            destination.chmod(mode | stat.S_IWRITE)
+    if content is None:
+        shutil.copy2(source, destination)
+    else:
+        destination.write_bytes(content)
 
 
 def main():
@@ -109,24 +130,13 @@ def main():
         sys.executable, str(ROOT / "werkzeuge/formenwechsel/build.py"),
         "--output", str(ROOT / "klasse-9/02-funktionen/01-quadratische-funktionen/scheitelpunkt-trainer.html"),
     ], cwd=ROOT, check=True)
-    prepare_output()
-
-    for name in ["index.html", "style.css", "script.js", "material-navigation.js", "favicon.svg"]:
-        shutil.copy2(ROOT / name, OUT / name)
-
-    for area in STRUCT["bereiche"]:
-        copy_dir(area["id"])
-    copy_dir("methoden")
-    copy_dir("tools")
-    copy_dir("lernspiele")
-    copy_dir("wettkaempfe")
-    copy_dir("gemeinsam")
-    copy_dir("dokumentation")
-
     data = write_catalog(ROOT / "data.json")
-    add_material_navigation()
-    shutil.copy2(ROOT / "data.json", OUT / "data.json")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    files = ["index.html", "style.css", "script.js", "material-navigation.js", "favicon.svg", "data.json"]
+    folders = [area["id"] for area in STRUCT["bereiche"]]
+    folders.extend(["methoden", "tools", "lernspiele", "wettkaempfe", "gemeinsam", "dokumentation"])
+    incoming = {name: ROOT / name for name in files + [name for name in folders if (ROOT / name).is_dir()]}
+    incoming[".nojekyll"] = None
+    publish_output(incoming)
     s = data["statistik"]
     print(f'SITE BUILD OK: _site mit {s["materialien"]} sichtbaren Materialien.')
 

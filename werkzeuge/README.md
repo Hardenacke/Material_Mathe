@@ -7,10 +7,11 @@
 - `python site_pruefen.py` – gebaute Seite und Materialpfade prüfen.
 - `python lokal.py` – lokale Vorschau mit automatischem Neubau unter `http://127.0.0.1:8000/`.
 
-Der Website-Build behält den Ordner `_site` und bereinigt seinen Inhalt vor dem
-Neubau. Schreibgeschützte Dateien werden freigegeben; bei vorübergehenden
-Windows-Dateisperren wird das Löschen bis zu fünfmal erneut versucht. Bleibt
-eine Sperre bestehen, bricht der Build mit dem betroffenen Pfad und einem Hinweis
-zum Schließen von Dateien beziehungsweise zur OneDrive-Synchronisierung ab.
+Der Website-Build aktualisiert `_site` direkt aus den Quelldateien.
+Er schreibt nur neue oder geänderte Ausgaben und entfernt Dateien,
+die in der neuen Ausgabe fehlen. Unveränderte Dateien bleiben am selben Platz.
+Bei vorübergehenden Windows-Dateisperren wiederholt der Build das Entfernen
+veralteter Ausgaben bis zu fünfmal. Bleibt eine Sperre bestehen, meldet er
+den betroffenen Pfad.
 Die lokale Vorschau liefert `_site` direkt aus, ohne den Ordner als
 Arbeitsverzeichnis festzuhalten.

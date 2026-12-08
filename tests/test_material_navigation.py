@@ -13,26 +13,29 @@ spec.loader.exec_module(build_site)
 class MaterialNavigationBuildTests(unittest.TestCase):
     def test_navigation_is_added_to_generated_materials_and_followup_pages(self):
         with tempfile.TemporaryDirectory(prefix=".navigation-test-", dir=ROOT) as directory:
-            output = Path(directory)
+            root = Path(directory)
+            output = root / "_site"
             source = "<!doctype html><html><body><h1>Aufgabe</h1></body></html>"
-            (output / "index.html").write_text(source, encoding="utf-8")
+            (root / "index.html").write_text(source, encoding="utf-8")
+            course = root / "kurs/thema"
+            course.mkdir(parents=True)
+            (course / "aufgabe.html").write_text(source, encoding="utf-8")
+            (course / "uebersicht.htm").write_text(source.replace("</body>", "</BODY>"), encoding="utf-8")
+            (course / "script.js").write_text("const text = '</body>';", encoding="utf-8")
             page = output / "kurs/thema/aufgabe.html"
-            page.parent.mkdir(parents=True)
-            page.write_text(source, encoding="utf-8")
-            followup = page.with_name("uebersicht.htm")
-            followup.write_text(source.replace("</body>", "</BODY>"), encoding="utf-8")
-            asset = page.with_name("script.js")
-            asset.write_text("const text = '</body>';", encoding="utf-8")
-            with patch.object(build_site, "OUT", output):
-                build_site.add_material_navigation()
+            with patch.object(build_site, "ROOT", root), patch.object(build_site, "OUT", output):
+                incoming = {name: root / name for name in ("index.html", "kurs")}
+                build_site.publish_output(incoming)
                 once = page.read_text(encoding="utf-8")
-                build_site.add_material_navigation()
+                before = page.stat().st_mtime_ns
+                build_site.publish_output(incoming)
+            self.assertEqual(page.stat().st_mtime_ns, before)
             self.assertIn('src="../../material-navigation.js" defer data-sammlung-navigation', once)
             self.assertLess(once.index("data-sammlung-navigation"), once.index("</body>"))
             self.assertEqual(page.read_text(encoding="utf-8"), once)
-            self.assertIn("data-sammlung-navigation", followup.read_text(encoding="utf-8"))
+            self.assertIn("data-sammlung-navigation", page.with_name("uebersicht.htm").read_text(encoding="utf-8"))
             self.assertEqual((output / "index.html").read_text(encoding="utf-8"), source)
-            self.assertEqual(asset.read_text(encoding="utf-8"), "const text = '</body>';")
+            self.assertEqual(page.with_name("script.js").read_text(encoding="utf-8"), "const text = '</body>';")
 
 
 if __name__ == "__main__":
