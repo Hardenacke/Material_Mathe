@@ -5,7 +5,7 @@
     "bereiche": 9,
     "inhaltsfelder": 33,
     "themen": 105,
-    "materialien": 421,
+    "materialien": 422,
     "lernspiele": 74,
     "unterstuetzung": 12,
     "zusatzaufgaben": 187,
@@ -2934,6 +2934,14 @@
                   "kategorie": "HTML",
                   "url": "klasse-9/02-funktionen/01-quadratische-funktionen/wiederholung-normalparabel.html",
                   "beschreibung": "Interaktive Präsentation mit zehn Folien zu Funktionsterm, Wertetabelle und Graph. Mit aufdeckbaren Lösungen, Zeichenwerkzeugen und einem Applet zum Vorfaktor."
+                },
+                {
+                  "titel": "Wiederholung: Parabeln verschieben und Scheitelpunktform",
+                  "datei": "wiederholung-parabeln-verschiebung-scheitelpunktform.html",
+                  "typ": "HTML",
+                  "kategorie": "HTML",
+                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/wiederholung-parabeln-verschiebung-scheitelpunktform.html",
+                  "beschreibung": "Parabeln nach links, rechts, oben und unten verschieben und den Scheitelpunkt ablesen. Mit zwölf Folien, einblendbaren Lösungen und Reglern für a, d und e."
                 },
                 {
                   "titel": "Arbeitsplan Quadratische Funktionen der Form a mal x²",
