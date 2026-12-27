@@ -11,7 +11,7 @@
     "zusatzaufgaben": 187,
     "fermi_aufgaben": 160,
     "methodenmaterialien": 1,
-    "werkzeuge": 2
+    "werkzeuge": 3
   },
   "kategorien": [
     "Lernspiel",
@@ -5670,6 +5670,14 @@
         "kategorie": "Werkzeug",
         "url": "tools/ruhe-safari.html",
         "beschreibung": "Eine ruhige Arbeitsatmosphäre sichtbar machen: Wähle eine Themenwelt und lass bei ruhiger Arbeit Motive wachsen. Mit Mikrofon oder im Testmodus."
+      },
+      {
+        "titel": "Wortwolke",
+        "datei": "Wortwolke.html",
+        "typ": "HTML",
+        "kategorie": "Werkzeug",
+        "url": "tools/Wortwolke.html",
+        "beschreibung": "Mathematische Begriffe gemeinsam sammeln, gruppieren und vernetzen. Mit Tafelansicht, Themenvorlagen und vier Spielen."
       }
     ]
   }

@@ -465,6 +465,8 @@ def build_catalog() -> dict:
         material["kategorie"] = "Werkzeug"
         if material["datei"] == "ruhe-safari.html":
             material["beschreibung"] = "Eine ruhige Arbeitsatmosphäre sichtbar machen: Wähle eine Themenwelt und lass bei ruhiger Arbeit Motive wachsen. Mit Mikrofon oder im Testmodus."
+        elif material["datei"] == "Wortwolke.html":
+            material["beschreibung"] = "Mathematische Begriffe gemeinsam sammeln, gruppieren und vernetzen. Mit Tafelansicht, Themenvorlagen und vier Spielen."
     total_fields = total_topics = total_materials = total_learning_games = total_support = 0
     total_extra_tasks = 0
     for area in STRUCT["bereiche"]:

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "brueche",
+    "titel": "Brüche",
+    "frage": "Welche Begriffe helfen dir, einen Bruch zu beschreiben?",
+    "begriffe": ["Zähler", "Nenner", "Bruchstrich", "Anteil", "Ganzes", "Erweitern", "Kürzen", "Kehrwert"]
+  },
+  {
+    "id": "prozente",
+    "titel": "Prozente",
+    "frage": "Welche Begriffe brauchst du, um einen Rabatt zu berechnen?",
+    "begriffe": ["Grundwert", "Prozentwert", "Prozentsatz", "Rabatt", "Ausgangspreis", "Endpreis", "Anteil", "Dreisatz"]
+  },
+  {
+    "id": "geraden",
+    "titel": "Geraden",
+    "frage": "Wie kannst du den Graphen einer linearen Funktion beschreiben?",
+    "begriffe": ["Steigung", "Steigungsdreieck", "Gerade", "y-Achsenabschnitt", "Funktionsgleichung", "Nullstelle", "Koordinatensystem", "Schnittpunkt"]
+  },
+  {
+    "id": "parabeln",
+    "titel": "Parabeln",
+    "frage": "Welche Begriffe helfen dir, die Form und die Lage einer Parabel zu beschreiben?",
+    "begriffe": ["Scheitelpunkt", "Symmetrieachse", "Öffnungsrichtung", "Streckung", "Stauchung", "Verschiebung", "Normalparabel", "Scheitelpunktform"]
+  },
+  {
+    "id": "dreiecke",
+    "titel": "Dreiecke",
+    "frage": "Welche Eigenschaften kann ein Dreieck haben?",
+    "begriffe": ["Seite", "Innenwinkel", "Höhe", "Grundseite", "gleichschenklig", "gleichseitig", "rechtwinklig", "Flächeninhalt"]
+  },
+  {
+    "id": "zufall",
+    "titel": "Zufall",
+    "frage": "Welche Begriffe brauchst du, um ein Zufallsexperiment zu beschreiben?",
+    "begriffe": ["Ergebnis", "Ereignis", "Gegenereignis", "Wahrscheinlichkeit", "Ergebnismenge", "Baumdiagramm", "Pfad", "relative Häufigkeit"]
+  },
+  {
+    "id": "ableitung",
+    "titel": "Ableitung",
+    "frage": "Was verrät dir die Ableitung über den Graphen einer Funktion?",
+    "begriffe": ["Ableitungsfunktion", "Tangente", "Steigung", "lokale Änderungsrate", "Monotonie", "Extremstelle", "Vorzeichenwechsel", "Differenzenquotient"]
+  },
+  {
+    "id": "vektoren",
+    "titel": "Vektoren",
+    "frage": "Mit welchen Begriffen kannst du eine Gerade im Raum beschreiben?",
+    "begriffe": ["Stützvektor", "Richtungsvektor", "Parameter", "Punkt", "Ortsvektor", "Koordinaten", "Parameterform", "Parallelität"]
+  }
+]
