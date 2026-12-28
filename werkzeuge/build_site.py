@@ -7,7 +7,7 @@ import filecmp, json, os, re, shutil, stat, subprocess, sys, time
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
 sys.path.insert(0, str(ROOT / "werkzeuge"))
-from katalog import write_catalog  # noqa: E402
+from katalog import UNPUBLISHED_TOOL_URLS, write_catalog  # noqa: E402
 
 STRUCT = json.loads((ROOT / "struktur.json").read_text(encoding="utf-8"))
 EXCLUDE_DIRS = {"privat", "entwuerfe", "ergebnisse", ".git", ".github", "_site", "__pycache__", "tests", "werkzeuge"}
@@ -15,7 +15,8 @@ EXCLUDE_DIRS = {"privat", "entwuerfe", "ergebnisse", ".git", ".github", "_site",
 
 def source_entries(directory: Path) -> dict[str, Path]:
     return {path.name: path for path in directory.iterdir()
-            if path.name not in EXCLUDE_DIRS and path.name != ".DS_Store"}
+            if path.name not in EXCLUDE_DIRS and path.name != ".DS_Store"
+            and path.relative_to(ROOT).as_posix() not in UNPUBLISHED_TOOL_URLS}
 
 
 class OutputLockedError(RuntimeError):

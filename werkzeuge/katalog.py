@@ -28,6 +28,7 @@ SPECIAL_TITLES = {
 LEARNING_GAMES_DIR = ROOT / "lernspiele"
 METHODS_DIR = ROOT / "methoden"
 TOOLS_DIR = ROOT / "tools"
+UNPUBLISHED_TOOL_URLS = {"tools/ruhe-safari-JHardenacke.html"}
 SUPPORT_DIR_NAME = "unterstuetzung"
 EXTRA_TASKS_DIR_NAME = "zusatzaufgaben"
 FERMI_ASSIGNMENTS_FILE = ROOT / "dokumentation" / "FERMI_ZUORDNUNG.json"
@@ -459,7 +460,7 @@ def build_catalog() -> dict:
     tools = {
         "titel": "Werkzeuge",
         "beschreibung": "Fachübergreifende Tools für den Unterricht und das gemeinsame Arbeiten.",
-        "materialien": materials_in(TOOLS_DIR, recursive=True),
+        "materialien": materials_in(TOOLS_DIR, recursive=True, exclude_urls=UNPUBLISHED_TOOL_URLS),
     }
     for material in tools["materialien"]:
         material["kategorie"] = "Werkzeug"

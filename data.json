@@ -11,7 +11,7 @@
     "zusatzaufgaben": 187,
     "fermi_aufgaben": 160,
     "methodenmaterialien": 1,
-    "werkzeuge": 3
+    "werkzeuge": 2
   },
   "kategorien": [
     "Lernspiel",
@@ -5656,13 +5656,6 @@
     "titel": "Werkzeuge",
     "beschreibung": "Fachübergreifende Tools für den Unterricht und das gemeinsame Arbeiten.",
     "materialien": [
-      {
-        "titel": "ruhe safari JHardenacke",
-        "datei": "ruhe-safari-JHardenacke.html",
-        "typ": "HTML",
-        "kategorie": "Werkzeug",
-        "url": "tools/ruhe-safari-JHardenacke.html"
-      },
       {
         "titel": "Ruhe-Safari",
         "datei": "ruhe-safari.html",
