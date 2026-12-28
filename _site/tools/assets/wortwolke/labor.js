@@ -53,15 +53,77 @@ function startRoom(v){
  if(v.words)update(s,'owner',{a:'batch',v:v.words.join('\n')})
  return s
 }
+// Der bestehende Speicherschlüssel hält lokale Sitzungen beim Update verfügbar.
 const key='material-mathe-begriffslabor-v1',params=new URLSearchParams(location.hash.slice(1))
 let room,me='owner',role='owner',state,list=false,zoom=false,busy=false,drag=null,timer,choice=3,hasStorage=true
 function notify(msg){clearTimeout(timer);$('.toast').textContent=msg;timer=setTimeout(()=>$('.toast').textContent='',2900)}
 function fail(e){if(dlg.open&&$('#error'))$('#error').textContent=e.message;else if(role==='student'&&$('#draftError'))studentError(e.message);else notify(e.message)}
 function modal(title,html){dlg.innerHTML='<div class="row spread"><h2 id="modalTitle">'+esc(title)+'</h2>'+icon('close','X','Schließen')+'</div><div id="error" role="alert"></div><div class="stack">'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.querySelector('textarea, input:not([type=checkbox])')?.focus()}
 let undo=[],redo=[],replacement=null,boardWindow=null
+let live=null,liveParticipants=0,liveExpires=0,liveUndo=false,liveRedo=false,liveReading=false,livePoll
+function livePage(code=''){
+ const url=new URL('assets/wortwolke/beitreten.html',location.href)
+ if(code)url.searchParams.set('code',code)
+ return url.href
+}
+function acceptLive(result){
+ room=valid(result.room);liveParticipants=result.participants;liveExpires=result.expires
+ liveUndo=result.canUndo;liveRedo=result.canRedo
+ reportStorage('');show(null,true);if($('#inviteCount'))$('#inviteCount').textContent=liveParticipants+' beigetreten'
+}
+function stopLive(){
+ clearInterval(livePoll);live=null;LiveLabor.write('owner',null);room=null;undo=[];redo=[];sendBoard();boardWindow=null
+}
+function syncLive(){
+ clearInterval(livePoll)
+ livePoll=setInterval(refreshLive,2000)
+}
+async function refreshLive(){
+ if(!live||busy||liveReading)return
+ const active=live;liveReading=true
+ try{
+  const result=await LiveLabor.owner(active)
+  if(live!==active||busy)return
+  if(!room||result.room.rev>room.rev||result.room.rev===room.rev&&result.participants>liveParticipants){
+   // Keine geöffneten Dialoge oder laufende Ziehbewegung durch Hintergrundaktualisierung stören.
+   if((dlg.open&&!$('#inviteUrl'))||drag||pointer)return
+   acceptLive(result)
+  }else if($('#offline').textContent)reportStorage('')
+ }catch(e){
+  if(live!==active)return
+  if([403,404,410].includes(e.status)){stopLive();dlg.close();show(null,true);reportStorage(e.message)}
+  else reportStorage(e.message)
+ }finally{liveReading=false}
+}
+async function createLive(v){
+ const {password,...settings}=v
+ const result=await LiveLabor.create(settings,password)
+ live={code:result.code,token:result.token}
+ LiveLabor.write('owner',live)
+ undo=[];redo=[];role='owner';replacement=null;dlg.close()
+ acceptLive(result);syncLive();invite()
+}
+function inviteQr(){
+ // Die Adresse enthält bewusst weder den Sitzungscode noch einen Zugangsschlüssel.
+ try{
+  return '<img class="invite-qr" width="360" height="360" alt="QR-Code zum Lernendenzugang" src="'+WortwolkeQR.image(livePage())+'">'
+ }catch{
+  return '<span class="qr-unavailable">QR-Code nicht verfügbar. Verwende den Einladungslink.</span>'
+ }
+}
+function invite(){
+ if(!live||role!=='owner'||room?.state==='end')return
+ modal('Lernende einladen','<div class="invite-dialog"><div class="invite-steps"><div class="invite-step"><p class="muted">1. QR-Code scannen</p>'+inviteQr()+'</div><div class="invite-step"><p class="muted">2. Code eingeben</p><strong class="invite-code">'+LiveLabor.display(live.code)+'</strong></div></div><span id="inviteCount">'+liveParticipants+' beigetreten</span></div><label>Link zum Lernendenzugang<input id="inviteUrl" readonly value="'+esc(livePage())+'"></label>'+B('copyInvite','ExternalLink','Link kopieren','primary')+'<p class="muted">Der Code ist bis zum Sitzungsende gültig, längstens acht Stunden.</p>')
+}
+function inviteStrip(){
+ if(!live||state.state==='end')return ''
+ return '<section class="invite-strip" aria-label="Einladung"><div class="invite-pair"><button type="button" class="invite-qr-button" data-a="invite" aria-label="QR-Code und Beitrittscode vergrößern" title="Einladung groß anzeigen">'+inviteQr()+'</button><div class="invite-info"><small class="muted">Beitrittscode</small><div class="invite-code">'+LiveLabor.display(live.code)+'</div><p class="muted">QR-Code scannen und Code eingeben.</p></div></div><span class="muted invite-participants">'+liveParticipants+' beigetreten</span><div class="tools">'+B('invite','Users','Einladen','primary')+'</div></section>'
+}
+
 const serial=x=>JSON.stringify(x)
 function reportStorage(message){$('#offline').textContent=message}
 function save(){
+ if(live)return
  try{
   localStorage.setItem(key,serial(room))
   hasStorage=true;reportStorage('')
@@ -139,9 +201,23 @@ function show(data,force=false){
  render()
 }
 async function act(a,id='',v,n){
- if(busy)return false
+ if(busy||me!=='owner')return false
  busy=true
  try{
+  if(live){
+   if(['delete','end'].includes(a)&&role!=='owner')return false
+   if(a==='delete'){
+    await LiveLabor.delete(live);stopLive();dlg.close();show(null,true);return true
+   }
+   if(a==='new'||a==='replace')throw Error('Beende und lösche zuerst die gemeinsame Sitzung oder exportiere deine Ergebnisse.')
+   if(role!=='owner')return false
+   const result=await LiveLabor.action(live,{a,id,v,n})
+   dlg.close();acceptLive(result)
+   if(a==='undo')notify('Änderung zurückgenommen.')
+   if(a==='batch')notify('✓ Begriffsliste übernommen')
+   return true
+  }
+
   if(['new','delete','replace'].includes(a)){
    const next=a==='new'?startRoom(v):a==='replace'?replacement:null
    undo=[];redo=[];role='owner';room=next;replacement=null
@@ -168,8 +244,8 @@ async function act(a,id='',v,n){
  }catch(e){fail(e);return false}finally{busy=false}
 }
 function header(){
- const tabs=[['owner','GraduationCap','Lehrkraft'],['student','Tablet','Lernende'],['board','Monitor','Tafel']]
- return '<header><div class="wrap bar">'+logo+(me==='owner'&&state?'<nav class="roles" aria-label="Ansicht">'+tabs.map(([r,i,t])=>B('role',i,t,role===r?'active':'',r,'','aria-pressed="'+(role===r)+'"')).join('')+'</nav>':'')+
+ const tabs=live?[['owner','GraduationCap','Lehrkraft'],['board','Monitor','Tafel']]:[['owner','GraduationCap','Lehrkraft'],['student','Tablet','Lernende'],['board','Monitor','Tafel']]
+ return '<header><div class="wrap bar">'+(me==='board'?'<span class="brand">'+mark+'<span>Wort<span>wolke</span></span></span>':logo)+(me==='owner'&&state?'<nav class="roles" aria-label="Ansicht">'+tabs.map(([r,i,t])=>B('role',i,t,role===r?'active':'',r,'','aria-pressed="'+(role===r)+'"')).join('')+'</nav>':'')+
  '<div class="tools">'+icon('help','CircleHelp','Hilfe')+(me==='owner'?(role==='owner'||!state?B('new','Plus','Neue Sitzung','primary'):''):'')+'</div></div></header>'
 }
 const status=()=>'<div class="status"><span class="badge '+(state.state==='open'?'':'paused')+'">'+({open:role==='student'?(state.mine.length<state.limit?'Du bist dran':'Geschafft!'):'Sammlung offen',pause:'Pause',end:'Beendet'}[state.state])+'</span>'+(role==='owner'&&state.state!=='end'?(state.moderate?'Mit Prüfung':'Direkte Anzeige'):'')+'</div>'
@@ -183,8 +259,12 @@ function render(){
  const focus=document.activeElement, focusAction=focus?.dataset.a,focusId=focus?.dataset.id
  const draft=$('#draft')?.form?.dataset.form===(role==='student'?'send':'add')?$('#draft').value:undefined,focused=document.activeElement?.id
  document.body.classList.toggle('zoom',zoom)
+ if(!state&&me==='owner'&&live){
+  app.innerHTML='<header><div class="wrap bar">'+logo+'</div></header><main class="start"><section class="panel studio"><h1>Verbindung zur Sitzung</h1><p>Die Verbindung wird erneut aufgebaut. Lade die Seite bei Bedarf neu.</p></section></main>'
+  return
+ }
  if(!state&&me==='owner'){
- app.innerHTML='<header class="welcome"><div class="wrap bar">'+logo+'<div class="tools">'+importButton()+icon('help','CircleHelp','Hilfe')+'</div></div></header><main class="start"><h1>Neue <span>Sitzung<i aria-hidden="true"></i></span></h1><section class="panel studio">'+sessionForm()+'</section><small class="saveInfo">'+I('Laptop')+(hasStorage?'Nur in diesem Browser gespeichert':'Speicherung nicht verfügbar')+'</small><a class="backToMath" href="../index.html#/werkzeuge">← Zu den Werkzeugen</a></main>'
+ app.innerHTML='<header class="welcome"><div class="wrap bar">'+logo+'<div class="tools">'+importButton()+icon('help','CircleHelp','Hilfe')+'</div></div></header><main class="start"><h1>Neue <span>Sitzung<i aria-hidden="true"></i></span></h1><section class="panel studio">'+sessionForm()+'</section><a class="join-link" href="'+esc(livePage())+'">Du möchtest mitmachen? Hier beitreten.</a><small class="saveInfo">'+I('Laptop')+(LiveLabor.configured?'Gemeinsam online oder lokal arbeiten':hasStorage?'Nur in diesem Browser gespeichert':'Speicherung nicht verfügbar')+'</small><a class="backToMath" href="../index.html#/werkzeuge">← Zu den Werkzeugen</a></main>'
  return
  }
  if(!state||state.state==='end'&&role!=='owner'){
@@ -192,8 +272,8 @@ function render(){
  }
  const s=state,locked=s.state==='end'
  const intro='<section class="intro"><div class="grow">'+status()+'<div class="title"><h1>'+esc(s.question)+'</h1>'+(!locked?icon('edit','Pencil','Frage bearbeiten'):'')+'</div></div><div class="tools">'+(!locked?B('pause',s.state==='open'?'Pause':'Play',s.state==='open'?'Pausieren':'Fortsetzen','secondary'):'')+B('export','Download','Exportieren','secondary')+icon('options','Ellipsis','Sitzungsoptionen')+'</div></section>'
- const note=hasStorage?'Lokal gespeichert':'Temporär · Speicherung nicht verfügbar'
- app.innerHTML=header()+'<main class="wrap '+(role==='board'?'present readonly':'')+'">'+(role==='student'?student():role==='board'?'<h1 class="bigboard">'+esc(s.question)+'</h1>'+board(false):intro+'<div class="grid">'+board(!locked)+inbox(locked)+'</div><div class="bottom"><span class="muted">'+I('Laptop')+note+'</span><div class="row">'+B('boardTab','ExternalLink','Tafel öffnen')+'</div></div>')+'</main>'
+ const note=live?'Gemeinsame Sitzung · endet spätestens '+new Date(liveExpires).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):hasStorage?'Lokal gespeichert':'Temporär · Speicherung nicht verfügbar'
+ app.innerHTML=header()+'<main class="wrap '+(role==='board'?'present readonly':'')+'">'+(role==='student'?student():role==='board'?'<h1 class="bigboard">'+esc(s.question)+'</h1>'+board(false):intro+inviteStrip()+'<div class="grid">'+board(!locked)+inbox(locked)+'</div><div class="bottom"><span class="muted">'+I('Laptop')+note+'</span><div class="row">'+B('boardTab','ExternalLink','Tafel öffnen')+'</div></div>')+'</main>'
  if($('#draft')&&draft!==undefined){$('#draft').value=draft;if(focused==='draft')$('#draft').focus()}
  if($('.cloud')){resize.observe($('.cloud'));layout();effect()}
  if($('.scrollMap')){mapObserver.observe($('.scrollMap'));paintMap()}
@@ -236,7 +316,7 @@ function studentError(message){
 }
 function board(can){
  const s=state,terms=s.terms,read=role==='board'
- let mode='<div class="mode">'+(zoom?'<h2>'+esc(s.question)+'</h2>':read?'<h3>'+views.find(x=>x[0]===s.view)[2]+'</h3>':'<div class="tabs">'+views.map(([a,i,l])=>B('mode',i,l,s.view===a?'active':'',a,'','aria-pressed="'+(a===s.view)+'"')).join('')+'</div>')+((can&&undo.length)?icon('undo','Undo2','Rückgängig'):'')+((can&&redo.length)?icon('redo','Redo2','Wiederholen'):'')+icon('zoom',zoom?'Minimize2':'Maximize2',zoom?'Verkleinern':'Vergrößern')+'</div>'
+ let mode='<div class="mode">'+(zoom?'<h2>'+esc(s.question)+'</h2>':read?'<h3>'+views.find(x=>x[0]===s.view)[2]+'</h3>':'<div class="tabs">'+views.map(([a,i,l])=>B('mode',i,l,s.view===a?'active':'',a,'','aria-pressed="'+(a===s.view)+'"')).join('')+'</div>')+((can&&(live?liveUndo:undo.length))?icon('undo','Undo2','Rückgängig'):'')+((can&&(live?liveRedo:redo.length))?icon('redo','Redo2','Wiederholen'):'')+icon('zoom',zoom?'Minimize2':'Maximize2',zoom?'Verkleinern':'Vergrößern')+'</div>'
  const items=terms.slice().sort((a,b)=>b.count-a.count)
  const rows='<div class="list">'+items.map(t=>'<div class="row">'+(can?B('term','',esc(t.name),'grow',t.id):'<span class="grow">'+esc(t.name)+'</span>')+'<b>'+t.count+'×</b></div>').join('')+'</div>'
  const empty='<div class="empty firstWord">'+mark+'<h2>'+(can?'Welcher Begriff fällt dir ein?':'Welche Begriffe passen zur Frage?')+'</h2>'+(can&&s.state==='open'?B('begin','MessageCirclePlus','Ersten Begriff eingeben','soft'):'<p class="muted">'+(s.state==='pause'?'Die Sammlung macht gerade Pause.':s.state==='end'?'Die Sitzung wurde beendet.':'Hier seht ihr gleich eure Begriffe.')+'</p>')+'</div>'
@@ -503,7 +583,11 @@ function field(name,v='',max=40){return '<label>'+name+'<input required name="v"
 function options(xs){return xs.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')}
 function sessionForm(){
  const choices=topics.map((topic,j)=>B('topic',topicIcons[j%topicIcons.length],esc(topic.titel),'topic',String(j),'','title="'+esc(topic.frage)+'" aria-pressed="false"')).join('')
+ const available=LiveLabor.configured
  return '<form class="setup stack" data-form="new">'+
+ '<div class="session-type" role="group" aria-label="Sitzungsart"><label><input type="radio" name="sessionType" value="online" '+(available?'checked':'disabled')+'><span><b>Gemeinsame Sitzung</b><small>'+ (available?'Alle nutzen ihr eigenes Gerät.':'Noch nicht eingerichtet.')+'</small></span></label><label><input type="radio" name="sessionType" value="local" '+(!available?'checked':'')+'><span><b>Ein Gerät</b><small>Nur auf diesem Gerät.</small></span></label></div>'+
+ '<label id="teacherAccess" '+(!available?'hidden':'')+'>Lehrkraft-Passwort<input type="password" name="teacherPassword" autocomplete="off" maxlength="160" '+(available?'required':'disabled')+'><small>Nur die Lehrkraft kennt dieses Passwort.</small></label>'+
+
  '<div class="question"><label for="prompt">Deine Frage</label><textarea rows="2" name="v" id="prompt" required maxlength="160" placeholder="Was möchtest du die Klasse fragen?"></textarea></div>'+
  (choices?'<div class="examples"><span>Mathe-Vorlagen</span><div class="topics">'+choices+'</div><label class="seedChoice" hidden><input type="checkbox" name="seed"><span></span></label></div>':'')+
  '<div class="prefs"><div class="setting"><label for="limit">'+I('UsersRound')+'Begriffe pro Person</label><div class="counter">'+B('less','Minus','','','', 'Einen Begriff weniger')+'<input id="limit" type="number" inputmode="numeric" name="limit" value="5" min="1" max="20" required>'+B('more','Plus','','','','Einen Begriff mehr')+'</div></div>'+
@@ -524,13 +608,16 @@ function syncTopics(f){
  if(selected<0)f.elements.seed.checked=false
  else label.querySelector('span').textContent='Mit '+topics[selected].begriffe.length+' vorgegebenen Begriffen starten'
 }
-function openNew(){modal('Neue Sitzung',sessionForm()+importButton())}
+function openNew(){
+ if(live){modal('Neue Sitzung','<p>Exportiere bei Bedarf die aktuelle Sammlung. Lösche die Sitzung anschließend, bevor du eine neue startest.</p>'+B('export','Download','Ergebnisse sichern','secondary')+B('delete','Trash2','Sitzung löschen','danger'));return}
+ modal('Neue Sitzung',sessionForm()+importButton())
+}
 function controls(){
- modal('Sitzungsoptionen',(state.state==='end'?'':B('settings','SlidersHorizontal','Prüfung einstellen','secondary')+B('end','Square','Sitzung beenden','secondary'))+B('export','Download','Ergebnisse sichern','secondary')+importButton()+B('delete','Trash2','Sitzung löschen','danger'))
+ modal('Sitzungsoptionen',(state.state==='end'?'':B('settings','SlidersHorizontal','Prüfung einstellen','secondary')+B('end','Square','Sitzung beenden','secondary'))+B('export','Download','Ergebnisse sichern','secondary')+(!live?importButton():'')+B('delete','Trash2','Sitzung löschen','danger'))
 }
 function help(){
  const steps=(title,lines,tip='')=>modal(title,'<ol class="guide">'+lines.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(tip?'<p class="tip">'+tip+'</p>':''))
- if(!state)return steps('So startest du',['Gib eine Frage ein oder wähle eine Mathe-Vorlage. Setze das Häkchen unter der Vorlage nur, wenn du mit vorgegebenen Begriffen starten möchtest.','Lege fest, wie viele Begriffe jede Person senden darf.','Wähle, ob du die Beiträge zuerst prüfen möchtest.','Tippe auf „Sitzung starten“.'], 'Alle nutzen dasselbe Gerät. Mit „Ergebnisse öffnen“ kannst du eine gespeicherte JSON-Datei laden.')
+ if(!state)return steps('So startest du',['Gib eine Frage ein oder wähle eine Mathe-Vorlage. Setze das Häkchen unter der Vorlage nur, wenn du mit vorgegebenen Begriffen starten möchtest.','Lege fest, wie viele Begriffe jede Person senden darf.','Wähle, ob du die Beiträge zuerst prüfen möchtest.','Tippe auf „Sitzung starten“.'], 'Bei einer gemeinsamen Sitzung treten die Lernenden mit dem Beitrittscode auf ihren eigenen Geräten bei. Im Einzelplatzmodus arbeitet ihr an einem Gerät. Gib das Lehrkraftgerät nicht ungeschützt weiter.')
  if(state.state==='end')return modal('Die Sitzung ist beendet','<p>'+(role==='owner'?'Du kannst die Ergebnisse noch speichern. Tippe dazu auf „Exportieren“.':'Du kannst jetzt keine Begriffe mehr senden. Gib das Gerät deiner Lehrkraft zurück.')+'</p>')
  if(role==='student')return steps('So machst du mit',[
   'Lies die Frage. Überlege dir einen passenden Begriff.',
@@ -553,6 +640,7 @@ function help(){
  steps('So verbindest du Begriffe',['Tippe auf „Auswahl“. Wähle die Begriffe für dein Netz aus.','Ziehe die Begriffe an die gewünschten Stellen.','Tippe auf „Verbinden“. Tippe erst auf den Begriff, bei dem der Pfeil beginnt, dann auf den Begriff, zu dem er zeigt.','Schreibe auf den Pfeil, wie die Begriffe zusammenhängen. Tippe auf „Pfeil speichern“.'],'Tippe auf den Text am Pfeil, um ihn zu ändern. Mit „Richtung umkehren“ drehst du den Pfeil um.')
  if(state.view==='cats')return read?steps('Was gehört zusammen?',['Vergleiche die Begriffe in jeder Gruppe.','Erkläre, was die Begriffe einer Gruppe gemeinsam haben.']):steps('So bildest du Gruppen',['Überlege, welche Begriffe zusammenpassen.','Erstelle eine Gruppe und gib ihr einen passenden Namen.','Ziehe den Begriff an den Punkten links in die Gruppe. Du kannst auch auf den Begriff tippen und die Gruppe auswählen.'],'Die Zahl neben einem Begriff zeigt, wie oft er genannt wurde.')
  if(read)return steps('So liest du die Wortwolke',['Lies die Frage und die Begriffe.','Suche Begriffe, die zusammenpassen. Erkläre, was sie verbindet.'],'In der Liste siehst du, wie oft jeder Begriff genannt wurde. Die Zahl 3× bedeutet zum Beispiel, dass der Begriff dreimal genannt wurde.')
+ if(live&&role==='owner')return steps('So sammelt ihr Begriffe',['Zeige den Beitrittscode oder teile den Einladungslink.','Lernende senden ihre Begriffe vom eigenen Gerät.','Gib Beiträge mit dem Haken frei oder lehne sie mit dem Kreuz ab.','Öffne die Tafel auf deinem Gerät. Sortiere Begriffe oder starte ein Spiel.'],'Nur du hast Zugriff auf die Lehrkraftansicht und Tafel. Teile niemals dein Lehrkraft-Passwort.')
  return steps('So sammelt ihr Begriffe',['Wähle „Lernende“ und gib das Gerät weiter. Jede Person sendet ihre Begriffe einzeln.','Wechsle zu „Lehrkraft“. Wenn du die Beiträge zuerst prüfst, gib sie mit dem Haken frei. Mit dem Kreuz lehnst du einen Beitrag ab.','Tippe in der Wolke auf einen Begriff, um ihn zu bearbeiten. Unter „Gruppen“ kannst du die Begriffe sortieren.','Wähle „Netz“, um Zusammenhänge zu zeigen, oder „Spiele“, um die Begriffe zu üben.'],'Alle Ansichten sind am selben Gerät frei zugänglich. „Tafel öffnen“ zeigt die Ergebnisse in einem zweiten Fenster. Über „Exportieren“ sicherst du sie als Datei.')
 }
 function termMenu(id){
@@ -577,7 +665,16 @@ function output(a){
  }
 }
 async function click(a,id){
+ if(me==='board'&&!['close','help','zoom','list'].includes(a))return
+ if(live&&role!=='owner'&&!['role','close','help','zoom','list'].includes(a))return
  switch(a){
+ case 'invite':invite();break
+ case 'copyInvite':
+  if(!live||role!=='owner')break
+  try{await navigator.clipboard.writeText(livePage());notify('Einladungslink kopiert.')}
+  catch{const input=$('#inviteUrl');input?.focus();input?.select();notify('Markierten Link kopieren.')}
+  break
+
  case 'close':dlg.close();break
  case 'help':help();break
  case 'new':openNew();break
@@ -592,6 +689,7 @@ async function click(a,id){
   updateLimit(f);break}
  case 'role':{
   const target=id
+  if(!['owner','student','board'].includes(target)||live&&target==='student')return
   role=target;list=false;zoom=false;show(null,true);window.scrollTo(0,0);document.querySelector('[data-a=role][data-id='+target+']')?.focus({preventScroll:true});break}
  case 'undo':case 'redo':case 'replace':case 'tidy':case 'pin':case 'reverse':case 'dropEdge':case 'clock':case 'reveal':case 'point':case 'resetGame':await act(a,id);break
  case 'resetAsk':modal('Punkte zurücksetzen?','<p>Beide Teams beginnen wieder bei null Punkten.</p>'+B('resetGame','RotateCcw','Zurücksetzen','primary'));break
@@ -609,7 +707,7 @@ async function click(a,id){
  case 'next':
   if($('#draft'))$('#draft').value=''
   await act(a);$('#draft')?.focus();break
- case 'import':$('#importFile').click();break
+ case 'import':if(!live)$('#importFile').click();break
  case 'boardTab':
   boardWindow=window.open(location.pathname+'#role=board','MaterialMatheWortwolkeTafel')
   if(boardWindow)sendBoard()
@@ -642,18 +740,34 @@ document.addEventListener('input',e=>{
  if(e.target.id==='limit')updateLimit(e.target.form)
 })
 document.addEventListener('change',e=>{
- if(e.target.id==='importFile'){openImport(e.target.files[0]);e.target.value='';return}
+ if(e.target.name==='sessionType'){
+  const f=e.target.form,field=f.elements.teacherPassword,box=f.querySelector('#teacherAccess')
+  const online=f.elements.sessionType.value==='online'
+  box.hidden=!online;field.required=online;field.disabled=!online
+  return
+ }
+ if(e.target.id==='importFile'){if(!live&&me==='owner')openImport(e.target.files[0]);e.target.value='';return}
  if(['kind','duration'].includes(e.target.id)){act(e.target.id,e.target.value);return}
  if(e.target.id==='amount'){choice=+e.target.value;render();$('#amount').focus()}
 })
 document.addEventListener('submit',async e=>{
  e.preventDefault();let f=e.target,d=new FormData(f),a=f.dataset.form,v=d.get('v')
  try{
+ if(me!=='owner'||live&&role!=='owner')return
  if(a==='send'&&!v.trim()){studentError('Schreibe zuerst einen Begriff ins Feld.');return}
  if(a==='selectNodes')v=d.getAll('terms')
  if(a==='new'){
  v={q:clean(v,160),limit:+d.get('limit'),mod:d.has('mod'),demo:false}
  if(d.has('seed'))v.words=topics.find(t=>t.frage===v.q)?.begriffe
+ if(d.get('sessionType')==='online'){
+  if(!LiveLabor.configured)throw Error('Gemeinsame Sitzungen sind noch nicht eingerichtet.')
+  if(busy)return
+  if(live)throw Error('Beende zunächst die aktuelle gemeinsame Sitzung.')
+  if(room&&!confirm('Die bisherige lokale Sammlung bleibt auf diesem Gerät gespeichert. Gemeinsame Sitzung starten?'))return
+  busy=true
+  try{await createLive({...v,password:String(d.get('teacherPassword')||'')})}finally{busy=false}
+  return
+ }
  if(room){replacement=startRoom(v);confirmReplace();return}
  role='owner'
  }
@@ -686,7 +800,7 @@ function sendBoard(){
  const dest=location.protocol==='file:'?'*':location.origin
  boardWindow.postMessage({type:'labor-board',snapshot:snapshot(room,'board')},dest)
 }
-function init(){
+async function init(){
  window.addEventListener('message',e=>{
   if(location.protocol!=='file:'&&e.origin!==location.origin)return
   if(e.source&&e.source===boardWindow&&e.data?.type==='labor-ready')sendBoard()
@@ -703,17 +817,33 @@ function init(){
   }
  })
  if(params.get('role')==='board')me=role='board'
- if(me==='board'&&window.opener){
+ if(me==='board'){
+  // Ein neues Fenster kann den sessionStorage des Öffners erben. Die Tafel braucht keinen Lehrkraft-Schlüssel.
+  if(window.top===window&&window.opener)LiveLabor.write('owner',null)
   room=null;show(null,true)
-  window.opener.postMessage({type:'labor-ready'},location.protocol==='file:'?'*':location.origin)
+  if(window.opener)window.opener.postMessage({type:'labor-ready'},location.protocol==='file:'?'*':location.origin)
+  else reportStorage('Öffne die Tafel aus der Lehrkraftansicht.')
   return
+ }
+ if(new URL(location.href).searchParams.has('code')){
+  location.replace(livePage(LiveLabor.normalize(new URL(location.href).searchParams.get('code'))));return
+ }
+ const saved=LiveLabor.read('owner')
+ if(saved&&LiveLabor.configured){
+  live=saved;busy=true
+  try{acceptLive(await LiveLabor.owner(live));syncLive();return}
+  catch(e){
+   if([403,404,410].includes(e.status)){stopLive();localLoad();show(null,true)}
+   else {room=null;syncLive();show(null,true)}
+   reportStorage(e.message);return
+  }finally{busy=false}
  }
  localLoad()
  show(null,true)
  window.addEventListener('storage',e=>{
-  if(e.key!==key&&e.key!==null)return
+  if(live||e.key!==key&&e.key!==null)return
   undo=[];redo=[];dlg.close();localLoad();show(null,true)
  })
 }
 dlg.addEventListener('close',()=>{if($('.net')&&!dlg.open)render()})
-loadTopics().then(()=>{init();handleTopicLink()})
+loadTopics().then(async()=>{await init();if(!live)handleTopicLink()})

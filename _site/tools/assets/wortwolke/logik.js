@@ -215,3 +215,6 @@ function snapshot(s,who){
  return data
 }
 if(typeof module!=='undefined')module.exports={uid,createRoom,snapshot,update}
+
+// Dieselbe Fachlogik für die lokale Sitzung und den Sitzungserver.
+globalThis.WortwolkeModel={uid,createRoom,snapshot,update,clean,clearRound}

@@ -1,0 +1,15 @@
+name = "material-mathe-wortwolke"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://hardenacke.github.io"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "WortwolkeRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WortwolkeRoom"]
