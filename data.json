@@ -11,7 +11,7 @@
     "zusatzaufgaben": 187,
     "fermi_aufgaben": 160,
     "methodenmaterialien": 1,
-    "werkzeuge": 2
+    "werkzeuge": 3
   },
   "kategorien": [
     "Lernspiel",
@@ -5671,6 +5671,14 @@
         "kategorie": "Werkzeug",
         "url": "tools/Wortwolke.html",
         "beschreibung": "Mathematische Begriffe gemeinsam sammeln, gruppieren und vernetzen. Mit Tafelansicht, Themenvorlagen und vier Spielen."
+      },
+      {
+        "titel": "Wortwolke – Mitmachen",
+        "datei": "Wortwolke_Mitmachen.html",
+        "typ": "HTML",
+        "kategorie": "Werkzeug",
+        "url": "tools/Wortwolke_Mitmachen.html",
+        "beschreibung": "Mit dem Beitrittscode an einer gemeinsamen Wortwolke teilnehmen und eigene Begriffe senden."
       }
     ]
   }

@@ -23,6 +23,7 @@ const LiveLabor=(()=>{
  }
  const at=(s,op,options)=>request('/'+s.code+'/'+op,{token:s.token,...options})
  return {configured,normalize,display,valid,read,write,
+  status:async()=>{const result=await request('/status');if(result.ready!==true||result.service!=='wortwolke')throw Error('Der Sitzungserver ist noch nicht bereit.');return result},
   create:(settings,password)=>request('',{method:'POST',token:password,data:settings}),
   join:code=>request('/'+code+'/join',{method:'POST'}),
   owner:s=>at(s,'owner'),student:s=>at(s,'student'),

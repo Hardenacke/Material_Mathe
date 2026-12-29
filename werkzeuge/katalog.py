@@ -21,6 +21,7 @@ HIDDEN_NAMES = {".gitkeep", "desktop.ini", "thumbs.db"}
 SPECIAL_TITLES = {
     "parabelwerkstatt-klasse-9.html": "Parabelwerkstatt – Klasse 9",
     "ruhe-safari.html": "Ruhe-Safari",
+    "Wortwolke_Mitmachen.html": "Wortwolke – Mitmachen",
     "badesee-sinus-modellierung-ipad.html": "Badesee: Sinusfunktion modellieren (iPad)",
     "einfuehrung-transformationen-funktionen-ipad.html": "Einführung: Transformationen von Funktionen (iPad)",
     "sinusfunktion-fassade-ipad.html": "Modellierung mit der Sinusfunktion: Wellenfassade (iPad)",
@@ -468,6 +469,8 @@ def build_catalog() -> dict:
             material["beschreibung"] = "Eine ruhige Arbeitsatmosphäre sichtbar machen: Wähle eine Themenwelt und lass bei ruhiger Arbeit Motive wachsen. Mit Mikrofon oder im Testmodus."
         elif material["datei"] == "Wortwolke.html":
             material["beschreibung"] = "Mathematische Begriffe gemeinsam sammeln, gruppieren und vernetzen. Mit Tafelansicht, Themenvorlagen und vier Spielen."
+        elif material["datei"] == "Wortwolke_Mitmachen.html":
+            material["beschreibung"] = "Mit dem Beitrittscode an einer gemeinsamen Wortwolke teilnehmen und eigene Begriffe senden."
     total_fields = total_topics = total_materials = total_learning_games = total_support = 0
     total_extra_tasks = 0
     for area in STRUCT["bereiche"]:

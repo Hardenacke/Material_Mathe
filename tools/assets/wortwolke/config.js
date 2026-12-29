@@ -1,3 +1,2 @@
-// Nach der Bereitstellung die öffentliche HTTPS-Adresse des eigenen Workers eintragen.
-// Leer: Der Einzelplatzmodus bleibt verfügbar. Der Mehrgeräte-Modus ist deaktiviert.
-globalThis.WortwolkeConfig={apiBase:''}
+// Öffentliche HTTPS-Adresse des eigenen Workers. Keine Passwörter oder Zugriffsschlüssel.
+globalThis.WortwolkeConfig={apiBase:"https://material-mathe-wortwolke.physik-wettkampf-api.workers.dev"}

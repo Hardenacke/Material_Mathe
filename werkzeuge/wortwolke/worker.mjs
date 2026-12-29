@@ -154,6 +154,10 @@ export default {
   if(req.method==='OPTIONS')return finish(new Response(null,{status:204}))
   try{
    const url=new URL(req.url),path=url.pathname
+   if(path==='/api/sessions/status'&&req.method==='GET'){
+    const ready=typeof env.TEACHER_SECRET==='string'&&env.TEACHER_SECRET.length>=20&&!!env.ROOMS
+    return finish(ready?json({ready:true,service:'wortwolke'}):error('Der Sitzungserver ist noch nicht eingerichtet.',503))
+   }
    if(path==='/api/sessions'&&req.method==='POST'){
     if(typeof env.TEACHER_SECRET!=='string'||env.TEACHER_SECRET.length<20)return finish(error('Der Sitzungserver ist noch nicht eingerichtet.',503))
     if(!same(await digest(tokenOf(req)),await digest(env.TEACHER_SECRET)))return finish(error('Das Lehrkraft-Passwort stimmt nicht.',403))

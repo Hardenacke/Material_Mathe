@@ -76,3 +76,29 @@ test('Ablaufzeit erzwingt Löschung, ungültige Daten ändern die Sitzung nicht'
  const invalid=await post('',password,{q:'Test',limit:21,mod:true})
  assert.equal(invalid.status,400)
 })
+test('Öffentliche Verbindungsprüfung bestätigt nur den eingerichteten Sitzungserver',async()=>{
+ const checkStatus=(e,origin='http://127.0.0.1:8787')=>worker.fetch(new Request('https://example.test/api/sessions/status',{headers:{Origin:origin}}),e)
+ const ready=await checkStatus(env)
+ assert.equal(ready.status,200)
+ assert.equal(ready.headers.get('access-control-allow-origin'),'http://127.0.0.1:8787')
+ assert.deepEqual(await ready.json(),{ready:true,service:'wortwolke'})
+ assert.equal((await checkStatus(localEnv(''))).status,503)
+ assert.equal((await checkStatus({...env,ROOMS:null})).status,503)
+ assert.equal((await checkStatus(env,'https://falsch.invalid')).status,403)
+})
+test('32 Lernende können gleichzeitig beitreten und getrennte Beiträge senden',async()=>{
+ const active=await create(),{code,token:owner}=active.data
+ const students=await Promise.all(Array.from({length:32},()=>post('/'+code+'/join')))
+ assert.ok(students.every(r=>r.status===201))
+ assert.equal(new Set(students.map(r=>r.data.token)).size,32)
+ const sent=await Promise.all(students.map((r,i)=>post('/'+code+'/send',r.data.token,{word:'Begriff '+(i+1)})))
+ assert.ok(sent.every(r=>r.status===200))
+ const view=(await request('/'+code+'/owner',{token:owner})).data
+ assert.equal(view.participants,32)
+ assert.equal(view.room.subs.filter(x=>x.status==='wait').length,32)
+ for(const [i,student] of students.entries()){
+  const data=(await request('/'+code+'/student',{token:student.data.token})).data
+  assert.deepEqual(data.mine,[{w:'Begriff '+(i+1),status:'wait'}])
+ }
+ assert.equal((await post('/'+code+'/delete',owner)).status,200)
+})

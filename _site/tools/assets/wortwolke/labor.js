@@ -53,26 +53,27 @@ function startRoom(v){
  if(v.words)update(s,'owner',{a:'batch',v:v.words.join('\n')})
  return s
 }
-// Der bestehende Speicherschlüssel hält lokale Sitzungen beim Update verfügbar.
+// Der bestehende Speicherschl?ssel h?lt lokale Sitzungen beim Update verf?gbar.
 const key='material-mathe-begriffslabor-v1',params=new URLSearchParams(location.hash.slice(1))
 let room,me='owner',role='owner',state,list=false,zoom=false,busy=false,drag=null,timer,choice=3,hasStorage=true
 function notify(msg){clearTimeout(timer);$('.toast').textContent=msg;timer=setTimeout(()=>$('.toast').textContent='',2900)}
-function fail(e){if(dlg.open&&$('#error'))$('#error').textContent=e.message;else if(role==='student'&&$('#draftError'))studentError(e.message);else notify(e.message)}
+function fail(e){if(dlg.open&&$('#error'))$('#error').textContent=e.message;else if($('#startError'))$('#startError').textContent=e.message;else if(role==='student'&&$('#draftError'))studentError(e.message);else notify(e.message)}
 function modal(title,html){dlg.innerHTML='<div class="row spread"><h2 id="modalTitle">'+esc(title)+'</h2>'+icon('close','X','Schließen')+'</div><div id="error" role="alert"></div><div class="stack">'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.querySelector('textarea, input:not([type=checkbox])')?.focus()}
-let undo=[],redo=[],replacement=null,boardWindow=null
+let undo=[],redo=[],replacement=null,boardWindow=null,boardMode='results',boardInvitation=null
 let live=null,liveParticipants=0,liveExpires=0,liveUndo=false,liveRedo=false,liveReading=false,livePoll
 function livePage(code=''){
- const url=new URL('assets/wortwolke/beitreten.html',location.href)
+ const url=new URL('Wortwolke_Mitmachen.html',location.href)
  if(code)url.searchParams.set('code',code)
  return url.href
 }
 function acceptLive(result){
  room=valid(result.room);liveParticipants=result.participants;liveExpires=result.expires
+ if(room.state==='end'){boardMode='results';if(role==='invite')role='owner'}
  liveUndo=result.canUndo;liveRedo=result.canRedo
- reportStorage('');show(null,true);if($('#inviteCount'))$('#inviteCount').textContent=liveParticipants+' beigetreten'
+ reportStorage('');show(null,true)
 }
 function stopLive(){
- clearInterval(livePoll);live=null;LiveLabor.write('owner',null);room=null;undo=[];redo=[];sendBoard();boardWindow=null
+ clearInterval(livePoll);live=null;LiveLabor.write('owner',null);room=null;undo=[];redo=[];role='owner';boardMode='results';sendBoard();boardWindow=null
 }
 function syncLive(){
  clearInterval(livePoll)
@@ -86,7 +87,7 @@ async function refreshLive(){
   if(live!==active||busy)return
   if(!room||result.room.rev>room.rev||result.room.rev===room.rev&&result.participants>liveParticipants){
    // Keine geöffneten Dialoge oder laufende Ziehbewegung durch Hintergrundaktualisierung stören.
-   if((dlg.open&&!$('#inviteUrl'))||drag||pointer)return
+   if(dlg.open||drag||pointer)return
    acceptLive(result)
   }else if($('#offline').textContent)reportStorage('')
  }catch(e){
@@ -111,9 +112,17 @@ function inviteQr(){
   return '<span class="qr-unavailable">QR-Code nicht verfügbar. Verwende den Einladungslink.</span>'
  }
 }
+function inviteData(){
+ return live&&room&&room.state!=='end'?{code:live.code,participants:liveParticipants}:null
+}
+function projectedInvite(data){
+ const teacher=me==='owner'
+ const controls=teacher?'<div class="projection-controls">'+B('role','GraduationCap','Zur Lehrkraftansicht','secondary','owner')+B('copyInvite','ExternalLink','Link kopieren','secondary')+B('boardTab','Monitor','Tafelfenster öffnen','secondary')+B('role','Cloud','Ergebnisse zeigen','primary','board')+'</div>':''
+ return '<main class="projection" aria-label="Einladung zur Sitzung"><div class="projection-heading">'+mark+'<h1>Mach mit!</h1></div><div class="projection-grid"><section class="projection-step"><h2>1. QR-Code scannen</h2>'+inviteQr()+'</section><section class="projection-step projection-code"><h2>2. Beitrittscode eingeben</h2><strong class="invite-code">'+LiveLabor.display(data.code)+'</strong><p>Öffne die Kamera deines iPads.</p><p class="projection-count" id="inviteCount" role="status">'+data.participants+' beigetreten</p></section></div><p class="projection-link"><a id="inviteUrl" href="'+esc(livePage())+'" target="_blank" rel="noopener noreferrer">Direkter Link zum Mitmachen</a></p>'+controls+'</main>'
+}
 function invite(){
- if(!live||role!=='owner'||room?.state==='end')return
- modal('Lernende einladen','<div class="invite-dialog"><div class="invite-steps"><div class="invite-step"><p class="muted">1. QR-Code scannen</p>'+inviteQr()+'</div><div class="invite-step"><p class="muted">2. Code eingeben</p><strong class="invite-code">'+LiveLabor.display(live.code)+'</strong></div></div><span id="inviteCount">'+liveParticipants+' beigetreten</span></div><label>Link zum Lernendenzugang<input id="inviteUrl" readonly value="'+esc(livePage())+'"></label>'+B('copyInvite','ExternalLink','Link kopieren','primary')+'<p class="muted">Der Code ist bis zum Sitzungsende gültig, längstens acht Stunden.</p>')
+ if(!inviteData()||me!=='owner')return
+ dlg.close();role='invite';boardMode='invite';zoom=false;show(null,true);window.scrollTo(0,0)
 }
 function inviteStrip(){
  if(!live||state.state==='end')return ''
@@ -151,7 +160,7 @@ function localLoad(){
  try{const data=JSON.parse(raw);room=data===null?null:valid(data)}
  catch{room=null;reportStorage('Der Speicherstand ist beschädigt. Du kannst einen JSON-Export öffnen oder eine neue Sitzung starten.')}
 }
-function localView(){return snapshot(room,role==='student'?room?.person:role)}
+function localView(){return snapshot(room,role==='student'?room?.person:role==='invite'?'board':role)}
 function importButton(){return B('import','FolderOpen','Ergebnisse öffnen','secondary')}
 function imported(data){
  const s=createRoom(data.frage)
@@ -246,7 +255,7 @@ async function act(a,id='',v,n){
 function header(){
  const tabs=live?[['owner','GraduationCap','Lehrkraft'],['board','Monitor','Tafel']]:[['owner','GraduationCap','Lehrkraft'],['student','Tablet','Lernende'],['board','Monitor','Tafel']]
  return '<header><div class="wrap bar">'+(me==='board'?'<span class="brand">'+mark+'<span>Wort<span>wolke</span></span></span>':logo)+(me==='owner'&&state?'<nav class="roles" aria-label="Ansicht">'+tabs.map(([r,i,t])=>B('role',i,t,role===r?'active':'',r,'','aria-pressed="'+(role===r)+'"')).join('')+'</nav>':'')+
- '<div class="tools">'+icon('help','CircleHelp','Hilfe')+(me==='owner'?(role==='owner'||!state?B('new','Plus','Neue Sitzung','primary'):''):'')+'</div></div></header>'
+ '<div class="tools">'+(me==='owner'&&role==='board'&&inviteData()?B('invite','Users','Einladen','primary'):'')+icon('help','CircleHelp','Hilfe')+(me==='owner'?(role==='owner'||!state?B('new','Plus','Neue Sitzung','primary'):''):'')+'</div></div></header>'
 }
 const status=()=>'<div class="status"><span class="badge '+(state.state==='open'?'':'paused')+'">'+({open:role==='student'?(state.mine.length<state.limit?'Du bist dran':'Geschafft!'):'Sammlung offen',pause:'Pause',end:'Beendet'}[state.state])+'</span>'+(role==='owner'&&state.state!=='end'?(state.moderate?'Mit Prüfung':'Direkte Anzeige'):'')+'</div>'
 function render(){
@@ -259,6 +268,13 @@ function render(){
  const focus=document.activeElement, focusAction=focus?.dataset.a,focusId=focus?.dataset.id
  const draft=$('#draft')?.form?.dataset.form===(role==='student'?'send':'add')?$('#draft').value:undefined,focused=document.activeElement?.id
  document.body.classList.toggle('zoom',zoom)
+ const projection=me==='board'&&boardMode==='invite'?boardInvitation:role==='invite'?inviteData():null
+ document.body.classList.toggle('inviting',!!projection)
+ if(projection&&state&&state.state!=='end'){
+  if($('.projection')?.dataset.code===projection.code){$('#inviteCount').textContent=projection.participants+' beigetreten';return}
+  app.innerHTML=projectedInvite(projection);$('.projection').dataset.code=projection.code
+  return
+ }
  if(!state&&me==='owner'&&live){
   app.innerHTML='<header><div class="wrap bar">'+logo+'</div></header><main class="start"><section class="panel studio"><h1>Verbindung zur Sitzung</h1><p>Die Verbindung wird erneut aufgebaut. Lade die Seite bei Bedarf neu.</p></section></main>'
   return
@@ -587,12 +603,13 @@ function sessionForm(){
  return '<form class="setup stack" data-form="new">'+
  '<div class="session-type" role="group" aria-label="Sitzungsart"><label><input type="radio" name="sessionType" value="online" '+(available?'checked':'disabled')+'><span><b>Gemeinsame Sitzung</b><small>'+ (available?'Alle nutzen ihr eigenes Gerät.':'Noch nicht eingerichtet.')+'</small></span></label><label><input type="radio" name="sessionType" value="local" '+(!available?'checked':'')+'><span><b>Ein Gerät</b><small>Nur auf diesem Gerät.</small></span></label></div>'+
  '<label id="teacherAccess" '+(!available?'hidden':'')+'>Lehrkraft-Passwort<input type="password" name="teacherPassword" autocomplete="off" maxlength="160" '+(available?'required':'disabled')+'><small>Nur die Lehrkraft kennt dieses Passwort.</small></label>'+
+ (available?'<div class="server-check">'+B('checkServer','', 'Verbindung prüfen','secondary')+'<span id="serverStatus" role="status" class="muted"></span></div>':'<p class="setup-notice">Gemeinsame Sitzungen sind erst nach Einrichtung des Sitzungsservers möglich. Im Modus „Ein Gerät“ können andere iPads nicht beitreten.</p>')+
 
  '<div class="question"><label for="prompt">Deine Frage</label><textarea rows="2" name="v" id="prompt" required maxlength="160" placeholder="Was möchtest du die Klasse fragen?"></textarea></div>'+
  (choices?'<div class="examples"><span>Mathe-Vorlagen</span><div class="topics">'+choices+'</div><label class="seedChoice" hidden><input type="checkbox" name="seed"><span></span></label></div>':'')+
  '<div class="prefs"><div class="setting"><label for="limit">'+I('UsersRound')+'Begriffe pro Person</label><div class="counter">'+B('less','Minus','','','', 'Einen Begriff weniger')+'<input id="limit" type="number" inputmode="numeric" name="limit" value="5" min="1" max="20" required>'+B('more','Plus','','','','Einen Begriff mehr')+'</div></div>'+
  '<label class="setting">'+I('ShieldCheck')+'<span>Beiträge vor der Anzeige prüfen</span><input type="checkbox" role="switch" name="mod" checked></label></div>'+
- '<button class="primary startButton" type="submit">'+I('Play')+'Sitzung starten</button></form>'
+ '<p id="startError" role="alert" class="join-error"></p><button class="primary startButton" type="submit">'+I('Play')+'Sitzung starten</button></form>'
 }
 function updateLimit(f){
  const n=Number(f.elements.limit.value)
@@ -640,7 +657,7 @@ function help(){
  steps('So verbindest du Begriffe',['Tippe auf „Auswahl“. Wähle die Begriffe für dein Netz aus.','Ziehe die Begriffe an die gewünschten Stellen.','Tippe auf „Verbinden“. Tippe erst auf den Begriff, bei dem der Pfeil beginnt, dann auf den Begriff, zu dem er zeigt.','Schreibe auf den Pfeil, wie die Begriffe zusammenhängen. Tippe auf „Pfeil speichern“.'],'Tippe auf den Text am Pfeil, um ihn zu ändern. Mit „Richtung umkehren“ drehst du den Pfeil um.')
  if(state.view==='cats')return read?steps('Was gehört zusammen?',['Vergleiche die Begriffe in jeder Gruppe.','Erkläre, was die Begriffe einer Gruppe gemeinsam haben.']):steps('So bildest du Gruppen',['Überlege, welche Begriffe zusammenpassen.','Erstelle eine Gruppe und gib ihr einen passenden Namen.','Ziehe den Begriff an den Punkten links in die Gruppe. Du kannst auch auf den Begriff tippen und die Gruppe auswählen.'],'Die Zahl neben einem Begriff zeigt, wie oft er genannt wurde.')
  if(read)return steps('So liest du die Wortwolke',['Lies die Frage und die Begriffe.','Suche Begriffe, die zusammenpassen. Erkläre, was sie verbindet.'],'In der Liste siehst du, wie oft jeder Begriff genannt wurde. Die Zahl 3× bedeutet zum Beispiel, dass der Begriff dreimal genannt wurde.')
- if(live&&role==='owner')return steps('So sammelt ihr Begriffe',['Zeige den Beitrittscode oder teile den Einladungslink.','Lernende senden ihre Begriffe vom eigenen Gerät.','Gib Beiträge mit dem Haken frei oder lehne sie mit dem Kreuz ab.','Öffne die Tafel auf deinem Gerät. Sortiere Begriffe oder starte ein Spiel.'],'Nur du hast Zugriff auf die Lehrkraftansicht und Tafel. Teile niemals dein Lehrkraft-Passwort.')
+ if(live&&role==='owner')return steps('So sammelt ihr Begriffe',['Tippe auf „Einladen“, um QR-Code und Beitrittscode groß anzuzeigen.','Lernende senden ihre Begriffe vom eigenen Gerät.','Gib Beiträge mit dem Haken frei oder lehne sie mit dem Kreuz ab.','Tippe auf „Tafel“, um die freigegebenen Ergebnisse zu zeigen. Sortiere Begriffe oder starte ein Spiel.'],'Nur du hast Zugriff auf die Lehrkraftansicht und Tafel. Teile niemals dein Lehrkraft-Passwort.')
  return steps('So sammelt ihr Begriffe',['Wähle „Lernende“ und gib das Gerät weiter. Jede Person sendet ihre Begriffe einzeln.','Wechsle zu „Lehrkraft“. Wenn du die Beiträge zuerst prüfst, gib sie mit dem Haken frei. Mit dem Kreuz lehnst du einen Beitrag ab.','Tippe in der Wolke auf einen Begriff, um ihn zu bearbeiten. Unter „Gruppen“ kannst du die Begriffe sortieren.','Wähle „Netz“, um Zusammenhänge zu zeigen, oder „Spiele“, um die Begriffe zu üben.'],'Alle Ansichten sind am selben Gerät frei zugänglich. „Tafel öffnen“ zeigt die Ergebnisse in einem zweiten Fenster. Über „Exportieren“ sicherst du sie als Datei.')
 }
 function termMenu(id){
@@ -666,14 +683,21 @@ function output(a){
 }
 async function click(a,id){
  if(me==='board'&&!['close','help','zoom','list'].includes(a))return
- if(live&&role!=='owner'&&!['role','close','help','zoom','list'].includes(a))return
+ if(live&&role!=='owner'&&!['role','close','help','zoom','list','invite','copyInvite','boardTab'].includes(a))return
  switch(a){
  case 'invite':invite();break
  case 'copyInvite':
-  if(!live||role!=='owner')break
+  if(me!=='owner'||!inviteData())break
   try{await navigator.clipboard.writeText(livePage());notify('Einladungslink kopiert.')}
-  catch{const input=$('#inviteUrl');input?.focus();input?.select();notify('Markierten Link kopieren.')}
+  catch{window.prompt('Kopiere den Link zum Mitmachen:',livePage())}
   break
+ case 'checkServer':{
+  const el=$('#serverStatus');if(!el)break
+  el.textContent='Verbindung wird geprüft …'
+  try{await LiveLabor.status();el.textContent='Sitzungsserver antwortet.'}
+  catch(e){el.textContent=e.message}
+  break}
+
 
  case 'close':dlg.close();break
  case 'help':help();break
@@ -690,7 +714,7 @@ async function click(a,id){
  case 'role':{
   const target=id
   if(!['owner','student','board'].includes(target)||live&&target==='student')return
-  role=target;list=false;zoom=false;show(null,true);window.scrollTo(0,0);document.querySelector('[data-a=role][data-id='+target+']')?.focus({preventScroll:true});break}
+  role=target;if(target==='board')boardMode='results';list=false;zoom=false;show(null,true);window.scrollTo(0,0);document.querySelector('[data-a=role][data-id='+target+']')?.focus({preventScroll:true});break}
  case 'undo':case 'redo':case 'replace':case 'tidy':case 'pin':case 'reverse':case 'dropEdge':case 'clock':case 'reveal':case 'point':case 'resetGame':await act(a,id);break
  case 'resetAsk':modal('Punkte zurücksetzen?','<p>Beide Teams beginnen wieder bei null Punkten.</p>'+B('resetGame','RotateCcw','Zurücksetzen','primary'));break
  case 'node':nodeClick(id);break
@@ -709,6 +733,7 @@ async function click(a,id){
   await act(a);$('#draft')?.focus();break
  case 'import':if(!live)$('#importFile').click();break
  case 'boardTab':
+  boardMode=role==='invite'?'invite':'results'
   boardWindow=window.open(location.pathname+'#role=board','MaterialMatheWortwolkeTafel')
   if(boardWindow)sendBoard()
   else notify('Erlaube neue Fenster oder wähle „Tafel“.');break
@@ -765,7 +790,8 @@ document.addEventListener('submit',async e=>{
   if(live)throw Error('Beende zunächst die aktuelle gemeinsame Sitzung.')
   if(room&&!confirm('Die bisherige lokale Sammlung bleibt auf diesem Gerät gespeichert. Gemeinsame Sitzung starten?'))return
   busy=true
-  try{await createLive({...v,password:String(d.get('teacherPassword')||'')})}finally{busy=false}
+  const start=f.querySelector('.startButton');start.disabled=true;start.textContent='Sitzung wird gestartet …';if($('#startError'))$('#startError').textContent=''
+  try{await createLive({...v,password:String(d.get('teacherPassword')||'')})}finally{busy=false;if(start.isConnected){start.disabled=false;start.innerHTML=I('Play')+'Sitzung starten'}}
   return
  }
  if(room){replacement=startRoom(v);confirmReplace();return}
@@ -777,7 +803,7 @@ document.addEventListener('submit',async e=>{
  }
  }catch(err){fail(err)}
 })
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&linking&&!dlg.open){source='';linking=false;render();return}if(e.key==='Escape'&&zoom&&!dlg.open){zoom=false;render()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&role==='invite'&&me==='owner'){click('role','owner');return}if(e.key==='Escape'&&linking&&!dlg.open){source='';linking=false;render();return}if(e.key==='Escape'&&zoom&&!dlg.open){zoom=false;render()}})
 document.addEventListener('pointerdown',e=>{
  const grip=e.target.closest('.grip');if(!grip)return
  const chip=grip.closest('.chip');e.preventDefault();grip.setPointerCapture(e.pointerId)
@@ -794,11 +820,11 @@ document.addEventListener('pointermove',e=>{
 })
 function stopDrag(e){if(!drag)return;const d=drag;d.ghost?.remove();$('.over')?.classList.remove('over');if(d.ghost&&d.to&&e.type==='pointerup')act('move',d.id,d.to.dataset.cat);setTimeout(()=>drag=null,0)}
 document.addEventListener('pointerup',stopDrag);document.addEventListener('pointercancel',stopDrag)
-// Die Tafel erhält nur das freigegebene Ergebnis, auch bei file:// ohne gemeinsamen Speicher.
+// Die Tafel erhält freigegebene Ergebnisse und im Einladungsmodus den öffentlichen Beitrittscode. Keine Berechtigungsschlüssel.
 function sendBoard(){
  if(!boardWindow||boardWindow.closed)return
  const dest=location.protocol==='file:'?'*':location.origin
- boardWindow.postMessage({type:'labor-board',snapshot:snapshot(room,'board')},dest)
+ boardWindow.postMessage({type:'labor-board',snapshot:snapshot(room,'board'),invitation:boardMode==='invite'?inviteData():null},dest)
 }
 async function init(){
  window.addEventListener('message',e=>{
@@ -811,7 +837,10 @@ async function init(){
     if(incoming?.id!==state?.id){list=false;zoom=false}
     reportStorage('')
     state=incoming
-    if(!state||state.state==='end')zoom=false
+    const invitation=e.data.invitation
+    boardInvitation=incoming&&incoming.state!=='end'&&invitation&&LiveLabor.valid(invitation.code)&&Number.isInteger(invitation.participants)&&invitation.participants>=0?{code:invitation.code,participants:invitation.participants}:null
+    boardMode=boardInvitation?'invite':'results'
+    if(!state||state.state==='end'||boardInvitation)zoom=false
     render()
    }catch{reportStorage('Tafel konnte nicht aktualisiert werden. Öffne sie erneut.')}
   }
