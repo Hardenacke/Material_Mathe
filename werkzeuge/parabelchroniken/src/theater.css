@@ -1,0 +1,394 @@
+/* Das Fest unter der Bank */
+.theaterInvite,
+.deliver {
+  background: #e2ebcc;
+  color: #1f5141;
+  border: 1px solid #afbd92;
+  border-radius: 13px;
+  width: 100%;
+  padding: 12px 15px;
+  display: flex;
+  text-align: left;
+  gap: 12px;
+  align-items: center;
+}
+.theaterInvite span {
+  flex: 1;
+}
+.theaterInvite small,
+.playEntry small {
+  display: block;
+  color: #53634d;
+}
+.playList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 262px), 1fr));
+  gap: 12px;
+}
+.playEntry {
+  background: #fffaf0;
+  border: 1px solid #ccae78;
+  border-radius: 13px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.playEntry > div,
+.castLine {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+}
+.playEntry > div {
+  align-items: center;
+}
+.playEntry p {
+  font-size: 0.92em;
+  flex: 1;
+  margin: 0;
+}
+.playEntry.collected {
+  background: #edf1d9;
+  border-color: #95b390;
+}
+.playEntry .portrait {
+  width: 53px;
+  height: 60px;
+}
+.playFlex {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(16px, 3vw, 34px);
+  align-items: center;
+}
+.playStory {
+  line-height: 1.42;
+  min-width: 0;
+}
+.playStory > * + * {
+  margin-top: 14px;
+}
+.castLine b {
+  font:
+    700 1.15em Lora,
+    serif;
+  color: #844c25;
+}
+.castLine .portrait {
+  width: 74px;
+  height: 84px;
+}
+.castLine p {
+  margin: 4px 0 0;
+}
+.playContext {
+  padding: 10px 13px;
+  border-left: 3px solid #ac7744;
+  background: #e6c59442;
+  font-size: 0.95em;
+}
+.playStory button + button {
+  margin-left: 7px;
+}
+.playWork {
+  text-align: center;
+  min-width: 0;
+}
+.playReply {
+  font-weight: 800;
+  color: #8e471b;
+  min-height: 15px;
+  line-height: 1.27;
+  margin: 6px 0;
+}
+.cut {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+.stagePanel,
+.plate,
+.riverGame,
+.woodTable,
+.stageShow {
+  position: relative;
+  background: radial-gradient(ellipse at top, #2c5359, #13253b 86%);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 2px #8e633b,
+    0 0 0 4px #f4d396;
+  color: #fff4d8;
+  overflow: hidden;
+}
+.plate,
+.woodTable,
+.stagePanel,
+.riverGame {
+  margin: 5px 3px 14px;
+}
+.stagePanel {
+  padding: 18px 12px;
+}
+.plate.cutLight {
+  background: radial-gradient(#ffe69e, #d78c43);
+}
+.stagePin,
+.stagePin:active {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(44px, 11%, 54px);
+  aspect-ratio: 1;
+  border: 2px solid #f3de9b96;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #fff3a055;
+}
+.stagePin:hover {
+  background: #fce79640;
+}
+.stagePin.start {
+  border: 3px dashed #ffe79d;
+}
+.stagePin.on {
+  border: 3px solid #ffd47c;
+  background: #ffd47c34;
+}
+.woodTable {
+  background:
+    repeating-linear-gradient(3deg, #92552f55 0, #93583270 4px, #ac754542 8px, #77402522 17px), #a87142;
+  padding: 14px 10px;
+}
+.woodTray {
+  display: grid;
+  grid-template-columns: repeat(var(--width), 1fr);
+  max-width: calc(var(--width) * 67px);
+  gap: 3px;
+  padding: 6px;
+  background: #57311f;
+  border-radius: 11px;
+  margin: auto;
+}
+.woodSpot {
+  border-radius: 6px;
+  padding: 0;
+  aspect-ratio: 1;
+  width: 100%;
+  background: #c9a36a;
+  box-shadow: inset 0 3px 6px #71451c85;
+}
+.handTools,
+.bells,
+.notes,
+.cargoTools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.handTools {
+  margin: 6px auto;
+}
+.piece {
+  width: min(22%, 82px);
+  padding: 3px;
+  border: 2px solid #ddb47c;
+  background: #fff9e6;
+}
+.piece:disabled {
+  opacity: 0.33;
+}
+.playWork .chosen {
+  color: #fffde3;
+  background: #205956;
+  box-shadow: 0 0 0 2px #1e5049;
+  border: 2px solid #ffc861;
+}
+.notes {
+  gap: 4px;
+  font-size: 0.86em;
+}
+.notes span {
+  background: #ffdf99;
+  color: #633f2b;
+  border: 1px solid #ad7940;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.bells {
+  margin: 22px 0;
+}
+.bell {
+  color: #fff2b6;
+  max-width: 30%;
+  flex-direction: column;
+  padding: 4px;
+  gap: 3px;
+  border: 1px solid #fff3b369;
+}
+.bell svg {
+  width: min(90px, 100%);
+}
+.lineCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.lineCards div,
+.littleCard {
+  padding: 6px 2px;
+  font-size: 0.89em;
+  overflow-wrap: anywhere;
+  border-radius: 7px;
+}
+.lineCards div {
+  min-height: 64px;
+  background: #102633;
+  border: 1px dashed #f8deb4aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.lineCards + .lineCards {
+  margin-top: 16px;
+}
+.littleCard {
+  background: #fbdfa4;
+  color: #3a3124;
+  display: block;
+  align-self: stretch;
+}
+.littleCard span {
+  display: block;
+}
+.littleCard svg {
+  background: #25424a;
+  border-radius: 7px;
+  margin: 0 auto 6px;
+}
+.littleCard:disabled {
+  opacity: 0.35;
+}
+.riverGame {
+  display: flex;
+  padding: 16px;
+  gap: 6px;
+  align-items: stretch;
+}
+.riverEdge {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  font-size: 0.87em;
+}
+.riverTiles {
+  width: min(72%, 265px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+.tileRiver {
+  padding: 0;
+  border-radius: 0;
+}
+.cargoTools {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  margin: 7px 0;
+}
+.cargoTools button {
+  padding: 6px;
+}
+.stageShow {
+  max-width: min(100%, 85vh);
+  margin: 4px auto;
+}
+.narration {
+  font:
+    500 1.1em/1.49 Lora,
+    serif;
+  max-width: 63ch;
+  margin: 15px auto 0;
+}
+body:not(.still) .flightCut {
+  animation: hopCut 2.8s ease-in-out infinite alternate;
+}
+@keyframes hopCut {
+  from {
+    transform: translate(-7px, -4px);
+  }
+  to {
+    transform: translate(8px, 2px);
+  }
+}
+@media (max-width: 850px) {
+  .playFlex {
+    grid-template-columns: 1fr;
+  }
+  .playWork {
+    width: min(100%, 475px);
+    margin: 0 auto;
+  }
+  .castLine .portrait {
+    width: 58px;
+    height: 65px;
+  }
+  .playStory > * + * {
+    margin-top: 9px;
+  }
+}
+@media (max-width: 530px) {
+  #pane.theaterPane .content {
+    padding: 12px;
+  }
+  .playWork {
+    font-size: 0.92em;
+  }
+  .stagePanel {
+    padding: 11px 6px;
+  }
+  .lineCards {
+    gap: 4px;
+  }
+  .riverGame {
+    padding: 11px 5px;
+  }
+  .playWork button:not(.stagePin, .woodSpot, .tileRiver, .littleCard) {
+    padding: 6px;
+  }
+  .woodTable {
+    padding: 9px 5px;
+  }
+  .woodTray {
+    padding: 4px;
+    gap: 2px;
+  }
+  .handTools {
+    gap: 6px;
+  }
+  .playStory button + button {
+    margin-left: 0;
+  }
+}
+
+body:not(.still) .starTrail {
+  stroke-dasharray: 1050;
+  animation: drawstars 3s ease-in-out both;
+}
+@keyframes drawstars {
+  from {
+    stroke-dashoffset: 1050;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.theaterInvite + .playContext {
+  margin-top: 12px;
+}
+#pane.theaterPane .stagePanel > .notes + button {
+  margin-top: 10px;
+}

@@ -5,8 +5,8 @@
     "bereiche": 9,
     "inhaltsfelder": 33,
     "themen": 105,
-    "materialien": 422,
-    "lernspiele": 74,
+    "materialien": 423,
+    "lernspiele": 75,
     "unterstuetzung": 12,
     "zusatzaufgaben": 187,
     "fermi_aufgaben": 160,
@@ -2896,6 +2896,14 @@
                     "Nullstellen",
                     "Darstellungen verbinden"
                   ]
+                },
+                {
+                  "titel": "Parabelchroniken – Lichter für Lumerin",
+                  "datei": "parabelchroniken.html",
+                  "typ": "Lernspiel",
+                  "kategorie": "Lernspiel",
+                  "url": "klasse-9/02-funktionen/01-quadratische-funktionen/parabelchroniken.html",
+                  "beschreibung": "Ein Abenteuer in sechs Regionen: Wertetabellen und Graphen, Scheitelpunktform, Nullstellen und Sachaufgaben. Mit freiem Training, Direktlinks für den Unterricht und lokalem Spielstand."
                 },
                 {
                   "titel": "Quadratische Funktionen – zwölf interaktive Lernpfade",

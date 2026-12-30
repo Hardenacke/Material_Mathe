@@ -1,0 +1,438 @@
+/* Lumerin – Werkstätten, Modelle und Lernweg */
+#stage .tripKey {
+  background: linear-gradient(150deg, #885124, #603716);
+  color: #fff7d1;
+}
+.vGrid,
+.vProgress {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(236px, 100%), 1fr));
+  gap: 11px;
+}
+.vWelcome,
+.vCard,
+.vNote,
+.vSkill,
+.vProblem {
+  background: #fffaec;
+  border-radius: 13px;
+  border: 1px solid #d8be8c;
+  padding: 13px 15px;
+}
+.vCard,
+.vWelcome {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+}
+.vWelcome {
+  background: linear-gradient(118deg, #eceaca, #f6ebc6);
+  border-color: #d6c295;
+}
+.vWelcome .portrait {
+  width: 62px;
+  height: 70px;
+}
+.vWelcome p,
+.vSkill p {
+  margin: 0;
+}
+.vCard {
+  background: linear-gradient(#fffdf1, #f7eaca);
+  width: 100%;
+  box-shadow: 0 2px 0 #cfae77;
+  min-width: 0;
+  padding: 13px;
+}
+.vCard .ic {
+  color: #287166;
+  width: 28px;
+  height: 28px;
+}
+.vCard .portrait {
+  width: 48px;
+  height: 54px;
+}
+.vCard b,
+.vSkill b {
+  display: block;
+  color: #194940;
+  font:
+    700 1em/1.26 Lora,
+    serif;
+}
+.vCard small,
+.vChip small,
+.vSkill small {
+  display: block;
+  font-weight: 600;
+  margin-top: 3px;
+}
+.vLock {
+  background: #eadcc0;
+  box-shadow: none;
+}
+.vNote {
+  font-size: 0.94em;
+  line-height: 1.42;
+  background: #f6e8c2;
+  border-color: #cfaa65;
+}
+.vWrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.vWrap i {
+  height: 17px;
+  width: 17px;
+  border-radius: 50%;
+  border: 1px solid #61433077;
+}
+.vWrap h3 {
+  width: 100%;
+}
+.vWrap .cut {
+  width: 50px;
+}
+.vChip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.chosen,
+.vWrap .chosen,
+.vChip.chosen {
+  color: #fffbe6;
+  background: #1a5551;
+  border: 1px solid #297169;
+  box-shadow: 0 2px 0 #143532;
+}
+.chosen small {
+  color: #fff0cc;
+}
+.vSplit,
+.fieldFlex {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 24px;
+  align-items: center;
+  min-width: 0;
+}
+.vSplit > *,
+.fieldFlex > * {
+  min-width: 0;
+}
+.vSplit > div > * + *,
+.fieldFlex > div > * + * {
+  margin-top: 13px;
+}
+.decorate {
+  grid-template-columns: 1.6fr 1fr;
+}
+.decorate .vWrap > * {
+  margin-top: 0;
+}
+.vTry {
+  background: #e5efda;
+  border-color: #a6c589;
+  color: #235952;
+}
+.roomStage {
+  position: relative;
+  margin: 4px auto;
+  max-width: min(100%, 97vh);
+  border: 4px solid #6c3e2b;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #deae5e;
+  overflow: hidden;
+}
+.roomStage canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: manipulation;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+.vSpot,
+.vSpot:active {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #f6e2ae;
+  background: #174446c9;
+  color: #fff4c0;
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 50%;
+  padding: 4px;
+  font-size: 21px;
+}
+#modelView,
+.vInk canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid #935732;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #e1ba7d;
+}
+#fieldEq {
+  text-align: center;
+  background: #fff9e8;
+  padding: 8px 4px;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+#fieldEq .katex {
+  font-size: 1.12em;
+}
+.vRange {
+  display: block;
+  font-weight: 800;
+  font-size: 0.96em;
+}
+.vRange output {
+  float: right;
+  color: #19554b;
+  min-width: 3em;
+  text-align: right;
+}
+.vRange input[type='range'] {
+  display: block;
+  accent-color: #196659;
+  cursor: pointer;
+  min-height: 45px;
+  padding: 3px 1px;
+  background: transparent;
+  touch-action: pan-y;
+}
+.fieldFlex .vWelcome {
+  font-size: 0.97em;
+  align-items: flex-start;
+}
+.fieldFlex .vWelcome .portrait {
+  width: 48px;
+  height: 54px;
+}
+.vInk {
+  width: min(100%, 96vh);
+  margin: 14px auto 0;
+}
+.vInk canvas {
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vProblem {
+  font-size: 0.92em;
+  overflow: auto;
+  max-height: 18vh;
+}
+.vSkill {
+  font-size: 0.93em;
+  break-inside: avoid;
+}
+.vSkill progress {
+  width: 100%;
+  accent-color: #297462;
+  margin-top: 8px;
+  height: 14px;
+}
+.vSkill p {
+  margin-top: 5px;
+  font-size: 0.93em;
+}
+.vSkill .vWrap {
+  margin-top: 8px;
+}
+.vProgress {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1070px) {
+  #stage .hudnav button {
+    font-size: 15px;
+    gap: 5px;
+    padding: 9px;
+  }
+}
+@media (min-width: 730px) and (max-width: 900px) {
+  #stage .hudnav {
+    gap: 5px;
+  }
+  #stage .hudnav button {
+    font-size: 14px;
+    gap: 4px;
+    padding: 7px;
+  }
+  #stage .hudnav button .ic {
+    width: 18px;
+    height: 18px;
+  }
+  #stage .place {
+    padding: 7px;
+  }
+}
+@media (max-width: 729px) {
+  #stage .hudnav button:not(.tripKey) span {
+    display: none;
+  }
+  #stage .hudnav button {
+    min-width: 46px;
+  }
+}
+@media (max-width: 840px) {
+  .fieldFlex,
+  .vSplit {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .fieldFlex > div:first-child,
+  .vSplit > div:first-child {
+    width: min(100%, 495px);
+    margin: auto;
+  }
+  .fieldFlex .vRange {
+    margin-top: 4px;
+  }
+  .fieldFlex .vWelcome {
+    padding: 9px 11px;
+  }
+  .fieldFlex .vWelcome .portrait {
+    display: none;
+  }
+  .vSplit > .plate {
+    max-width: min(100%, 41vh);
+  }
+}
+@media (max-width: 640px) {
+  .vProgress {
+    grid-template-columns: 1fr;
+  }
+  #stage .hudnav button span {
+    display: none;
+  }
+  #stage .hudnav {
+    gap: 4px;
+  }
+  #stage .hudnav button {
+    min-width: 44px;
+    padding: 6px;
+  }
+  #stage .place {
+    padding: 6px 9px;
+  }
+  #stage .place > .ic {
+    display: none;
+  }
+  #stage .place strong {
+    font-size: 14px;
+  }
+  #stage .place small {
+    font-size: 11px;
+  }
+  #stage .gems {
+    gap: 4px;
+  }
+  #stage .gems i {
+    width: 7px;
+    height: 7px;
+  }
+  .vCard,
+  .vWelcome {
+    gap: 9px;
+    padding: 10px;
+  }
+  .vWelcome .portrait {
+    width: 50px;
+    height: 56px;
+  }
+  .vWrap {
+    gap: 6px;
+  }
+  .vChip {
+    padding: 7px;
+  }
+  .vRange {
+    font-size: 0.95em;
+  }
+}
+@media (max-width: 378px) {
+  #stage .hudnav [data-go='map'] {
+    display: none;
+  }
+  #stage .place {
+    max-width: 107px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+    background: white !important;
+    font: 11pt/1.4 sans-serif !important;
+  }
+  #stage,
+  #home,
+  #notice,
+  #media,
+  .vReport button,
+  .vReport .barfoot {
+    display: none !important;
+  }
+  #veil,
+  #pane.vReport,
+  #pane.vReport .content {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    max-height: none !important;
+    width: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: none !important;
+    background: white !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  .vProgress {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vSkill {
+    break-inside: avoid;
+    background: white;
+    border-color: #555;
+    font-size: 11pt;
+  }
+}
+
+.vTool {
+  width: 54px;
+  display: inline-block;
+  flex: none;
+}
+.vTool .cut {
+  width: 100%;
+  margin: auto;
+}
+.vWrap .vChip {
+  min-width: 110px;
+}
+#archMap {
+  cursor: crosshair;
+  touch-action: manipulation;
+  max-width: min(100%, 57vh);
+  margin: auto;
+}
+#archTerm {
+  text-align: center;
+}

@@ -131,6 +131,8 @@ def main():
         sys.executable, str(ROOT / "werkzeuge/formenwechsel/build.py"),
         "--output", str(ROOT / "klasse-9/02-funktionen/01-quadratische-funktionen/scheitelpunkt-trainer.html"),
     ], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "werkzeuge/parabelchroniken/build.py")],
+                   cwd=ROOT, check=True)
     data = write_catalog(ROOT / "data.json")
     files = ["index.html", "style.css", "script.js", "material-navigation.js", "favicon.svg", "data.json"]
     folders = [area["id"] for area in STRUCT["bereiche"]]
