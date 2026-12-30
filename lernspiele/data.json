@@ -2331,6 +2331,25 @@
               "lookReason": "Zielpunkte, Funktionsgraphen und Parameter benötigen eine ruhige Vergleichsfläche."
             },
             {
+              "id": "parabelchroniken",
+              "grade": "9",
+              "gradeTitle": "Klasse 9",
+              "course": "",
+              "field": "fun",
+              "fieldTitle": "Funktionen",
+              "title": "Parabelchroniken ? Lichter f?r Lumerin",
+              "topic": "Quadratische Funktionen",
+              "skills": [
+                "Wertetabellen und Graphen",
+                "Scheitelpunktform",
+                "Nullstellen",
+                "Sachaufgaben"
+              ],
+              "goal": "L?se Parabelaufgaben in sechs Regionen und bringe die Lichter nach Lumerin zur?ck.",
+              "color": "#245cad",
+              "path": "../klasse-9/02-funktionen/01-quadratische-funktionen/parabelchroniken.html"
+            },
+            {
               "id": "pythagoras",
               "grade": "9",
               "gradeTitle": "Klasse 9",
@@ -2475,6 +2494,25 @@
                   "path": "klasse-9/funktionen/parabel.html",
                   "defaultLook": "studio",
                   "lookReason": "Zielpunkte, Funktionsgraphen und Parameter benötigen eine ruhige Vergleichsfläche."
+                },
+                {
+                  "id": "parabelchroniken",
+                  "grade": "9",
+                  "gradeTitle": "Klasse 9",
+                  "course": "",
+                  "field": "fun",
+                  "fieldTitle": "Funktionen",
+                  "title": "Parabelchroniken ? Lichter f?r Lumerin",
+                  "topic": "Quadratische Funktionen",
+                  "skills": [
+                    "Wertetabellen und Graphen",
+                    "Scheitelpunktform",
+                    "Nullstellen",
+                    "Sachaufgaben"
+                  ],
+                  "goal": "L?se Parabelaufgaben in sechs Regionen und bringe die Lichter nach Lumerin zur?ck.",
+                  "color": "#245cad",
+                  "path": "../klasse-9/02-funktionen/01-quadratische-funktionen/parabelchroniken.html"
                 }
               ]
             },
@@ -2627,6 +2665,25 @@
           "path": "klasse-9/funktionen/parabel.html",
           "defaultLook": "studio",
           "lookReason": "Zielpunkte, Funktionsgraphen und Parameter benötigen eine ruhige Vergleichsfläche."
+        },
+        {
+          "id": "parabelchroniken",
+          "grade": "9",
+          "gradeTitle": "Klasse 9",
+          "course": "",
+          "field": "fun",
+          "fieldTitle": "Funktionen",
+          "title": "Parabelchroniken ? Lichter f?r Lumerin",
+          "topic": "Quadratische Funktionen",
+          "skills": [
+            "Wertetabellen und Graphen",
+            "Scheitelpunktform",
+            "Nullstellen",
+            "Sachaufgaben"
+          ],
+          "goal": "L?se Parabelaufgaben in sechs Regionen und bringe die Lichter nach Lumerin zur?ck.",
+          "color": "#245cad",
+          "path": "../klasse-9/02-funktionen/01-quadratische-funktionen/parabelchroniken.html"
         },
         {
           "id": "pythagoras",
@@ -6034,6 +6091,25 @@
       "path": "klasse-9/funktionen/parabel.html",
       "defaultLook": "studio",
       "lookReason": "Zielpunkte, Funktionsgraphen und Parameter benötigen eine ruhige Vergleichsfläche."
+    },
+    {
+      "id": "parabelchroniken",
+      "grade": "9",
+      "gradeTitle": "Klasse 9",
+      "course": "",
+      "field": "fun",
+      "fieldTitle": "Funktionen",
+      "title": "Parabelchroniken ? Lichter f?r Lumerin",
+      "topic": "Quadratische Funktionen",
+      "skills": [
+        "Wertetabellen und Graphen",
+        "Scheitelpunktform",
+        "Nullstellen",
+        "Sachaufgaben"
+      ],
+      "goal": "L?se Parabelaufgaben in sechs Regionen und bringe die Lichter nach Lumerin zur?ck.",
+      "color": "#245cad",
+      "path": "../klasse-9/02-funktionen/01-quadratische-funktionen/parabelchroniken.html"
     },
     {
       "id": "pythagoras",
