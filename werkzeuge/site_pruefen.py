@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import json, sys
+from katalog import UNPUBLISHED_MATERIAL_URLS
 ROOT = Path(__file__).resolve().parents[1]
 errors=[]
 for f in [
@@ -36,6 +37,10 @@ if (ROOT/"werkzeuge/adaptive_lernpfade").exists():
     for private in ["worker", "src", "tests", "node_modules", ".dev.vars", "wrangler.toml"]:
         if (ROOT/"_site/gemeinsam/adaptive-lernpfade"/private).exists():
             errors.append(f"Backend-Datei bei öffentlichen Lernpfaden: {private}")
+
+for url in sorted(UNPUBLISHED_MATERIAL_URLS):
+    if (ROOT / "_site" / url).exists():
+        errors.append(f"Von der Veröffentlichung ausgeschlossene Datei in _site: {url}")
 
 def check_material(mat):
     if not (ROOT/mat["url"]).exists(): errors.append(f"Materialpfad fehlt: {mat['url']}")

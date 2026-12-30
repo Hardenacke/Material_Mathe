@@ -1,0 +1,38 @@
+ef/01-funktionen-und-analysis/02-funktionseigenschaften-und-transformationen/Die Sinusfunktion wiederholen.pdf
+ef/01-funktionen-und-analysis/02-funktionseigenschaften-und-transformationen/Transformationen von Funktionen mit GeoGebra.pdf
+ef/01-funktionen-und-analysis/03-mittlere-und-lokale-aenderungsraten/Mittlere Änderungsrate – Aufgaben in sechs Kontexten.pdf
+ef/01-funktionen-und-analysis/03-mittlere-und-lokale-aenderungsraten/Mittlere Änderungsrate – Energieverbrauch beim Training.pdf
+ef/01-funktionen-und-analysis/04-ableitungsbegriff-und-graphisches-ableiten/Zeichnerisches Ableiten – Wiederholung.pdf
+ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Ableitungsregeln und Tangente.pdf
+ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Arbeitsplan Extremstellen mit dem Vorzeichenwechselkriterium.pdf
+ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Extremstellen mit der zweiten Ableitung bestimmen.pdf
+ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Krümmungsverhalten und Wendestellen.pdf
+ef/01-funktionen-und-analysis/05-differentialrechnung-ganzrationaler-funktionen/Monotonie am Beispiel eines Aktienkurses.pdf
+ef/02-analytische-geometrie-und-lineare-algebra/03-geraden-und-strecken-in-parameterform/Geradengleichungen in Parameterform.pdf
+ef/02-analytische-geometrie-und-lineare-algebra/04-lagebeziehungen-und-schnittpunkte-von-geraden/Arbeitsplan Lagebeziehungen und Modellierung mit Geraden.pdf
+ef/02-analytische-geometrie-und-lineare-algebra/04-lagebeziehungen-und-schnittpunkte-von-geraden/Lagebeziehungen und Schnittpunkte zweier Geraden.pdf
+gemeinsam/stochastik/Zufall und Wahrscheinlichkeit in Spielen.pdf
+klasse-5/01-arithmetik-algebra/04-brueche-als-anteile/Brüche als Anteile im Gruppenpuzzle.pdf
+klasse-5/01-arithmetik-algebra/04-brueche-als-anteile/Brüche kürzen und erweitern.pdf
+klasse-5/03-geometrie/03-umfang-und-flaecheninhalt/Flächeninhalt eines rechtwinkligen Dreiecks.pdf
+klasse-5/03-geometrie/Oberflächeninhalt von Würfeln und Quadern.pdf
+klasse-6/01-arithmetik-algebra/03-rechnen-mit-bruechen-und-dezimalzahlen/Dezimalzahlen addieren und subtrahieren.pdf
+klasse-7/01-arithmetik-algebra/01-rationale-zahlen-und-vorzeichenregeln/Rechengesetze für rationale Zahlen.pdf
+klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Checkliste für die Klassenarbeit zu Termen.pdf
+klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Distributivgesetz – Suche nach den Ostereiern.pdf
+klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Term-Mission Lernspiel zu Termen.pdf
+klasse-7/01-arithmetik-algebra/02-terme-variablen-und-termumformungen/Terme mit einer Variablen – Legematerial.pdf
+klasse-7/02-funktionen/02-prozent-und-zinsrechnung/Tabellenkalkulation mit Excel und Zinseszins.pdf
+klasse-7/02-funktionen/02-prozent-und-zinsrechnung/Zinseszins bei zwei Banken.pdf
+klasse-7/03-geometrie/02-dreieckskonstruktionen-und-kongruenz/Dreiecke konstruieren mit Planfigur.pdf
+klasse-7/03-geometrie/02-dreieckskonstruktionen-und-kongruenz/Dreiecke konstruieren und die Konstruktion beschreiben.pdf
+klasse-7/03-geometrie/03-innenwinkelsummen/Innenwinkelsumme im Dreieck.pdf
+klasse-8/01-arithmetik-algebra/01-termumformungen-und-binomische-formeln/Binomische Formeln mit der Multiplikationstabelle.pdf
+klasse-8/02-funktionen/01-lineare-funktionen/Lineare Funktionen – Steigung, Achsenabschnitt und Anwendungen.pdf
+klasse-9/01-arithmetik-algebra/01-reelle-zahlen-und-wurzeln/Arbeitsplan Quadratwurzeln.pdf
+klasse-9/01-arithmetik-algebra/01-reelle-zahlen-und-wurzeln/Beweis durch Widerspruch – Wurzel aus 2 ist irrational.pdf
+klasse-9/02-funktionen/01-quadratische-funktionen/Arbeitsplan Quadratische Funktionen der Form a mal x².pdf
+q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Ableitung einer transformierten Sinusfunktion.pdf
+q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Ableitung von Sinus und Kosinus.pdf
+q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Produktregel – Wachstum vergleichen.pdf
+q1-q2-grundkurs/01-funktionen-und-analysis/02-produktregel-und-zusammengesetzte-funktionen/Verkettung von Funktionen – Kettenregel.pdf

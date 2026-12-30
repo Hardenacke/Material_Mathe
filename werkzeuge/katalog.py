@@ -29,7 +29,11 @@ SPECIAL_TITLES = {
 LEARNING_GAMES_DIR = ROOT / "lernspiele"
 METHODS_DIR = ROOT / "methoden"
 TOOLS_DIR = ROOT / "tools"
-UNPUBLISHED_TOOL_URLS = {"tools/ruhe-safari-JHardenacke.html"}
+UNPUBLISHED_MATERIAL_URLS = {
+    "tools/ruhe-safari-JHardenacke.html",
+    *(Path(__file__).with_name("unveroeffentlichte_arbeitsmaterialien.txt")
+      .read_text(encoding="utf-8").splitlines()),
+}
 SUPPORT_DIR_NAME = "unterstuetzung"
 EXTRA_TASKS_DIR_NAME = "zusatzaufgaben"
 FERMI_ASSIGNMENTS_FILE = ROOT / "dokumentation" / "FERMI_ZUORDNUNG.json"
@@ -171,14 +175,15 @@ def materials_in(folder: Path, recursive: bool = False, exclude_urls: set[str] |
     for file in candidates:
         if not is_display_material(file):
             continue
-        if exclude_urls and file.relative_to(ROOT).as_posix() in exclude_urls:
+        url = file.relative_to(ROOT).as_posix()
+        if url in UNPUBLISHED_MATERIAL_URLS or (exclude_urls and url in exclude_urls):
             continue
         result.append({
             "titel": pretty_title(file),
             "datei": file.name,
             "typ": DISPLAY_EXT[file.suffix.lower()],
             "kategorie": DISPLAY_EXT[file.suffix.lower()],
-            "url": file.relative_to(ROOT).as_posix(),
+            "url": url,
         })
     return sort_materials(result)
 
@@ -204,6 +209,8 @@ def assigned_materials_by_destination() -> tuple[dict[tuple[str, str, str], list
         file = ROOT / url
         if scope not in scopes or not file.resolve().is_relative_to(ROOT) or not is_display_material(file):
             raise ValueError(f"Material oder fachliche Zuordnung ungültig: {url}")
+        if url in UNPUBLISHED_MATERIAL_URLS:
+            continue
         if (scope, url) in placements or not entry.get("titel") or entry.get("typ") not in {"Lernspiel", "Lernpfad", "Quiz", "Video", "HTML", "PDF"}:
             raise ValueError(f"Doppelte oder unvollständige Materialzuordnung: {url}")
         if any(part in {"privat", "entwuerfe", ".local", "werkzeuge"} for part in file.relative_to(ROOT).parts):
@@ -461,7 +468,7 @@ def build_catalog() -> dict:
     tools = {
         "titel": "Werkzeuge",
         "beschreibung": "Fachübergreifende Tools für den Unterricht und das gemeinsame Arbeiten.",
-        "materialien": materials_in(TOOLS_DIR, recursive=True, exclude_urls=UNPUBLISHED_TOOL_URLS),
+        "materialien": materials_in(TOOLS_DIR, recursive=True),
     }
     for material in tools["materialien"]:
         material["kategorie"] = "Werkzeug"
