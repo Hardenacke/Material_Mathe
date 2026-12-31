@@ -2,31 +2,31 @@
 const mainStory = [
   [
     'Venn',
-    'Siehst du die dunklen Steine im Kurvenherz? Jedes Jahr schicken uns sechs Orte ein Licht. Dieses Mal fehlt sogar der Wegweiser am Bach.',
+    'Für das Lichterfest fehlen die Lichter. Hilf den Bewohnern bei ihren Aufgaben.',
   ],
   [
     'Neri',
-    'Die ersten Gäste stehen schon am Bach und drehen die Karte in alle Richtungen. Halt mir bitte kurz das Papier fest.',
+    'Meine Karte ist beschädigt. Hilfst du mir, sie zu retten?',
   ],
   [
     'Mara',
-    'Die Uhr schlägt gleich. Schau zum Kanal, wenn es so weit ist. Siehst du den Lichtbogen? Der sollte eigentlich ganz woanders sein.',
+    'Meine Uhr und die Lichtbögen brauchen neue Einstellungen.',
   ],
   [
     'Taro',
-    'Da bist du ja! Steig lieber noch nicht ein. Bei der letzten Probefahrt bin ich zwischen zwei Kristallen stecken geblieben.',
+    'Unsere Kristallbahn muss noch vermessen werden.',
   ],
   [
     'Elin',
-    'Im Gepäckfach der Bahn lag eine alte Zeichnung. Ich habe dieselbe Kurve in einem Buch gefunden. Seltsam, wie verschieden die Formeln aussehen.',
+    'Im Archiv fehlen wichtige Angaben auf unseren Tafeln.',
   ],
   [
     'Sela',
-    'Willkommen im Flusstal! Alle bereiten das Fest vor. Du kannst erst am Hof vorbeischauen oder drüben am Fluss anfangen.',
+    'Im Flusstal brauchen wir Hilfe bei den Bauplänen fürs Fest.',
   ],
   [
     'Orven',
-    'Ich wollte euch meine alten Sternkarten zeigen. Aber Elin hat auf der ersten Seite schon einen Fehler entdeckt. Gehst du mit ihr der Sache nach?',
+    'Elin hat einen Fehler auf meiner Sternkarte entdeckt.',
   ],
 ];
 const lampScenes = [
@@ -88,6 +88,52 @@ const onward = [
   'Im Flusstal laufen die Vorbereitungen fürs Fest.',
   'Oben im Observatorium wartet Orven mit seinen alten Sternkarten.',
 ];
+// Kurze, fachlich ausgerichtete Aufträge. Die ausführliche Geschichte bleibt abrufbar.
+const shortBriefByQuest = {
+  "Q01": "Meine Karte ist nass geworden. Berechne die fehlenden Höhen der Steine.",
+  "Q02": "Ich brauche passende Wasserschalen. Vergleiche ihre Parabeln und entwirf eine schmale Form.",
+  "Q03": "Meine Uhr leuchtet an die falsche Stelle. Bestimme die Einstellungen des Lichtbogens.",
+  "Q04": "Die Markierungen für meine Tore fehlen. Bestimme ihre Lage und Form aus den Termen.",
+  "Q05": "Die Werkstatt braucht neue Bögen. Übersetze die Bestellungen in die passende Scheitelpunktform.",
+  "Q06": "Die Schilder unserer Lichtzeichen sind durcheinander. Ordne die Graphen ihren Termen zu.",
+  "Q07": "Einige Kristalle melden falsche Höhen. Prüfe, welche Punkte auf der Schiene liegen.",
+  "Q08": "Mein Förderkorb hält falsch. Bestimme seine Kurve aus einem Punkt und prüfe sie.",
+  "Q09": "In der Bahn fehlt ein Stück Schiene. Bestimme und zeichne die passende Parabel.",
+  "Q10": "Für die neuen Tafeln brauche ich die Normalform. Multipliziere die Klammern aus.",
+  "Q11": "Auf den Tafeln fehlen die Scheitelpunkte. Bestimme sie durch quadratische Ergänzung.",
+  "Q12": "Von einer Bahn sind nur die Messwerte erhalten. Bestimme ihren Term in beiden Formen.",
+  "Q13": "Meine Bodenlichter fehlen. Berechne die Nullstellen der Lichtbögen.",
+  "Q14-A": "Die Festlaternen müssen durch den Tunnel. Prüfe, ob der Wagen hindurchpasst.",
+  "Q14-B": "War der Korbwurf ein Treffer? Untersuche die Flugbahn und ihre Aussagekraft.",
+  "Q14-C": "Mava und ich haben verschiedene Nullpunkte gewählt. Vergleiche unsere Brückenpläne.",
+  "Q14-D": "Unsere Bänder werden am Brunnen nass. Bestimme die Höhe der Fontäne.",
+  "Q14-E": "Klee braucht mehr Platz. Finde mit dem vorhandenen Zaun das größte Gehege.",
+  "Q15-A": "Orvens Stern ist falsch eingezeichnet. Überprüfe den Scheitelpunkt und die Höhe.",
+  "Q15-B": "Orven hat Regeln für Parabeln notiert. Prüfe die Aussagen und begründe deine Entscheidung.",
+  "Q15-C": "Für meine Ausstellung fehlen Bilder. Entwirf unterschiedliche Parabeln zu denselben Vorgaben.",
+  "Q15-D": "Die alten Baupläne sind unvollständig. Prüfe, welche Angaben eine Parabel eindeutig bestimmen.",
+  "SQ01": "Meine gepresste Blüte ist beschädigt. Ergänze ihren symmetrischen Bogen.",
+  "SQ02": "Ich brauche Deckel für meine Schalen. Berechne die Öffnungsbreiten.",
+  "SQ03": "Der Farnbogen muss zwischen zwei Markierungen passen. Finde passende Faktoren und Entwürfe.",
+  "SQ04": "Die Laternen verdecken die Uhr. Verschiebe ihren Bogen, ohne die Form zu ändern.",
+  "SQ05": "Mein Bühnenfuchs braucht zwei Spiegelbilder. Spiegle seine Bahn an den Achsen.",
+  "SQ06": "Eine Lichtlinie soll ein Fenster treffen. Entwirf weitere Kurven mit gemeinsamem Scheitel.",
+  "SQ07": "Ich habe ein Irrlicht entdeckt. Prüfe, welche Kristalle zu seiner Spur passen.",
+  "SQ08": "Meine Baupläne widersprechen sich. Prüfe, ob beide Messpunkte zur selben Kurve passen.",
+  "SQ09": "Mein Messgerät ist ungenau. Bestimme den Bereich möglicher Kurven.",
+  "SQ10": "Im Buch steht eine falsche Umformung. Korrigiere und überprüfe sie.",
+  "SQ11": "Der letzte Mosaikstein soll ganz nach oben. Bestimme und begründe den höchsten Punkt.",
+  "SQ12": "Mein Daumenkino ist durcheinander. Vergleiche die Nullstellen und verschiebe den Bogen.",
+  "SQ13": "Ich möchte möglichst viel Platz im Gemüsebeet. Berechne die größte eingezäunte Fläche.",
+  "SQ14": "Mein Boot bleibt unter der Brücke stecken. Prüfe die freie Breite auf Dachhöhe.",
+  "SQ15": "Zwei Wasserbögen treffen denselben Eimer. Vergleiche ihre Höhen an der Wäscheleine.",
+  "SQ16": "Ich behaupte: Gleiche Nullstellen bedeuten gleiche Parabeln. Finde ein Gegenbeispiel.",
+  "SQ17": "Mein Projektor zeichnet verschiedene Kurven durch dieselben Sterne. Finde die fehlende Angabe.",
+  "SQ18": "Die Sternbilder verdecken sich. Entwirf zwei Kurven mit gleicher Scheitelhöhe und gleichem Nullstellenabstand."
+};
+function optionalText(label, body, className = "") {
+  return body ? '<details class="quietDetails ' + className + '"><summary>' + esc(label) + '</summary><div>' + body + '</div></details>' : '';
+}
 function sayLine(name, text) {
   const mine = name === 'Du';
   const actor = mine ? save.avatar : name;
@@ -99,21 +145,15 @@ function exchange(...lines) {
   );
 }
 function brief(q, progress) {
-  if (!progress) return exchange([q.npc, q.say], ['Du', q.ask], [q.npc, q.reply]);
+  const words = shortBriefByQuest[q.id];
+  if (!progress) return exchange([q.npc, words]);
   const i = progress.cleared;
   if (i >= q.cues.length)
-    return exchange(
-      ['Du', 'Ich bin fertig. Hast du kurz Zeit?'],
-      [q.npc, 'Na klar! Zeig mir, was du herausgefunden hast.'],
-    );
-  const draft = progress.drafts[i]?.some((s) => String(s ?? '').trim());
-  const back = progress.help.length && q.hints[progress.help.at(-1)][0];
-  const me = back
-    ? back + ' hat mir einen Tipp gegeben. Lass uns weitermachen.'
-    : draft
-      ? 'Ich hatte schon angefangen. Wo waren wir stehen geblieben?'
-      : 'Ich bin wieder da. Was fehlt uns noch?';
-  return exchange(['Du', me], [q.npc, q.cues[i]]);
+    return exchange([q.npc, 'Dein Plan ist fertig. Zeig mir das Ergebnis.']);
+  return exchange([q.npc, 'Mach mit deiner Aufgabe weiter. Dein Entwurf ist gespeichert.']);
+}
+function questBackground(q) {
+  return optionalText('Mehr zur Geschichte', '<p>' + prose(q.say) + ' ' + prose(q.reply) + '</p>');
 }
 function workLine(q, k, idx) {
   let actor, phrase;
@@ -124,7 +164,7 @@ function workLine(q, k, idx) {
     actor = lampScenes[+k[1]][0];
     phrase = lampScenes[+k[1]][4];
   } else return '';
-  return `<div class="workLine">${portrait(actor)}<div><b>${esc(actor)}</b> ${prose(phrase)}</div></div>`;
+  return optionalText('Hinweis von ' + actor, `<div class="workLine">${portrait(actor)}<div><b>${esc(actor)}</b> ${prose(phrase)}</div></div>`, 'stageHint');
 }
 // Zahlen aus den geprüften Entwürfen übernehmen. Niemals einen Eingabetext direkt als Formel einbetten.
 function answerLine(q) {
@@ -149,7 +189,7 @@ function answerLine(q) {
     if (parts.length === 2) return sign + '\\frac{' + parts[0] + '}{' + parts[1] + '}';
     return sign + parts[0];
   });
-  return exchange(['Du', words], [q.npc, q.finish]);
+  return '<div class="resultSummary"><b>Dein Ergebnis</b><p>' + prose(words) + '</p></div>';
 }
 function afterQuest() {
   const [r, who, what] = nextStop();
@@ -157,18 +197,16 @@ function afterQuest() {
   if (who === 'Lichtprobe')
     return {
       message:
-        'Das Licht für Sternenwacht ist fast bereit. ' +
-        lampScenes[r][0] +
-        ' braucht dich noch für die Lichtprobe.',
+        'Nächster Schritt: Lichtprobe bei ' + lampScenes[r][0] + '.',
       label: 'Zur Lichtprobe',
     };
   if (!r) return { message: 'Auf dem Festplatz kannst du alle wiedersehen.', label: 'Zum Festplatz' };
   const next = stories.find((q) => q.r === r && q.npc === who && q.name === what);
-  return { message: next?.lead || 'Dein nächstes Ziel ist „' + what + '“.', label: 'Zu ' + who };
+  return { message: 'Nächstes Ziel: ' + who + ' · ' + (next?.name || what) + '.', label: 'Zu ' + who };
 }
 function lanternOpening(r) {
-  const [who, problem, ask, reply] = lampScenes[r];
-  return exchange([who, problem], ['Du', ask], [who, reply]);
+  const [who, problem] = lampScenes[r];
+  return exchange([who, problem]) + '<p class="small">Löse die Lichtprobe, um den Ort abzuschließen.</p>';
 }
 function villageGreeting(name) {
   if (!save.r && fest())

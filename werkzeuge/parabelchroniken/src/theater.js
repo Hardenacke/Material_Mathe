@@ -550,8 +550,8 @@ function drawTheater(message = '', same = false) {
       recording === null
         ? btn('Eigenen Ruf erfinden', 'record', 'btn') + btn('Ruf abspielen', 'listen', 'lite')
         : btn('Ruf übernehmen', 'tune', 'primary') + btn('Verwerfen', 'discard', 'plain');
-  const main = `<div class="playFlex"><div class="playStory"><div class="castLine">${portrait(who)}<div><b>${who}</b><p>${esc(text)}</p></div></div>
- ${solved ? '<div class="deliver">' + icon('yes') + ' Im Koffer · ' + p[2] + '</div><p>' + theaterOrigins[i] + '</p>' : '<p class="playContext">' + stageContext(i) + '</p><p>' + p[4] + '</p>'}
+  const main = `<div class="playFlex"><div class="playStory"><div class="castLine">${portrait(who)}<div><b>${who}</b><p>${solved ? 'Geschafft!' : withHint ? esc(text) : p[4]}</p></div></div>${withHint && !solved ? '<p>' + p[4] + '</p>' : ''}
+ ${solved ? '<div class="deliver">' + icon('yes') + ' Im Koffer · ' + p[2] + '</div>' + optionalText('Was ist passiert?', '<p>' + esc(text) + '</p><p>' + theaterOrigins[i] + '</p>') : optionalText('Mehr zur Geschichte', '<p>' + esc(p[3]) + '</p><p>' + stageContext(i) + '</p>')}
  ${help}${solved && !minePlay(partner) ? btn('Zu ' + plays[partner][0], 'meetPlay:' + partner, 'btn', 'next') : ''}</div>
  <div class="playWork">${recording === null ? shadowScreen(i, b) : '<p>Erfinde einen Ruf mit bis zu sechs Tönen.</p>' + soundBoard({ path: recording }, true)}
  <div class="playReply" role="status">${esc(reply)}</div><div class="handTools">${extra}${!solved || recording !== null ? btn('Rückgängig', 'rewind', 'lite') : ''}${recording === null ? btn(solved ? 'Neu spielen' : 'Von vorn', 'retryPlay', 'lite') : ''}</div></div></div>`;
@@ -738,12 +738,7 @@ function benchScene() {
   modal(
     'Sternenwacht · Die rote Schleife',
     'Was sieht die Schnecke?',
-    exchange(
-      ['Venn', 'Hock dich mal hier neben die Schnecke. Was siehst du vom Fest?'],
-      ['Du', 'Den linken Stiefel von irgendwem.'],
-      ['Venn', 'Genau. Letztes Jahr hat sie sich den rechten auch noch angesehen. Das war ihr ganzes Fest.'],
-    ) +
-      '<p class="playContext">Der Spatz zupft an der Schleife. Er will der Schnecke vorspielen, wie er damals im Dunkeln nach Hause fand.</p>',
+    exchange(['Venn', 'Die Schnecke sieht vom Fest nur Stiefel. Hilf uns beim kleinen Schattentheater.']),
     btn('Theaterkoffer', 'theater', 'btn') + btn('Stück proben', 'curtain:0', 'primary'),
   );
 }

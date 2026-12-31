@@ -502,18 +502,8 @@ function workbench(r, action, z) {
     modal(
       h.room,
       h.host,
-      exchange(
-        [h.host, words],
-        ['Du', found(r) ? 'Und das Andenken für mein Haus?' : 'Kann ich dir helfen?'],
-        [
-          h.host,
-          found(r)
-            ? h.present
-            : hasPart(r, 1)
-              ? 'Du hast jetzt beide Teile. Probiere sie im Rucksack aus.'
-              : h.give,
-        ],
-      ) +
+      exchange([h.host, found(r) ? h.present : hasPart(r, 1) ? 'Verbinde die beiden Teile im Rucksack.' : h.give]) +
+        optionalText('Mehr zur Geschichte', '<p>' + prose(words) + '</p>') +
         '<p class="vNote">' +
         (took ? 'Im Rucksack · ' + h.parts[0] : 'Du hast bereits · ' + h.parts[0]) +
         '</p>',
@@ -938,7 +928,7 @@ function archWorkshop() {
     '<div class="vSplit"><div><div id="archMap" role="img" aria-label="Bogen mit zwei Haken bei eins und fünf. Tippe auf das Raster, um den Scheitel zu versetzen."></div><div id="archTerm"></div></div><div>' +
       speech(
         'Fenn',
-        'An den Pfosten sind zwei goldene Haken. Dazwischen soll deine Laterne frei über der Bühne hängen. Wie hoch baust du den Bogen?',
+        'Baue einen Bogen für deine Laterne.',
       ) +
       '<p>' +
       prose(

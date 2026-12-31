@@ -213,7 +213,7 @@ function detail(k) {
       math(String(tasks[k].length)) +
       ' Etappen · ' +
       (q.side ? 'Freiwillige Vertiefung' : 'Hauptauftrag') +
-      '</p>',
+      '</p>' + questBackground(q),
     btn('Zum Tagebuch', 'book', 'lite') + btn('Zu ' + q.npc, 'visit:' + k, 'primary', 'pin'),
     'book',
   );
@@ -239,18 +239,15 @@ function offer(q) {
     (q.side ? 'Nebenquest' : 'Hauptauftrag') + ' · ' + q.npc + ' · ' + activityFor(q.npc),
     q.name,
     brief(q, p) +
+      '<p class="questSteps">' + math(String(tasks[q.id].length)) + ' Schritte · ' + (q.side ? 'Vertiefung' : 'Hauptauftrag') + '</p>' +
       fieldLink(q.id) +
-      hostOffer(q.npc) +
-      theaterInvite(q.npc, q.r) +
-      '<div class="guidepost small">' +
-      icon('tip') +
-      '<span><strong>Rat bekommst du bei ' +
-      q.hints.map((h) => h[0]).join(' und ') +
-      '.</strong> Dein Entwurf bleibt beim Erkunden erhalten.</span></div>',
+      '<p class="small questHelp">Bei Bedarf hilft dir ' + q.hints.map((h) => h[0]).join(' oder ') + '.</p>' +
+      questBackground(q) +
+      optionalText('Weitere Möglichkeiten', hostOffer(q.npc) + theaterInvite(q.npc, q.r)),
     btn('Später', 'close', 'plain') +
       (canBegin(q.r) ? btn('Lichtprobe üben', 'before:' + q.id, 'btn', 'chart') : '') +
       btn(
-        p ? (p.cleared === q.cues.length ? 'Ergebnis ansehen' : 'Weitermachen') : q.action,
+        p ? (p.cleared === q.cues.length ? 'Ergebnis ansehen' : 'Aufgabe fortsetzen') : 'Aufgabe starten',
         'accept:' + q.id,
         'primary',
         'next',
@@ -268,16 +265,10 @@ function talk(name) {
     modal(
       'Sternenwacht · Professor Venn',
       'Willkommen in Lumerin',
-      exchange(
-        [name, mainStory[0][1]],
-        ['Du', 'Wie finden die Gäste dann im Dunkeln zum Fest?'],
-        [
-          'Venn',
-          'Genau das macht mir Sorgen. Begleitest du Neri zum Bach? Sie zeichnet die Karte. Wenn ihr anderen unterwegs helft, schicken sie uns ihr Licht.',
-        ],
-      ) +
-        '<p class="playContext">Ein Spatz zupft an der roten Schleife der Festbank. Venn geht in die Hocke. „Sechs Lichter und sieben Haken? Seltsam. Die Schnecke sieht von hier unten nur Stiefel. Der Spatz will ihr vorspielen, wie er heimgefunden hat. Fenn im Wald hat Holz für eine kleine Bühne.“</p>' +
-        `<p class="info small">${touchPrefs.mode === 'tap' ? 'Tippe auf den Boden, um zu laufen.' : (touchPrefs.mode === 'stick' ? 'Zieh den Joystick in die Richtung, in die du laufen möchtest.' : 'Halte einen Pfeil auf dem Steuerkreuz gedrückt, um zu laufen.') + ' Mit der runden Taste sprichst du die Person in deiner Nähe an.'} Du kannst auch direkt auf eine Figur tippen. Das Zielfeld unten führt dich zum nächsten Auftrag.</p>`,
+      exchange([name, 'Für das Lichterfest fehlen die Lichter. Beginne mit Neris Karte am Bach.']) +
+        '<p class="info small">Tippe auf eine Figur, um zu ihr zu gehen. Das Zielfeld unten führt dich zum nächsten Auftrag.</p>' +
+        optionalText('Mehr zur Geschichte', '<p>Der Spatz möchte für die Schnecke unter der Bank ein kleines Theater bauen. Fenn hat das Holz dafür.</p>') +
+        optionalText('Steuerung', '<p>Halte eine Richtung auf dem Steuerkreuz gedrückt oder ziehe den Joystick. Die runde Taste öffnet Gespräche.</p>'),
       btn('Hier umsehen', 'close', 'plain') +
         btn('Dem Spatz folgen', 'littleGuest', 'btn', 'star') +
         btn('Mit Neri zum Bach', 'intro', 'primary', 'next'),
@@ -288,7 +279,7 @@ function talk(name) {
     modal(
       'Sternenwacht',
       name,
-      speech(name, 'Ich hole noch mein Feldbuch. Venn wartet am Kurvenherz. Wir treffen uns gleich dort!'),
+      speech(name, 'Venn wartet am Kurvenherz.'),
       btn('Zu Venn', 'goal', 'primary'),
     );
     return;
@@ -333,28 +324,11 @@ function talk(name) {
   const invite = stories.find(
     (q) => q.r === save.r && q.hints.some((h) => h[0] === name) && ready(q) && !save.done[q.id],
   );
-  let body = speech(
-    name,
-    tip
-      ? 'Du kommst wegen „' + tip.name + '“? Ich habe da eine Idee. Was möchtest du zuerst besprechen?'
-      : list.length
-        ? name === 'Venn'
-          ? 'Ich habe hier Orvens Zettel und die leeren Bilderrahmen. Womit fangen wir an?'
-          : name === 'Ilda'
-            ? 'Mein Blütenbuch liegt offen. Welche Seite schauen wir uns an?'
-            : name === 'Mira'
-              ? 'Du kannst die Wette entscheiden oder mir beim Aufhängen der Sternbilder helfen. Worauf hast du Lust?'
-              : 'Hier liegen noch ein paar Skizzen. Welche interessiert dich?'
-        : invite
-          ? 'Wenn du ' +
-            invite.npc +
-            ' bei „' +
-            invite.name +
-            '“ hilfst, komm ruhig wieder vorbei. Ich kann dir etwas dazu zeigen.'
-          : last
-            ? last.finish
-            : workChat(resident) || 'Schön, dass du vorbeischaust!',
-  );
+  let body = list.length
+    ? '<p class="questSteps">Wähle einen Auftrag.</p>'
+    : tip
+      ? '<p class="questSteps">Ich habe einen Tipp für dich.</p>'
+      : speech(name, invite ? 'Bei ' + invite.npc + ' wartet ein Auftrag. Ich kann dir dabei helfen.' : last ? 'Danke für deine Hilfe!' : workChat(resident) || 'Schön, dass du da bist!');
   if (tip)
     body += btn(
       'Tipp zu „' + tip.name + '“',
@@ -367,27 +341,27 @@ function talk(name) {
     regions[save.r] + ' · ' + activityFor(name),
     name,
     body +
-      hostOffer(name) +
-      theaterInvite(name) +
-      smallStageTalk(name) +
       Object.keys(fieldScenes)
         .filter((k) => story(k).npc === name && story(k).r === save.r)
         .map((k) => fieldLink(k, 'world'))
-        .join(''),
+        .join('') +
+      (list.length || tip
+        ? optionalText('Weitere Möglichkeiten', hostOffer(name) + theaterInvite(name) + smallStageTalk(name))
+        : hostOffer(name) + theaterInvite(name) + optionalText('Mehr zur Geschichte', smallStageTalk(name))),
     btn('Tagebuch', 'book', 'lite') + btn('Weitergehen', 'close', 'primary'),
   );
 }
 function showTip(k, i, from) {
   const q = story(k),
-    [who, topic, words, question] = q.hints[i],
+    [who, topic, words] = q.hints[i],
     p = prog(k);
   if (!save.done[k] && !p.help.includes(i)) p.help.push(i);
   persist();
   modal(
     'Rat zu „' + q.name + '“ · ' + activityFor(who),
     who + ' · ' + topic,
-    exchange(['Du', question], [who, words]) +
-      (from === 'world' ? hostOffer(who) + theaterInvite(who, q.r) : ''),
+    exchange([who, words]) +
+      (from === 'world' ? optionalText('Weitere Möglichkeiten', hostOffer(who) + theaterInvite(who, q.r)) : ''),
     btn('Umsehen', 'close', 'plain') +
       btn('Weitermachen', from === 'repeat' ? 'redoReturn' : 'work:' + q.id, 'primary', 'next'),
   );
@@ -415,10 +389,10 @@ function tipMenu() {
     .join('');
   modal(
     'Auftrag · ' + q.name,
-    'Wen möchtest du fragen?',
+    'Welcher Tipp hilft dir?',
     '<div>' +
       ids +
-      '</div><p class="small">Wähle die Frage, die dir gerade hilft. Du kannst hier fragen oder zur Person gehen. Dein Entwurf bleibt erhalten.</p>',
+      '</div><p class="small">Deine Eingaben bleiben erhalten.</p>',
     btn('In die Welt', 'close', 'lite') + btn('Zurück', 'workReturn', 'primary'),
     'workReturn',
   );
@@ -429,7 +403,7 @@ function openCheck(r) {
     regions[r],
     'Die Lichtprobe',
     lanternOpening(r),
-    btn('Später', 'close', 'lite') + btn('Selbst versuchen', 'work:L' + r, 'primary', 'spark'),
+    btn('Später', 'close', 'lite') + btn('Lichtprobe starten', 'work:L' + r, 'primary', 'spark'),
   );
 }
 function progressOf() {
@@ -555,13 +529,14 @@ function renderWork() {
   if (passed && t.plot?.xs && t.after)
     plot = { ...plot, points: t.plot.xs.map((x, i) => [x, checked.vals[i]]) };
   let intro = k.startsWith('B')
-    ? '<p class="info small">Probier aus, wie du das Licht für diesen Ort vorbereiten würdest. Dein erster vollständiger Versuch wird für den Vergleich mit der späteren Lichtprobe gespeichert. Du kannst den Probelauf überspringen.</p>'
+    ? '<p class="info small">Freiwilliger Vorwissenstest. Dein erster Versuch wird gespeichert.</p>'
     : '';
   let content = `${intro}<div class="progress">${ts.map((_, j) => '<i class="' + (j < p.cleared ? 'done' : j === idx ? 'current' : '') + '"></i>').join('')}</div>
- ${workLine(q, k, idx)}<div class="work ${plot ? 'withPlot' : ''}"><div><p>${prose(t.text)}</p>${answerFields(t, answers, passed)}<div class="preview" id="preview"></div></div>${plot ? plotFrame(plot) : ''}</div>
+ <div class="work ${plot ? 'withPlot' : ''}"><div><h3 class="taskLabel">Deine Aufgabe</h3><p class="taskInstruction">${prose(t.text)}</p>${answerFields(t, answers, passed)}<div class="preview" id="preview"></div></div>${plot ? plotFrame(plot) : ''}</div>
  <div tabindex="-1" id="response" class="${passed ? 'explain' : ''}" role="status" ${passed ? '' : 'hidden'}>${passed ? '<b>✓ Richtig gelöst.</b> ' + prose(t.why) : ''}</div>
  ${!passed && t.fields.some((f) => !f.options) ? '<div class="row tools"><button class="lite" data-go="minus" aria-label="Vorzeichen wechseln">− / +</button><button class="lite" data-go="slash" aria-label="Bruchstrich">/</button><small>Komma, Punkt oder Bruch</small></div>' : ''}
  ${q ? '<div class="vWrap">' + btn('Skizzenbuch', 'vSketch', 'lite', 'book') + fieldLink(k, 'work') + '</div>' : ''}
+ ${workLine(q, k, idx)}
  <details ${k.startsWith('B') ? 'hidden' : ''}><summary>Mein Rechenweg · freiwillig</summary><textarea id="notes" maxlength="2000" placeholder="Notiere deinen Ansatz für das Lerngespräch.">${esc(p.note)}</textarea></details>`;
   let foot =
     (k.startsWith('B') ? btn('Überspringen', 'offer:' + entryQuest, 'lite') : '') +
@@ -657,11 +632,9 @@ function check() {
         g.reason ? 'Dein erster Versuch' : 'Das sitzt schon!',
         speech(
           mainStory[+currentKey[1]][0],
-          g.reason
-            ? 'Lass uns das gleich zusammen ausprobieren. ' + g.reason
-            : 'Du hast den Dreh schon raus! Bei der Lichtprobe wartet später ein neuer Entwurf auf dich.',
+          g.reason ? g.reason : 'Richtig gelöst!',
         ) +
-          '<p class="small">Deine Lernbilanz merkt sich diesen Versuch. Die Einstiegsprobe hat keinen Einfluss auf deine Freischaltungen.</p>',
+          '<p class="small">Dein Versuch ist gespeichert. Du kannst weiterspielen.</p>',
         btn('Zurück zu ' + story(entryQuest).npc, 'offer:' + entryQuest, 'primary', 'next'),
         'offer:' + entryQuest,
       );
@@ -740,8 +713,7 @@ function submit() {
         ' Im Atelier · <b>' +
         esc(q.loot) +
         '</b></div>' +
-        theaterInvite(q.npc, q.r) +
-        (q.r === save.r ? hostOffer(q.npc) + smallStageTalk(q.npc) : '') +
+        optionalText('Weitere Möglichkeiten', theaterInvite(q.npc, q.r) + (q.r === save.r ? hostOffer(q.npc) + smallStageTalk(q.npc) : '')) +
         '<div class="guidepost small">' +
         icon('pin') +
         '<span>' +
@@ -763,7 +735,7 @@ function submit() {
         'Lichtprobe bestanden',
         unitTitle(),
         speech(lampScenes[r][0], lampScenes[r][5]) +
-          '<p class="small">In der Lernbilanz findest du deine Ergebnisse. Das Tagebuch zeigt dir, welche Aufträge noch offen sind.</p>',
+          '<p class="small">Deine Ergebnisse stehen in der Lernbilanz.</p>',
         btn('Tagebuch', 'book', 'lite') + btn('Lernbilanz', 'stats', 'primary'),
       );
       return;
@@ -1034,18 +1006,8 @@ function finale() {
   modal(
     'Sternenwacht · Das Lichterfest',
     'Sechs Lichter für Lumerin',
-    exchange(
-      [
-        'Neri',
-        'Siehst du die kleine Schlange am Bach? Alle haben den Weg gefunden. Sogar mit meiner fleckigen Karte!',
-      ],
-      ['Du', 'Und das da oben im Kurvenherz … sind das meine Linien?'],
-      [
-        'Venn',
-        'Ja. Aus jedem Ort ist ein Licht gekommen. Schau auf den siebten Haken. Dort ist Platz für deine eigene Laterne. Komm, jetzt feiern wir!',
-      ],
-    ) +
-      '<p class="info">Unter der Bank raschelt Papier. „Psst“, flüstert Venn. „Die Schnecke sitzt schon in der ersten Reihe. Du gibst das Zeichen.“</p>',
+    exchange(['Venn', 'Alle Lichter leuchten. Deine Entwürfe haben geholfen!']) +
+      '<p class="info">Gestalte deine Laterne oder schau dir deine Kurven noch einmal an.</p>',
     btn('Siebte Laterne', 'vLantern', 'btn', 'sun') +
       btn('Vorhang auf', 'curtain:0', 'btn', 'star') +
       btn('Meine Kurven', 'gallery', 'lite') +

@@ -91,7 +91,7 @@ const N = (label, ans, test) => ({ label, ans, test }),
 add(
   'Q01',
   T(
-    'Berechne die fehlenden Höhen mit $f(x)=2x^2$. Trage sie in Neris Tabelle ein.',
+    'Berechne die fehlenden Höhen mit $f(x)=2x^2$ und trage sie in die Tabelle ein. Dabei ist $x$ die Stelle am Bach und $f(x)$ die Höhe.',
     row([-3, -2, -1, 0, 1, 2, 3], [18, 8, 2, 0, 2, 8, 18]),
     square,
     { table: true },

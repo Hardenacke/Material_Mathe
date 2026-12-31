@@ -28,7 +28,10 @@ with tempfile.TemporaryDirectory() as tmp:
     worker.start()
     try:
         environment = dict(os.environ, PYTHONUTF8='1', GAME_URL=f'http://127.0.0.1:{server.server_port}/{path}')
-        for test in ('smoke.py', 'play.py', 'campaign.py', 'lessons.py', 'village.py', 'tablet.py', 'dialogue.py', 'theater.py', 'plus.py'):
+        tests = ['smoke.py', 'play.py', 'campaign.py', 'lessons.py', 'village.py', 'tablet.py', 'dialogue.py', 'theater.py', 'plus.py']
+        if environment.get('PREVIOUS_GAME'):
+            tests.append('migration.py')
+        for test in tests:
             print(test, flush=True)
             subprocess.run([sys.executable, str(ROOT / 'tests' / test)], cwd=ROOT, env=environment, check=True)
     finally:

@@ -42,13 +42,13 @@ Wähle bei Venn **Dem Spatz folgen**, wenn du mit dem Bühnenbau beginnen möcht
 
 ## Eine Karte fällt ins Wasser
 
-Neris erste Karte fürs Lichterfest ist in den Bach gefallen. Am Rand steht noch $f(x)=2x^2$. Die Zahlen an den einzelnen Steinen sind verwischt. Mit **Karte retten** hilfst du Neri, die fehlenden Höhen wiederzufinden.
+Neris erste Karte fürs Lichterfest ist in den Bach gefallen. Am Rand steht noch $f(x)=2x^2$. Die Zahlen an den einzelnen Steinen sind verwischt. Mit **Aufgabe starten** hilfst du Neri, die fehlenden Höhen zu berechnen.
 
-![Dialog zwischen Neri und der Spielfigur am Bach](assets/Dialog.png)
+![Kurzer Auftrag von Neri am Bach](assets/Dialog.png)
 
-Dein Tier stellt Rückfragen. Du kannst direkt mit der Arbeit beginnen oder dich zuerst umsehen. An der Werkbank erklärt dir die Figur, wofür sie den nächsten Wert braucht. Über **Tipp** wählst du ein Thema und eine Person. Lio hilft dir mit den Steinpaaren, Fenn mit der Reihenfolge beim Rechnen.
+Neri erklärt ihr Anliegen in wenigen Worten. Öffne **Mehr zur Geschichte**, wenn du wissen möchtest, was vorher geschah. Die Auftragsansicht zeigt die Aufgabe und deine Eingabefelder zuerst. Über **Tipp** wählst du eine passende Hilfe. Lio hilft beim Vergleichen der Steinpaare, Fenn bei der Reihenfolge beim Rechnen. Entwürfe bleiben erhalten.
 
-Wenn alles stimmt, tippe auf **Neri zeigen**. Deine Figur erklärt Neri das Ergebnis. Im Tagebuch kannst du das Gespräch über das Ergebnis und die geprüften Antworten später wieder aufrufen.
+Wenn alles stimmt, tippe auf **Neri zeigen**. Du siehst eine kurze Zusammenfassung deiner fachlichen Ergebnisse und den nächsten Auftrag. Im Tagebuch kannst du die geprüften Antworten später wieder aufrufen.
 
 ## Finde die Bewohner
 

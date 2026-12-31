@@ -102,28 +102,28 @@ Ausgangspunkt ist die fünfte Dateiversion von `JRPG_Konzept_Parabelchroniken_Kl
 | `src/craft.js` | Zeichnet Werkstätten, Geräte, tragbare Werkzeuge, Handbewegungen, Wurfbahn, Wasserspuren und die Übergabe zwischen zwei Figuren. |
 | `src/world.js` | Kamera, begehbare Flächen, Bewegung, Interaktion und sichtbare Projektergebnisse |
 | `src/controls.js` | Steuerkreuz, Joystick, Aktionstaste, Seitenwechsel, Abbruch von Gesten und Anpassung an die Bildschirmtastatur |
-| `src/dialogue.js` | Gesprächsverlauf, Rückkehr zur offenen Etappe, Ergebnis im Dialog, Lichtproben und Festgespräche |
+| `src/dialogue.js` | Kurze Aufgabenanlässe, aufklappbare Geschichte, Hinweise, Ergebniszusammenfassungen und Lichtproben |
 | `src/app.js` | Start, Tagebuch, Werkbank, Lernbilanz, Unterrichtslinks, Atelier und Parabellabor |
 | `build.py` | Bündelt alle Komponenten mit KaTeX, Schriften und Bildern in einer Datei |
 
 ## Wie aus einer Begegnung ein Auftrag wird
 
-Die Figuren arbeiten an Vorbereitungen für das Lichterfest. Die Spielfigur fragt nach, bevor die mathematische Aufgabe erscheint. Die kurzen Wechsel sind vorab geschrieben. Das gewählte Tier erscheint mit seinem eigenen Porträt. Alle Gesprächszeilen einer Szene stehen in einem gemeinsamen Fenster. Ein Tipp auf die konkrete Handlung öffnet die Werkbank.
+Die Figuren geben einen kurzen Auftrag aus ihrem Alltag. Der direkte Lernweg öffnet den Arbeitsauftrag mit Eingabefeldern und fachlicher Rückmeldung. Zusätzliche Erzählung und freiwillige Aktivitäten sind standardmäßig eingeklappt. Die ausführlichen Inhalte stehen weiterhin zur Verfügung.
 
 | Moment | Beispiel aus dem Kieselwald | Verhalten im Spiel |
 |---|---|---|
-| Anlass | Der Wind hat Neris Karte in den Bach geweht. | `say` eröffnet die Szene mit einem Problem aus dem Alltag der Figur. |
-| Rückfrage | Die Spielfigur fragt, was auf dem Blatt noch zu erkennen ist. | `ask` und `reply` trennen die bekannten Größen von den fehlenden Angaben. |
-| Entscheidung | „Karte retten“ öffnet die Wertetabelle. | `action` ist der Text der Schaltfläche. Aufschieben und der freiwillige Probelauf bleiben möglich. |
-| Rechnen | Neri braucht erst die Höhen, dann die Kreuze im Plan und schließlich einen weiteren Stein. | Pro Etappe enthält `cues` einen kurzen Satz. Aufgabe, Eingabefelder und Prüfkriterien liegen in `tasks.js`. |
-| Hilfe | Lio vergleicht Steinpaare. Fenn erklärt, wann verdoppelt wird. | Jeder Eintrag in `hints` enthält Name, Thema, Hinweis und passende Rückfrage. Die Lernenden wählen ein Thema und können zur Person gehen. |
-| Rückkehr | Nach einem Gespräch erinnert die Spielfigur an die zuletzt neu befragte Person. | `brief` liest Bearbeitungsstand, Entwurf und besuchte Hilfen aus. Eine fertige, noch offene Abgabe führt zum Ergebnis. |
-| Übergabe | Die Spielfigur nennt die berechnete Höhe. Neri hängt ihre gerettete Karte unter Glas. | `share` und `finish` erscheinen erst nach vollständiger Prüfung und Abgabe. Beide stehen anschließend im Tagebuch. |
-| Übergang | Am anderen Ufer badet ein Spatz in Mikos Gießwasser. | `lead` kündigt den nächsten offenen Hauptauftrag an. `nextStop` berücksichtigt die Reihenfolge der Bearbeitung, Unterrichtslinks und Lichtproben. |
+| Anlass | Neri bittet um die fehlenden Höhen. | `shortBriefByQuest` enthält für alle 40 Aufträge eine knappe, fachlich ausgerichtete Einleitung. |
+| Hintergrund | Die Karte fiel in den Bach. | `questBackground` stellt `say` und `reply` unter „Mehr zur Geschichte“ bereit. |
+| Entscheidung | „Aufgabe starten“ öffnet die Wertetabelle. | `offer` bietet die Aufgabe direkt an. Freiwillige Angebote stehen unter „Weitere Möglichkeiten“. |
+| Rechnen | Werte berechnen, Kreuze setzen und den nächsten Stein vorhersagen. | Die Aufgabe aus `tasks.js` steht vor den Eingabefeldern. `cues` ist unter „Hinweis von…“ aufrufbar. |
+| Hilfe | Lio vergleicht Steinpaare. Fenn erklärt die Rechenreihenfolge. | Über „Tipp“ erreicht man wie bisher beide Hilfen, direkt oder beim Besuch der Person. |
+| Rückkehr | Die Person arbeitet am gespeicherten Entwurf weiter. | `brief` liest den Bearbeitungsstand und zeigt eine kurze Fortsetzungsnachricht. |
+| Übergabe | Die berechnete Höhe und die Symmetrie sind im Ergebnis sichtbar. | `answerLine` stellt den geprüften `share`-Text unter „Dein Ergebnis“ dar. |
+| Übergang | Das nächste Ziel zeigt Figur und Auftragsname. | `nextStop` berücksichtigt unverändert Reihenfolge, Unterrichtslinks und Lichtproben. |
 
-**Eigene Entwürfe.** Der Platzhalter `@4.2@` in einem Ergebnistext verweist auf das dritte Feld der fünften Etappe. Beide Indizes beginnen bei null. Das Spiel liest die bestätigte Zahl aus dem Entwurf ein und stellt sie mit KaTeX dar. Dadurch können etwa zwei Lernende bei Miko unterschiedliche Vorfaktoren wählen und im jeweiligen Abschlussgespräch ihren eigenen Wert sehen. Nur numerische Felder dürfen als Platzhalter dienen. Auswahlantworten werden inhaltlich zusammengefasst.
+**Eigene Entwürfe.** Der Platzhalter `@4.2@` in einem Ergebnistext verweist auf das dritte Feld der fünften Etappe. Beide Indizes beginnen bei null. Das Spiel liest die bestätigte Zahl aus dem Entwurf ein und stellt sie mit KaTeX dar. Dadurch können etwa zwei Lernende bei Miko unterschiedliche Vorfaktoren wählen und in der jeweiligen Ergebniszusammenfassung ihren eigenen Wert sehen. Nur numerische Felder dürfen als Platzhalter dienen. Auswahlantworten werden inhaltlich zusammengefasst.
 
-**Erzählbogen.** Venn eröffnet die Reise am dunklen Kurvenherz. Jede der sechs Lichtproben hat einen eigenen Anlass, vom Einsatz einer kleineren Schale bis zum letzten Bild für das Observatorium. Zum Lichterfest greift Neri die Geschichte der nassen Karte wieder auf. Die sechs Begleitfiguren am Festplatz erinnern an einzelne Begegnungen. Auch wer einen Unterrichtslink direkt öffnet, erhält die Ausgangslage des gewählten Auftrags.
+**Erzählbogen.** Venn eröffnet die Reise am dunklen Kurvenherz. Jede der sechs Lichtproben hat einen eigenen Anlass, vom Einsatz einer kleineren Schale bis zum letzten Bild für das Observatorium. Zum Lichterfest fasst Venn den Erfolg zusammen. Die sechs Begleitfiguren am Festplatz erinnern an einzelne Begegnungen. Auch wer einen Unterrichtslink direkt öffnet, erhält die Ausgangslage des gewählten Auftrags.
 
 ## Steuerung auf dem iPad
 
@@ -265,7 +265,7 @@ Der Bericht ist freiwillig und bleibt bis zur Weitergabe auf dem Gerät. Die App
 
 ## Erweitern
 
-Für eine neue Mission die Kennung, Figuren, Voraussetzungen, Gespräche und je eine Dialogzeile pro Etappe in `story.js` eintragen, unter derselben Kennung die Etappen in `tasks.js` anlegen und die Gruppen in `world.js` prüfen. Neue Figuren erhalten einen Eintrag in `actors.js` sowie einen Beruf und je Ort einen passenden Weg in `life.js`. Neue Gerätemotive können in `craft.js` ergänzt werden. Anschließend die Zielzahlen in Bilanz und Tests aktualisieren. `python3 build.py` erzeugt die neue HTML-Datei. `python3 tests/all.py` testet sie anschließend in einem verschachtelten HTTP-Pfad.
+Für eine neue Mission die Kennung, Figuren, Voraussetzungen, Hintergrund und je einen Hinweis pro Etappe in `story.js` eintragen, in `dialogue.js` eine kurze Einleitung ergänzen und unter derselben Kennung die Etappen in `tasks.js` anlegen und die Gruppen in `world.js` prüfen. Neue Figuren erhalten einen Eintrag in `actors.js` sowie einen Beruf und je Ort einen passenden Weg in `life.js`. Neue Gerätemotive können in `craft.js` ergänzt werden. Anschließend die Zielzahlen in Bilanz und Tests aktualisieren. `python3 build.py` erzeugt die neue HTML-Datei. `python3 tests/all.py` testet sie anschließend in einem verschachtelten HTTP-Pfad.
 
 ## Das Fest unter der Bank
 

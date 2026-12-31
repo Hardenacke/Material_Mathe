@@ -1,5 +1,23 @@
 # Prüfprotokoll der HTML-Fassung
 
+## Überarbeitung der Dialoge · 31.12.2026
+
+Die 40 Auftrags-Einleitungen wurden von insgesamt 1999 auf 462 Wörter verkürzt (rund 77 Prozent). Die Zählung umfasst die vormals direkt sichtbaren Sprechtexte `say`, `ask` und `reply` sowie die neuen Kurztexte. Die Aufgaben, Bedingungen, Lösungsfelder und fachlichen Hilfen wurden erhalten. Bei Q01 stehen nun die Bedeutungen von $x$ und $f(x)$ unmittelbar im Arbeitsauftrag.
+
+| Prüffall | Beobachtung |
+|---|---|
+| Auftrag und Hilfe | 40 Auftragsfenster mit je einer sichtbaren Aussage, 80 Hilfen und 125 Questetappen im Chromium-Test bei 1080 × 810 und 390 × 844. Hintergrund und Etappenhinweise lassen sich öffnen und schließen. |
+| Fachlicher Gesamtablauf | 131 Etappen mit 437 Feldern, 22 Hauptaufträge, 18 Nebenquests und sechs Lichtproben automatisiert durchlaufen. Alle 56 dynamischen Ergebnisverweise und alternative Eingaben geprüft. |
+| Aufgabenansicht | Die Aufgabe und Eingaben stehen vor ergänzenden Hinweisen. Aufgabenansicht in Hoch- und Querformat visuell geprüft. |
+| Unterricht | Einzelaufträge und Regionen abgeschlossen, Lernbilanz und getrennte Spielstände getestet. |
+| Freiwillige Aktivitäten | Alle zwölf Theaterstücke in unterschiedlicher Reihenfolge, die sechs regionalen Szenen, Touch im Theater, sämtliche sechs Werkstatträume, Modell- und Zeichenfunktionen sowie der direkte Aufruf von Regionen und Aufgaben erfolgreich geprüft. |
+| Spielstand | Daten und Prüfregeln mit der vorherigen HTML-Version verglichen. Ein Otter-Spielstand mit angefangenem Graphen, Tipp und Notiz ließ sich importieren und fortsetzen. |
+| Tablet | Chromium und WebKit mit emuliertem iPad-Profil geprüft. Nach einem zunächst abgebrochenen WebKit-Durchlauf bestand die Wiederholung der Tabletprüfungen. Auch Q01 mit Tippwechsel und erhaltenem Eingabewert in WebKit getestet. |
+
+Die gekürzten Dialoge und das aufklappbare Zusatzmaterial wurden im Browser geprüft. Eine Unterrichtserprobung und eine Prüfung auf einem echten Schul-iPad stehen weiterhin aus.
+
+## Protokoll der vorherigen Entwicklungsfassung
+
 Die vollständige Testsuite lief mit Playwright und Chromium 131. Die Tabletprüfungen, die Touchpfade im Theater und die Bedienung der neuen Werkstätten liefen zusätzlich in WebKit mit einem emulierten iPad-Profil. Die letzte vollständige Prüfung stellte die fertige `index.html` allein in einem temporären Verzeichnis unter `/Material_Mathe/spiele/parabelchroniken/index.html` bereit. Das Verzeichnis enthielt keine weiteren Dateien. Die Prüfungen zur Übernahme des früheren Spielstands und zur Gestaltung der Laterne verwendeten auch lokale Datei-URLs.
 
 | Prüfung | Beobachtung |
@@ -53,6 +71,8 @@ python3 tests/all.py
 ```
 
 Mit der Umgebungsvariable `CHROMIUM` kann der Pfad eines vorhandenen Chromium-Browsers angegeben werden. Wenn `WEBKIT` auf die Startdatei einer installierten Playwright-WebKit-Version verweist, laufen die Berührungsprüfungen in `tests/tablet.py`, `tests/theater.py` und `tests/plus.py` zusätzlich dort. Die Auswertung des PDF-Texts erfolgt, falls `pdftotext` verfügbar ist. Der Vergleich mit der Vorgängerdatei und die vollständige Aufzählung aller Lichtbögen waren zusätzliche Einzelprüfungen. Einzelne Skripte nutzen ohne `GAME_URL` die lokale Datei. Die optionalen Bildschirmaufnahmen der Tests liegen im temporären Verzeichnis. `tests/atlas.py` exportiert die animierbaren Bildbögen aus den Figurendaten.
+
+Mit `PREVIOUS_GAME` als URL oder `file:`-Adresse einer früheren HTML-Fassung prüft die Suite auch, ob ein Spielstand daraus übernommen und fortgesetzt werden kann.
 
 ## Vor dem ersten Unterricht auf den Schulgeräten
 
